@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Diaper Theft Auto (DTA): Sandbox City</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd83d'/%3E%3Cpath d='M12 24h40v12c0 12-9 18-20 18S12 48 12 36V24z' fill='%23fffdf8' stroke='%23221c35' stroke-width='4'/%3E%3Crect x='12' y='20' width='40' height='10' rx='4' fill='%23a6ff2e' stroke='%23221c35' stroke-width='4'/%3E%3C/svg%3E" />
   <meta name="description" content="A funny, chaotic, open-world 3D sandbox browser game starring a mischievous baby in a funky neon diaper. Hijack toy vehicles, unleash Stink Dash, and outrun grumpy adults!" />
@@ -30,6 +30,7 @@
       padding: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
       background: #67c8ff;
       font-family: var(--font);
@@ -490,15 +491,29 @@
     #touchControls.active { display: block; }
     .joy-base {
       position: absolute;
-      left: 22px;
-      bottom: 24px;
-      width: 124px;
-      height: 124px;
+      left: max(18px, env(safe-area-inset-left));
+      bottom: max(20px, env(safe-area-inset-bottom));
+      width: 122px;
+      height: 122px;
       border-radius: 50%;
-      background: rgba(255, 253, 244, 0.35);
-      border: 3px solid var(--ink);
+      background:
+        radial-gradient(circle at center, rgba(255,253,244,0.22) 0 42%, rgba(34,28,53,0.16) 100%);
+      border: 3px solid rgba(34, 28, 53, 0.85);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
       pointer-events: auto;
       touch-action: none;
+    }
+    .joy-base::before {
+      content: '▲';
+      position: absolute;
+      top: 6px; left: 50%; transform: translateX(-50%);
+      font-size: 10px; color: rgba(34,28,53,0.55); pointer-events: none;
+    }
+    .joy-base::after {
+      content: '▼';
+      position: absolute;
+      bottom: 6px; left: 50%; transform: translateX(-50%);
+      font-size: 10px; color: rgba(34,28,53,0.55); pointer-events: none;
     }
     .joy-knob {
       position: absolute;
@@ -514,22 +529,23 @@
     }
     .touch-btns {
       position: absolute;
-      right: 20px;
-      bottom: 24px;
+      right: max(14px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
       display: grid;
-      grid-template-columns: repeat(2, 68px);
-      gap: 10px;
+      grid-template-columns: repeat(3, 56px);
+      gap: 8px;
       pointer-events: auto;
+      touch-action: none;
     }
     .t-btn {
-      width: 68px;
-      height: 68px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       border: 3px solid var(--ink);
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 3px 0 var(--ink);
       font-family: inherit;
       font-weight: 900;
-      font-size: 12px;
+      font-size: 10px;
       color: var(--ink);
       display: flex;
       flex-direction: column;
@@ -537,13 +553,39 @@
       justify-content: center;
       line-height: 1.05;
       touch-action: none;
+      padding: 0;
+      transition: transform 0.06s ease, opacity 0.12s ease, filter 0.12s ease;
     }
+    .t-btn .ti { font-size: 17px; line-height: 1; }
     .t-btn.jump { background: var(--sky); }
     .t-btn.stink { background: var(--lime); }
-    .t-btn.punch { background: #ff7cc8; }
+    .t-btn.punch { background: #ff7cc8; width: 62px; height: 62px; justify-self: center; align-self: center; margin: -3px; }
     .t-btn.ulti { background: linear-gradient(135deg, #ffe03d, #ff6a14); color: #fff; text-shadow: 0 1px 0 var(--ink); }
-    .t-btn.ride { background: var(--sun); grid-column: span 2; width: 100%; border-radius: 22px; height: 48px; }
-    .t-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+    .t-btn.ulti.ready { box-shadow: 0 3px 0 var(--ink), 0 0 12px rgba(255, 130, 0, 0.85); }
+    .t-btn.cooling { opacity: 0.62; filter: grayscale(0.35); }
+    .t-btn.sprint { background: #7dd3fc; border-radius: 16px; height: 48px; align-self: end; }
+    .t-btn.sprint.active { background: #ffd93d; box-shadow: 0 3px 0 var(--ink), 0 0 10px rgba(255, 217, 61, 0.75); }
+    .t-btn.inv { background: #efe6ff; border-radius: 16px; height: 48px; align-self: end; }
+    .t-btn.ride {
+      background: linear-gradient(180deg, #ffe75c, #ffc125);
+      grid-column: span 3;
+      width: 100%;
+      border-radius: 18px;
+      height: 36px;
+      flex-direction: row;
+      gap: 5px;
+      font-size: 11px;
+    }
+    .t-btn.ride.prompt-hot {
+      background: linear-gradient(180deg, #fff05a, #ffae19);
+      animation: promptBob 0.55s ease-in-out infinite alternate;
+    }
+    .t-btn.ride.in-portal {
+      background: linear-gradient(135deg, #ff4fc8, #00e5ff);
+      color: #fff;
+      text-shadow: 0 1px 0 var(--ink);
+    }
+    .t-btn.pressed, .t-btn:active { transform: translateY(2px) scale(0.94); box-shadow: 0 1px 0 var(--ink); }
 
     /* ---- Fullscreen Overlays (Title & Nap Time) ---- */
     .overlay {
@@ -1081,6 +1123,12 @@
       width: auto !important;
       font-size: 11px !important;
       letter-spacing: 0.04em;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 3px;
     }
     .brawl-btn.in-brawl {
       background: linear-gradient(135deg, #3bf5a8, #00b8ff) !important;
@@ -1653,22 +1701,147 @@
       padding: 1px 7px; text-shadow: 0 1px 0 var(--ink);
     }
     .sugar-pill.show { display: inline-block; }
-    .t-btn.sprint { background: #38bdf8; height: 48px; border-radius: 18px; width: 100%; font-size: 10.5px; }
-    .t-btn.sprint.active { background: #ffd93d; }
-    .t-btn.inv { background: #efe6ff; height: 48px; border-radius: 18px; width: 100%; font-size: 10.5px; }
-    @media (max-width: 600px) {
+    /* ---- Structured Mobile & Touch HUD (Portrait + Landscape Zero-Overlap!) ---- */
+    @media (max-width: 900px), (max-height: 520px), (hover: none) and (pointer: coarse) {
+      #hud {
+        padding:
+          max(8px, env(safe-area-inset-top))
+          max(8px, env(safe-area-inset-right))
+          max(8px, env(safe-area-inset-bottom))
+          max(8px, env(safe-area-inset-left));
+      }
+      .hud-top { align-items: flex-start; gap: 6px; }
+
+      /* Zone 1: Compact Top-Left Player Stack */
+      .stats-stack { gap: 3px; max-width: 45vw; }
+      .money-pill { padding: 3px 8px; gap: 5px; border-radius: 12px; border-width: 2.5px; box-shadow: 0 2px 0 var(--ink); }
+      .money-icon { width: 18px; height: 18px; font-size: 11px; border-width: 2px; }
+      .money-val { font-size: 15px; }
+      .vitals-card { min-width: 0; width: 154px; max-width: 44vw; padding: 4px 7px; gap: 2px; border-radius: 12px; border-width: 2.5px; box-shadow: 0 2px 0 var(--ink); }
+      .vital-name-pill { font-size: 9.5px; max-width: 88px; }
+      .nick-edit-btn { font-size: 8px; padding: 1px 4px; }
+      .vital-lbl { font-size: 8px; }
+      .vital-track { height: 7px; border-width: 1.5px; }
+      .tantrum-box { min-width: 0; width: 154px; max-width: 44vw; padding: 3px 6px; gap: 2px; border-radius: 11px; border-width: 2.5px; box-shadow: 0 2px 0 var(--ink); }
+      .tantrum-header { font-size: 8px; }
+      .t-star { width: 15px; height: 15px; }
+      .heat-track { height: 4px; }
+      .mini-counters { display: none; }
+      .mission-pill { min-width: 0; width: 154px; max-width: 44vw; padding: 3px 6px; gap: 2px; border-radius: 11px; border-width: 2.5px; box-shadow: 0 2px 0 var(--ink); }
+      .mission-top { font-size: 7.5px; }
+      .mission-text { font-size: 9px; line-height: 1.15; }
+      .mission-track { height: 4px; border-width: 1.5px; }
+
+      /* Zone 2: Clean Single-Row Top-Right Icons + Corner Radar Minimap */
+      .top-right { gap: 3px; flex-shrink: 0; max-width: 54vw; }
+      .utility-row { gap: 3px; flex-wrap: nowrap; justify-content: flex-end; align-items: center; }
+      #lightGroup, #fpsChipTop, #clockPill { display: none; }
+      .icon-btn { width: 29px; height: 29px; border-radius: 9px; border-width: 2.5px; font-size: 13px; box-shadow: 0 2px 0 var(--ink); flex-shrink: 0; }
+      .brawl-btn { font-size: 8.5px !important; padding: 0 5px !important; width: auto !important; height: 29px !important; white-space: nowrap !important; }
+      #mpBtn { font-size: 8.5px !important; padding: 0 5px !important; height: 29px !important; white-space: nowrap !important; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .mobile-light-row { display: flex !important; }
+
+      /* Move Minimap to Top-Right under Icons so Bottom-Left is 100% dedicated to Joystick! */
+      .minimap-wrap {
+        position: fixed;
+        top: calc(max(8px, env(safe-area-inset-top)) + 36px);
+        right: max(8px, env(safe-area-inset-right));
+        padding: 3px;
+        border-radius: 14px;
+        border-width: 2.5px;
+        box-shadow: 0 3px 0 var(--ink);
+        z-index: 15;
+      }
+      #minimap { width: 76px; height: 76px; border-radius: 10px; border-width: 2px; }
+      .minimap-label { font-size: 7px; padding: 1px 5px; bottom: 5px; }
+
+      /* Hide redundant desktop bottom bar & key legends on mobile */
+      .controls-card, .mode-card, .interact-prompt { display: none !important; }
+      .hud-bottom { pointer-events: none; }
+
+      /* Reposition banners, popups & drawers cleanly away from thumb zones */
+      #comboHud { top: calc(max(8px, env(safe-area-inset-top)) + 142px); right: max(8px, env(safe-area-inset-right)); left: auto; transform: scale(0.84); transform-origin: top right; align-items: flex-end; }
+      #comboHud.show { transform: scale(0.86); }
+      .combo-card { min-width: 126px; padding: 5px 10px; text-align: right; }
+      .combo-count { font-size: 19px; }
+      .combo-name { font-size: 9.5px; }
+      #killFeed { display: none; }
+      #districtToast { top: calc(max(8px, env(safe-area-inset-top)) + 184px); font-size: 10px; padding: 3px 10px; }
+      #ultiBanner { top: calc(max(8px, env(safe-area-inset-top)) + 44px); padding: 5px 12px 5px 7px; gap: 8px; max-width: 88vw; }
+      #ultiBanner img { width: 38px; height: 38px; }
+      .ulti-b-title { font-size: 16px; }
+      .ulti-b-sub { font-size: 9px; }
+      #brawlBoard { top: calc(max(8px, env(safe-area-inset-top)) + 132px); right: max(8px, env(safe-area-inset-right)); left: auto; width: 148px; padding: 6px 8px; font-size: 9.5px; }
+
+      /* Scroll-safe Modals & Drawers */
+      #gfxDrawer {
+        top: calc(max(8px, env(safe-area-inset-top)) + 36px);
+        right: max(8px, env(safe-area-inset-right));
+        width: min(250px, calc(100vw - 16px));
+        max-height: calc(100dvh - 54px);
+        overflow-y: auto;
+        z-index: 32;
+      }
+      #mpToast {
+        top: calc(max(8px, env(safe-area-inset-top)) + 36px);
+        right: max(8px, env(safe-area-inset-right));
+        width: min(286px, calc(100vw - 16px));
+        max-height: calc(100dvh - 54px);
+        overflow-y: auto;
+        z-index: 32;
+      }
+      .inv-panel, .nick-panel, .busted-card {
+        max-width: calc(100vw - 16px) !important;
+        max-height: calc(100dvh - 20px) !important;
+        overflow-y: auto !important;
+        padding: 12px 13px !important;
+      }
       .inv-grid.cols3, .skin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .inv-avatar { width: 58px; height: 58px; }
+      .inv-desc { font-size: 10px; min-height: 0; }
     }
-    @media (max-width: 720px) {
-      #hud { padding: 8px; }
-      .money-val { font-size: 20px; }
-      .tantrum-box { min-width: 140px; padding: 5px 9px; }
-      .t-star { width: 20px; height: 20px; }
-      #minimap { width: 112px; height: 112px; }
-      .controls-card { display: none; }
-      .light-btn { padding: 4px 6px; font-size: 10px; }
-      .mode-card { gap: 8px; padding: 6px 10px; }
-      .stink-meter { min-width: 82px; }
+
+    /* Extra-compact Mobile Landscape (e.g. 844x390, 667x375) */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .stats-stack { flex-direction: column; align-items: flex-start; max-width: 162px; gap: 3px; }
+      .vitals-card { width: 156px; max-width: 162px; }
+      .tantrum-box { width: 156px; max-width: 162px; }
+      .mission-pill { width: 156px; max-width: 162px; }
+      .top-right { max-width: 45vw; }
+      .icon-btn { width: 31px; height: 31px; font-size: 14px; }
+      .brawl-btn, #mpBtn { height: 31px !important; font-size: 9.5px !important; padding: 0 7px !important; }
+      #minimap { width: 66px; height: 66px; }
+      #comboHud { top: max(8px, env(safe-area-inset-top)); left: 50%; right: auto; transform: translateX(-50%) scale(0.82); transform-origin: top center; align-items: center; }
+      #comboHud.show { transform: translateX(-50%) scale(0.84); }
+      .combo-card { text-align: center; }
+      #districtToast { top: max(10px, env(safe-area-inset-top)); }
+      #brawlBoard { top: calc(max(8px, env(safe-area-inset-top)) + 114px); }
+      .joy-base { width: 102px; height: 102px; bottom: max(10px, env(safe-area-inset-bottom)); left: max(14px, env(safe-area-inset-left)); }
+      .joy-knob { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+      .touch-btns { grid-template-columns: repeat(3, 50px); gap: 6px; bottom: max(10px, env(safe-area-inset-bottom)); right: max(12px, env(safe-area-inset-right)); }
+      .t-btn { width: 50px; height: 50px; font-size: 9px; }
+      .t-btn .ti { font-size: 15px; }
+      .t-btn.punch { width: 54px; height: 54px; }
+      .t-btn.sprint, .t-btn.inv { height: 42px; }
+      .t-btn.ride { height: 32px; font-size: 10px; }
+      .inv-grid.cols3, .skin-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .title-card { gap: 8px; }
+      .logo-badge { padding: 8px 18px; border-radius: 20px; border-width: 4px; box-shadow: 0 5px 0 var(--ink); }
+      h1.game-title { font-size: 28px; }
+      .logo-super { font-size: 9.5px; margin-bottom: 3px; }
+      .logo-sub { font-size: 11px; margin-top: 2px; }
+      .play-btn { padding: 8px 28px; font-size: 18px; box-shadow: 0 4px 0 var(--ink); }
+      .title-tips { display: none; }
+    }
+
+    /* When user manually toggles touch controls ON on a desktop screen */
+    body.touch-ui .controls-card,
+    body.touch-ui .mode-card,
+    body.touch-ui .interact-prompt { display: none !important; }
+    body.touch-ui .minimap-wrap {
+      position: fixed;
+      top: calc(max(8px, env(safe-area-inset-top)) + 48px);
+      right: max(12px, env(safe-area-inset-right));
     }
   </style>
 </head>
@@ -1886,6 +2059,15 @@
         <button id="shdBtn" class="icon-btn" title="Shadow Map (M)" style="width:auto;padding:0 10px;font-size:11px;">PCF</button>
         <button id="normBtn" class="icon-btn" title="Normal Map (N)" style="width:auto;padding:0 10px;font-size:11px;">NRM</button>
       </div>
+      <div class="gfx-row mobile-light-row" style="display:none;flex-direction:column;align-items:stretch;gap:4px;">
+        <span style="font-size:10px;color:#5b4d82;">LIGHTING</span>
+        <div class="gfx-btns" id="gfxLightBtns">
+          <button type="button" class="light-btn active" data-mode="auto">AUTO</button>
+          <button type="button" class="light-btn" data-mode="day">DAY</button>
+          <button type="button" class="light-btn" data-mode="sunset">SUNSET</button>
+          <button type="button" class="light-btn" data-mode="night">NIGHT</button>
+        </div>
+      </div>
       <div style="font-size:10px;font-weight:700;color:#6a5b8d;">Uncapped 90–120+ FPS ready · Auto-scales on slow GPUs</div>
     </div>
 
@@ -1958,13 +2140,13 @@
       <div id="joyKnob" class="joy-knob"></div>
     </div>
     <div class="touch-btns">
-      <button id="touchPunch" class="t-btn punch">👊<br/>BONK</button>
-      <button id="touchUlti" class="t-btn ulti">🔥<br/>ULTI</button>
-      <button id="touchJump" class="t-btn jump">⬆<br/>JUMP</button>
-      <button id="touchStink" class="t-btn stink">💨<br/>STINK</button>
-      <button id="touchSprint" class="t-btn sprint">🏃 SPRINT</button>
-      <button id="touchInv" class="t-btn inv">🎒 INV</button>
-      <button id="touchRide" class="t-btn ride">🚗 HIJACK / PORTAL (E)</button>
+      <button id="touchRide" class="t-btn ride">📣 HONK</button>
+      <button id="touchInv" class="t-btn inv"><span class="ti">🎒</span>INV</button>
+      <button id="touchStink" class="t-btn stink"><span class="ti">💨</span><span id="touchStinkLbl">STINK</span></button>
+      <button id="touchUlti" class="t-btn ulti"><span class="ti" id="touchUltiIcon">🔥</span><span id="touchUltiLbl">AAG!</span></button>
+      <button id="touchSprint" class="t-btn sprint"><span class="ti">🏃</span>RUN</button>
+      <button id="touchJump" class="t-btn jump"><span class="ti">⬆</span>JUMP</button>
+      <button id="touchPunch" class="t-btn punch"><span class="ti">👊</span>BONK</button>
     </div>
   </div>
 
@@ -7969,11 +8151,13 @@ const isTouchDevice = ('ontouchstart' in window) || navigator.maxTouchPoints > 0
 if (isTouchDevice) {
   touchControls.classList.add('active');
   touchToggleBtn.classList.add('active');
+  document.body.classList.add('touch-ui');
 }
 touchToggleBtn.addEventListener('click', () => {
   sfx.unlock();
   const on = touchControls.classList.toggle('active');
   touchToggleBtn.classList.toggle('active', on);
+  document.body.classList.toggle('touch-ui', on);
 });
 
 joyBase.addEventListener('pointerdown', e => {
@@ -8011,15 +8195,30 @@ function bindTouchBtn(id, fn) {
   el.addEventListener('pointerdown', e => {
     e.preventDefault();
     e.stopPropagation();
+    el.classList.add('pressed');
     sfx.unlock();
     if (state.mode === 'playing') fn();
   });
+  const unpress = () => el.classList.remove('pressed');
+  el.addEventListener('pointerup', unpress);
+  el.addEventListener('pointercancel', unpress);
+  el.addEventListener('pointerleave', unpress);
 }
 bindTouchBtn('touchJump', () => { state.jumpBufferTimer = 0.14; triggerJump(); });
 bindTouchBtn('touchStink', () => triggerStinkDash());
 bindTouchBtn('touchPunch', () => triggerPunch());
 bindTouchBtn('touchUlti', () => triggerUltimate());
-bindTouchBtn('touchRide', () => handleInteract());
+bindTouchBtn('touchRide', () => {
+  if (state.vehicle || state.nearVehicle || (state.nearPortal && state.portalCd <= 0)) {
+    handleInteract();
+  } else if (state.honkCd <= 0) {
+    state.honkCd = 0.65;
+    sfx.honk();
+    spawnRing(state.pos.x, state.pos.y + 0.8, state.pos.z, 0xffe042, 11.5, 0.36);
+    spawnPopup(state.pos, 'HONK HONK!', '#ffe042');
+    progressMission('honk', 1);
+  }
+});
 bindTouchBtn('touchInv', () => { if (ultiInvModal && ultiInvModal.classList.contains('show')) closeUltiInv(); else openUltiInv(); });
 const touchSprintEl = document.getElementById('touchSprint');
 if (touchSprintEl) touchSprintEl.addEventListener('pointerdown', e => {
@@ -8064,14 +8263,15 @@ for (let i = 0; i < 5; i++) {
 }
 
 // Lighting Mode Buttons
-document.querySelectorAll('#lightGroup .light-btn').forEach(btn => {
+document.querySelectorAll('.light-btn[data-mode]').forEach(btn => {
   btn.addEventListener('click', () => {
     sfx.unlock();
-    state.lightMode = btn.dataset.mode;
-    document.querySelectorAll('#lightGroup .light-btn').forEach(b => b.classList.toggle('active', b === btn));
-    if (state.lightMode === 'day') state.timeOfDay = 0.5;
-    if (state.lightMode === 'sunset') state.timeOfDay = 0.72;
-    if (state.lightMode === 'night') state.timeOfDay = 0.04;
+    const m = btn.dataset.mode;
+    state.lightMode = m;
+    document.querySelectorAll('.light-btn[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+    if (m === 'day') state.timeOfDay = 0.5;
+    if (m === 'sunset') state.timeOfDay = 0.72;
+    if (m === 'night') state.timeOfDay = 0.04;
   });
 });
 
@@ -8549,7 +8749,10 @@ function updateUltiUI() {
     ultiBtn.classList.toggle('mitron', def.id === 'mitron');
     ultiBtn.classList.toggle('giant', def.id === 'giant');
   }
-  if (touchUltiBtn) touchUltiBtn.innerHTML = `${def.icon}<br/>${def.id === 'mitron' ? 'MITRON' : def.id === 'giant' ? 'MEGA' : 'AAG!'}`;
+  const tUIcon = document.getElementById('touchUltiIcon');
+  const tULbl = document.getElementById('touchUltiLbl');
+  if (tUIcon) tUIcon.textContent = def.icon;
+  if (tULbl) tULbl.textContent = def.id === 'mitron' ? 'PUSH' : def.id === 'giant' ? 'MEGA' : 'AAG!';
   const isAag = def.id === 'aag', isMit = def.id === 'mitron', isGnt = def.id === 'giant';
   if (invCardAag) invCardAag.classList.toggle('equipped', isAag);
   if (invCardMitron) invCardMitron.classList.toggle('equipped', isMit);
@@ -10977,21 +11180,55 @@ function updateHUD(dt) {
     }
   }
 
-  // Stink Dash cooldown bar
+  // Stink Dash cooldown bar + mobile touch button live state
   const ready = state.dashCooldown <= 0;
   const pct = ready ? 100 : Math.round((1 - state.dashCooldown / state.dashMaxCooldown) * 100);
   const stinkStr = ready ? 'READY' : `${state.dashCooldown.toFixed(1)}s`;
   if (_hudLast.stinkW !== pct) { _hudLast.stinkW = pct; stinkFill.style.width = `${pct}%`; }
-  if (_hudLast.stink !== stinkStr) { _hudLast.stink = stinkStr; stinkFill.classList.toggle('ready', ready); stinkState.textContent = stinkStr; }
+  if (_hudLast.stink !== stinkStr) {
+    _hudLast.stink = stinkStr;
+    stinkFill.classList.toggle('ready', ready);
+    stinkState.textContent = stinkStr;
+    const tStink = document.getElementById('touchStink');
+    const tStinkLbl = document.getElementById('touchStinkLbl');
+    if (tStink) tStink.classList.toggle('cooling', !ready);
+    if (tStinkLbl) tStinkLbl.textContent = ready ? 'STINK' : stinkStr;
+  }
   if (ultiBtn && ultiFillEl && ultiStateEl) {
     const uActive = state.ultiTimer > 0;
     const uReady = !uActive && state.ultiCharge >= 100;
     const uPct = uActive ? Math.round((state.ultiTimer / state.ultiDuration) * 100) : Math.round(state.ultiCharge);
     const uStr = uActive ? `${state.ultiTimer.toFixed(1)}s` : uReady ? 'READY' : `${uPct}%`;
-    if (_hudLast.uReady !== uReady) { _hudLast.uReady = uReady; ultiBtn.classList.toggle('ready', uReady); }
+    if (_hudLast.uReady !== uReady) {
+      _hudLast.uReady = uReady;
+      ultiBtn.classList.toggle('ready', uReady);
+      if (touchUltiBtn) touchUltiBtn.classList.toggle('ready', uReady);
+    }
     if (_hudLast.uAct !== uActive) { _hudLast.uAct = uActive; ultiBtn.classList.toggle('active', uActive); }
     if (_hudLast.ultiW !== uPct) { _hudLast.ultiW = uPct; ultiFillEl.style.width = `${uPct}%`; }
-    if (_hudLast.ulti !== uStr) { _hudLast.ulti = uStr; ultiStateEl.textContent = uStr; }
+    if (_hudLast.ulti !== uStr) {
+      _hudLast.ulti = uStr;
+      ultiStateEl.textContent = uStr;
+      if (touchUltiBtn) {
+        touchUltiBtn.classList.toggle('cooling', !uReady && !uActive);
+        const tULbl = document.getElementById('touchUltiLbl');
+        if (tULbl) {
+          const def = ULTI_DEFS[state.equippedUlti] || ULTI_DEFS.aag;
+          tULbl.textContent = uActive ? `${state.ultiTimer.toFixed(0)}s` : uReady ? (def.id === 'mitron' ? 'PUSH' : def.id === 'giant' ? 'MEGA' : 'AAG!') : `${uPct}%`;
+        }
+      }
+    }
+  }
+  // Smart mobile #touchRide label (HIJACK / EXIT / PORTAL / HONK)
+  const rideKey = state.vehicle ? 'exit' : state.nearVehicle ? 'hijack' : state.nearPortal ? 'portal' : 'honk';
+  if (_hudLast.rideKey !== rideKey) {
+    _hudLast.rideKey = rideKey;
+    const tRide = document.getElementById('touchRide');
+    if (tRide) {
+      tRide.classList.toggle('prompt-hot', rideKey === 'hijack' || rideKey === 'exit');
+      tRide.classList.toggle('in-portal', rideKey === 'portal');
+      tRide.textContent = rideKey === 'exit' ? '🚪 EXIT CAR' : rideKey === 'hijack' ? '🚗 HIJACK!' : rideKey === 'portal' ? (state.nearPortal === 'brawl' ? '🌀 BRAWL!' : '🌀 CITY!') : '📣 HONK';
+    }
   }
 
   // Player Health & Stamina Bars (dirty-checked!)
