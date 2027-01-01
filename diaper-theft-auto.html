@@ -2242,20 +2242,21 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
    ============================================================ */
 
 // ---- World Constants (Single Source of Truth) ----
-const WORLD_SIZE = 260;
+const WORLD_SIZE = 396;
 const WORLD_HALF = WORLD_SIZE / 2;
-const PLAY_LIMIT = 121;
+const PLAY_LIMIT = 186;
 const CITY_PORTAL = { x: -9.5, z: 11 };
-const BRAWL_CX = 0, BRAWL_CZ = 360, BRAWL_R = 34;
+const BRAWL_CX = 0, BRAWL_CZ = 540, BRAWL_R = 34;
+let ferrisWheelGroup = null;
 const BRAWL_PORTAL = { x: 0, z: BRAWL_CZ + 26.5 };
 const portalUniforms = [];
 const brawlBraziers = [];
 let cityPortalLight = null;
 let brawlPortalLight = null;
-const ROAD_CENTERS = [-96, -32, 32, 96];
+const ROAD_CENTERS = [-160, -96, -32, 32, 96, 160];
 const ROAD_WIDTH = 16;
 const ROAD_HALF = ROAD_WIDTH / 2;
-const BLOCK_CENTERS = [-64, 0, 64];
+const BLOCK_CENTERS = [-128, -64, 0, 64, 128];
 const BLOCK_SPAN = 48; // 64 - 16
 
 const DISTRICT_NAMES = {
@@ -2267,7 +2268,23 @@ const DISTRICT_NAMES = {
   '64,0': 'Diaper HQ Tower',
   '-64,64': 'Bubble Shop Row',
   '0,64': 'Scoops & Cone Park',
-  '64,64': 'Mini Fire Station'
+  '64,64': 'Mini Fire Station',
+  '-128,-128': 'Botanical Duck Park',
+  '-64,-128': 'Uptown Lofts',
+  '0,-128': 'Gold Spire Heights',
+  '64,-128': 'Sugar Tower Row',
+  '128,-128': 'Neon Arcade Tower',
+  '-128,-64': 'Skyline West',
+  '128,-64': 'Crayon Plaza Tower',
+  '-128,0': 'Westgate Towers',
+  '128,0': 'Mega HQ District',
+  '-128,64': 'Pastel Heights',
+  '128,64': 'Blox Downtown',
+  '-128,128': 'Toy Ferris Carnival',
+  '-64,128': 'Harbor Apartments',
+  '0,128': 'Candy Boulevard',
+  '64,128': 'Toybox High-Rises',
+  '128,128': 'Stunt & Bounce Park'
 };
 
 const BUILDING_COLORS = {
@@ -4668,7 +4685,7 @@ scene.fog = new THREE.FogExp2(0x9ee0ff, 0.0042);
 // Procedural Blender-style studio/sky HDRI reflections for every glossy toy, bumper, eye & coin!
 buildBlenderEnvironment();
 
-const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.4, 420);
+const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.4, 980);
 camera.position.set(0, 14, 24);
 
 // Comic 3-Band Cel Lighting Rig (Cool Sky/Indigo Bounce + Warm Golden Key + Crisp Rim)
@@ -4745,7 +4762,7 @@ const skyUniforms = {
   bottomColor: { value: new THREE.Color(0x88dc7d) }
 };
 const skyDome = new THREE.Mesh(
-  new THREE.SphereGeometry(290, 24, 16),
+  new THREE.SphereGeometry(680, 24, 16),
   new THREE.ShaderMaterial({
     side: THREE.BackSide,
     depthWrite: false,
@@ -5203,8 +5220,8 @@ function scatterGrassTufts() {
   // Outer meadow tufts lining perimeter fence
   for (let i = 0; i < 204; i++) {
     const side = i % 4;
-    const p = rand(-118, 118);
-    const off = rand(106, 121);
+    const p = rand(-182, 182);
+    const off = rand(170, 186);
     const x = side === 0 ? p : side === 1 ? p : side === 2 ? -off : off;
     const z = side === 0 ? -off : side === 1 ? off : p;
     INST.grassTufts.push({
@@ -5226,7 +5243,7 @@ function buildCity() {
 
   // Base outer grass ground with daisies & roughnessMap
   const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(360, 360),
+    new THREE.PlaneGeometry(820, 820),
     makeToonMat(0xe8ffe6, { map: TEX.grass })
   );
   ground.rotation.x = -Math.PI / 2;
@@ -5235,17 +5252,14 @@ function buildCity() {
   scene.add(ground);
 
   // Asphalt roads with tactile normalMap + damp tire-tracks & glossy rainwater puddles in roughnessMap!
-  const roadMat = new THREE.MeshStandardMaterial({
+  const roadMat = makeToonMat(0xffffff, {
     map: TEX.asphalt,
     normalMap: TEX.asphaltNormal,
-    normalScale: new THREE.Vector2(0.6, 0.6),
-    roughnessMap: TEX.asphaltRough,
-    roughness: 1.0,
-    envMapIntensity: 0.34
+    normalScale: new THREE.Vector2(0.35, 0.35)
   });
   const dashMat = new THREE.MeshBasicMaterial({ color: 0xffdc5e });
   const whiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const roadLen = 228;
+  const roadLen = 356;
 
   for (const rc of ROAD_CENTERS) {
     // Vertical road (N-S)
@@ -5265,7 +5279,7 @@ function buildCity() {
 
   // Dashed yellow lines -> GPU InstancedMesh (skip intersections cleanly)
   for (const rc of ROAD_CENTERS) {
-    for (let p = -108; p <= 108; p += 7.5) {
+    for (let p = -170; p <= 170; p += 7.5) {
       let inInter = false;
       for (const ic of ROAD_CENTERS) {
         if (Math.abs(p - ic) < ROAD_HALF + 2.6) { inInter = true; break; }
@@ -5290,15 +5304,12 @@ function buildCity() {
   }
 
   // Sidewalk pads & grassy inner lawns for the 9 blocks (full Normal + Roughness + AO!)
-  const swMat = new THREE.MeshStandardMaterial({
+  const swMat = makeToonMat(0xfffcf4, {
     map: TEX.sidewalk,
     normalMap: TEX.sidewalkNormal,
-    normalScale: new THREE.Vector2(0.85, 0.85),
-    roughnessMap: TEX.sidewalkRough,
-    roughness: 1.0,
+    normalScale: new THREE.Vector2(0.42, 0.42),
     aoMap: TEX.sidewalkAO,
-    aoMapIntensity: 0.72,
-    envMapIntensity: 0.14
+    aoMapIntensity: 0.55
   });
   const lawnMat = makeToonMat(0xd6ffcf, {
     map: TEX.grass,
@@ -5339,16 +5350,19 @@ function buildCity() {
     }
   }
 
-  // Build Themed Districts
+  // Build Core 3x3 Iconic Districts — NOW WITH TALL UPPER PENTHOUSE TIERS, ROOF PROPS & STREET CLUTTER!
   buildPlayground(0, 0);
-  buildMilkBar(-64, -64);
-  buildToyBank(0, -64);
-  buildCookieCo(64, -64);
-  buildDaycare(-64, 0);
-  buildDiaperHQ(64, 0);
-  buildBubbleShop(-64, 64);
-  buildIceCreamPark(0, 64);
-  buildFireStation(64, 64);
+  buildMilkBar(-64, -64);     boostCoreLandmark(-64, -64, 14, 11, 12, 16, 0x5cc4ff, 0xfff8dc, 'MILK CO');
+  buildToyBank(0, -64);       boostCoreLandmark(0, -64, 18, 12, 14, 21, 0x3ed99f, 0xffd83d, 'BANK HQ');
+  buildCookieCo(64, -64);     boostCoreLandmark(64, -64, 13.5, 11, 12, 15, 0xff9f43, 0x8c4e28, 'BAKERY');
+  buildDaycare(-64, 0);       boostCoreLandmark(-64, 0, 12.5, 12, 12, 13, 0xff6b8b, 0xffe066, 'DAYCARE');
+  buildDiaperHQ(64, 0);       boostCoreLandmark(64, 0, 27, 11, 11, 20, 0x8e7dff, 0xa6ff2e, 'DTA HQ');
+  buildBubbleShop(-64, 64);   boostCoreLandmark(-64, 64, 12.5, 11, 11, 14, 0xc77dff, 0x62f5ff, 'BUBBLES');
+  buildIceCreamPark(0, 64);   boostCoreLandmark(0, 64, 12, 11, 11, 13, 0xff85c0, 0xfff3b0, 'SCOOPS');
+  buildFireStation(64, 64);   boostCoreLandmark(64, 64, 13, 9, 9, 18, 0xff4757, 0xffd93d, 'FIRE 01');
+
+  // Build 16 NEW Outer Ring Districts (Skyscrapers, Carnival Ferris Wheel, Stunt Park, Botanical Park, Arcade Spire!)
+  buildOuterCityDistricts();
 
   // Knockable geyser-spraying fire hydrants on street corners!
   const hydrantSpots = [
@@ -6325,34 +6339,264 @@ function buildFireStation(cx, cz) {
   minimapBuildings.push({ x: cx, z: cz, w: 20, d: 17, color: '#ff5252', label: 'FIRE' });
 }
 
+
+// === TALLER LAYERED SKYSCRAPERS, CORE PENTHOUSE UPGRADES, FERRIS WHEEL CARNIVAL, STUNT PARK & HORIZON SKYLINE ===
+function addRoofDetails(g, w, d, topY, accentCol = 0xffd93d, spire = true) {
+  const darkM = makeToonMat(0x2f2948);
+  const acMat = makeToonMat(0xdce6f2);
+  // Roof parapet lip around top
+  const parapet = new THREE.Mesh(new THREE.BoxGeometry(w + 0.7, 0.9, d + 0.7), makeToonMat(accentCol));
+  parapet.position.y = topY + 0.45;
+  g.add(parapet);
+  // Twin AC boxes
+  const ac1 = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.5, 2.0), acMat);
+  ac1.position.set(-w * 0.25, topY + 1.5, d * 0.18); g.add(ac1);
+  const ac2 = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.2, 2.0), acMat);
+  ac2.position.set(w * 0.22, topY + 1.35, -d * 0.2); g.add(ac2);
+  // Antenna spire + glowing beacon tip
+  if (spire) {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.28, 7.5, 6), darkM);
+    pole.position.set(0, topY + 4.4, 0); g.add(pole);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.52, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff4fa3 }));
+    tip.position.set(0, topY + 8.3, 0); g.add(tip);
+  }
+}
+
+function boostCoreLandmark(cx, cz, baseTopY, w, d, addH, colMain, colAccent, label) {
+  const g = new THREE.Group();
+  g.position.set(cx, 0.16, cz);
+  const tower = new THREE.Mesh(makeBeveledBox(w, addH, d, 0.55, 2), makeToonMat(colMain));
+  tower.position.y = baseTopY + addH / 2 - 1.2;
+  tower.castShadow = true; tower.receiveShadow = true;
+  g.add(tower);
+  // Glowing wrap-around window panels on 4 sides!
+  const ty = baseTopY + addH / 2 - 1.0;
+  addWindowPanel(g, w * 0.78, addH * 0.7, 0, ty, d / 2 + 0.08, 0, 2, 2);
+  addWindowPanel(g, w * 0.78, addH * 0.7, 0, ty, -d / 2 - 0.08, Math.PI, 2, 2);
+  addWindowPanel(g, d * 0.78, addH * 0.7, w / 2 + 0.08, ty, 0, Math.PI / 2, 2, 2);
+  addWindowPanel(g, d * 0.78, addH * 0.7, -w / 2 - 0.08, ty, 0, -Math.PI / 2, 2, 2);
+  // Rooftop glowing comic billboard sign!
+  const topY = baseTopY + addH - 1.2;
+  addRoofDetails(g, w, d, topY, colAccent, true);
+  if (label) {
+    addSignBoard(g, label, 'TOWER', '#' + colAccent.toString(16).padStart(6, '0'), '#1e1635', Math.min(w - 1, 9.5), 2.8, 0, topY + 2.7, d / 2 + 0.35, 0);
+  }
+  outlineObjectGroup(g, 1.026, 0.5);
+  scene.add(g);
+}
+
+function buildComicSkyscraper(cx, cz, w, d, h, colBody, colTrim, colAccent, label) {
+  const g = new THREE.Group();
+  g.position.set(cx, 0.16, cz);
+  // Ground floor podium + upper setback tower!
+  const podH = 9.5;
+  const pod = new THREE.Mesh(makeBeveledBox(w + 2.8, podH, d + 2.8, 0.5, 2), makeToonMat(colTrim));
+  pod.position.y = podH / 2; pod.castShadow = true; pod.receiveShadow = true;
+  g.add(pod);
+  const upH = h - podH;
+  const upper = new THREE.Mesh(makeBeveledBox(w, upH, d, 0.55, 2), makeToonMat(colBody));
+  upper.position.y = podH + upH / 2; upper.castShadow = true; upper.receiveShadow = true;
+  g.add(upper);
+  // Top crown tier
+  const crown = new THREE.Mesh(makeBeveledBox(w * 0.68, 5.5, d * 0.68, 0.4, 2), makeToonMat(colAccent));
+  crown.position.y = h + 2.75; g.add(crown);
+  // Windows on all 4 facades
+  const wy = podH + upH / 2;
+  const repY = Math.max(2, Math.round(upH / 7));
+  addWindowPanel(g, w * 0.82, upH * 0.82, 0, wy, d / 2 + 0.1, 0, 2, repY);
+  addWindowPanel(g, w * 0.82, upH * 0.82, 0, wy, -d / 2 - 0.1, Math.PI, 2, repY);
+  addWindowPanel(g, d * 0.82, upH * 0.82, w / 2 + 0.1, wy, 0, Math.PI / 2, 2, repY);
+  addWindowPanel(g, d * 0.82, upH * 0.82, -w / 2 - 0.1, wy, 0, -Math.PI / 2, 2, repY);
+  // Street door & striped awning on front face
+  const door = new THREE.Mesh(new THREE.BoxGeometry(3.8, 5.2, 0.4), makeToonMat(0x28213e));
+  door.position.set(0, 2.6, (d + 2.8) / 2 + 0.12); g.add(door);
+  addAwning(g, TEX.awningRed, 6.2, 2.4, 0, 5.6, (d + 2.8) / 2 + 1.15, 0);
+  addRoofDetails(g, w * 0.68, d * 0.68, h + 5.5, colTrim, true);
+  if (label) {
+    addSignBoard(g, label, 'DOWNTOWN', '#' + colAccent.toString(16).padStart(6, '0'), '#1d1533', 9.2, 2.8, 0, podH + 1.6, (d + 2.8) / 2 + 0.3, 0);
+  }
+  outlineObjectGroup(g, 1.022, 0.55);
+  scene.add(g);
+  addCollider(cx, cz, w + 2.8, d + 2.8, h + 6);
+  minimapBuildings.push({ x: cx, z: cz, w: w + 3, d: d + 3, color: '#' + colBody.toString(16).padStart(6, '0'), label: '' });
+  // Cute flanking sidewalk trees
+  buildPuffTree(cx - 17, cz + 17, 1.1);
+  buildPuffTree(cx + 17, cz - 17, 1.05);
+}
+
+function buildCarnivalFerrisWheel(cx, cz) {
+  const g = new THREE.Group();
+  g.position.set(cx, 0.16, cz);
+  const red = makeToonMat(0xff4757), yel = makeToonMat(0xffd93d), cyan = makeToonMat(0x3bd4ff), pink = makeToonMat(0xff6bc9), dark = makeToonMat(0x2c2444);
+  // Base deck
+  const deck = new THREE.Mesh(makeBeveledBox(26, 1.4, 18, 0.5, 2), yel);
+  deck.position.y = 0.7; deck.receiveShadow = true; g.add(deck);
+  // A-frame support legs
+  for (const sz of [-4.2, 4.2]) {
+    for (const sx of [-1, 1]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(1.4, 24, 1.4), dark);
+      leg.position.set(sx * 4.8, 11.5, sz);
+      leg.rotation.z = sx * 0.28;
+      g.add(leg);
+    }
+  }
+  // Giant spinning Ferris Wheel!
+  const wheel = new THREE.Group();
+  wheel.position.set(0, 21.5, 0);
+  const rimOuter = new THREE.Mesh(new THREE.TorusGeometry(13.5, 0.65, 10, 28), pink);
+  wheel.add(rimOuter);
+  const rimInner = new THREE.Mesh(new THREE.TorusGeometry(9.5, 0.4, 8, 24), cyan);
+  wheel.add(rimInner);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 6, 14), yel);
+  hub.rotation.x = Math.PI / 2; wheel.add(hub);
+  const gondCols = [red, cyan, yel, pink];
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 27, 6), dark);
+    spoke.rotation.z = a; wheel.add(spoke);
+    const car = new THREE.Mesh(makeBeveledBox(3.4, 2.8, 3.2, 0.5, 2), gondCols[i % gondCols.length]);
+    car.position.set(Math.cos(a) * 13.5, Math.sin(a) * 13.5, 0);
+    wheel.add(car);
+  }
+  ferrisWheelGroup = wheel;
+  g.add(wheel);
+  outlineObjectGroup(g, 1.03, 0.35);
+  scene.add(g);
+  addCollider(cx, cz, 12, 10, 14);
+  minimapBuildings.push({ x: cx, z: cz, w: 24, d: 16, color: '#ff6bc9', label: 'FAIR' });
+  buildBench(cx - 10, cz + 14, 0);
+  buildBench(cx + 10, cz + 14, 0);
+}
+
+function buildStuntParkBlock(cx, cz) {
+  // High-flying neon bounce pads & giant stunt ramps!
+  const colors = [0xff4fa3, 0x3bd4ff, 0xa6ff2e];
+  const spots = [[cx - 11, cz - 10], [cx + 11, cz - 10], [cx, cz + 11]];
+  spots.forEach(([bx, bz], i) => {
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 4.3, 0.7, 20), makeToonMat(colors[i]));
+    pad.position.set(bx, 0.5, bz); pad.castShadow = true; pad.receiveShadow = true;
+    addInkOutline(pad, 1.05);
+    scene.add(pad);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.25, 8, 20), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    ring.rotation.x = Math.PI / 2; ring.position.set(bx, 0.88, bz); scene.add(ring);
+    bouncePads.push({ x: bx, z: bz, radius: 4.1, obj: pad, cooldown: 0 });
+  });
+  // Twin launch ramps
+  for (const sx of [-11, 11]) {
+    const ramp = new THREE.Mesh(makeBeveledBox(8.5, 2.2, 10, 0.3, 2), makeToonMat(0xffd93d));
+    ramp.position.set(cx + sx, 1.1, cz + 2);
+    ramp.rotation.x = -0.24;
+    ramp.castShadow = true; ramp.receiveShadow = true;
+    addInkOutline(ramp, 1.04);
+    scene.add(ramp);
+  }
+  minimapBuildings.push({ x: cx, z: cz, w: 30, d: 30, color: '#a6ff2e', label: 'STUNT' });
+}
+
+function buildBotanicalParkBlock(cx, cz) {
+  const g = new THREE.Group();
+  g.position.set(cx, 0.16, cz);
+  const rim = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 6.2, 1.1, 20), makeToonMat(0xfff1d6));
+  rim.position.y = 0.55; rim.userData.noOutline = true; g.add(rim);
+  const rimL = new THREE.Mesh(new THREE.TorusGeometry(5.5, 0.16, 8, 24), new THREE.MeshBasicMaterial({ color: INK_COLOR }));
+  rimL.rotation.x = Math.PI / 2; rimL.position.y = 1.1; g.add(rimL);
+  const water = new THREE.Mesh(new THREE.CylinderGeometry(4.9, 4.9, 0.9, 20), makeToonMat(0x45d3ff));
+  water.position.y = 0.6; g.add(water);
+  scene.add(g);
+  addCollider(cx, cz, 10.5, 10.5, 2);
+  for (const [tx, tz] of [[-14, -14], [14, -14], [-14, 14], [14, 14], [0, -16], [-16, 0]]) {
+    buildPuffTree(cx + tx, cz + tz, rand(1.15, 1.55));
+  }
+  buildFlowerBed(cx + 12, cz + 4);
+  buildFlowerBed(cx - 12, cz - 4);
+  buildBench(cx, cz + 11, 0);
+  minimapBuildings.push({ x: cx, z: cz, w: 28, d: 28, color: '#58d67a', label: 'PARK' });
+}
+
+function buildOuterCityDistricts() {
+  // 4 corners: special landmarks!
+  buildBotanicalParkBlock(-128, -128);
+  buildComicSkyscraper(128, -128, 17, 17, 46, 0x7c5cff, 0x261d45, 0xff4fc8, 'ARCADE');
+  buildCarnivalFerrisWheel(-128, 128);
+  buildStuntParkBlock(128, 128);
+
+  // 12 towering outer skyscraper blocks filling the 5x5 ring!
+  const towers = [
+    [-64, -128, 16, 15, 34, 0xff9f43, 0xfff5e4, 0xff5e78, 'LOFTS'],
+    [0, -128, 18, 16, 48, 0xffd93d, 0x2c2444, 0x3bd4ff, 'SPIRE'],
+    [64, -128, 15, 15, 38, 0x54a0ff, 0xfffdf4, 0xffd93d, 'SUGAR'],
+    [-128, -64, 16, 16, 40, 0x48dbfb, 0x222038, 0xff6b8b, 'WEST'],
+    [128, -64, 17, 15, 42, 0xff6b8b, 0xfff5d6, 0xa6ff2e, 'CRAYON'],
+    [-128, 0, 18, 16, 45, 0x6c5ce7, 0xe8e4ff, 0xffd93d, 'GATE'],
+    [128, 0, 19, 17, 52, 0x00d2d3, 0x1e2438, 0xff4fa3, 'MEGA HQ'],
+    [-128, 64, 15, 15, 32, 0xfeca57, 0xfffdf4, 0x5f27cd, 'HEIGHTS'],
+    [128, 64, 16, 16, 39, 0xff9ff3, 0x2f2544, 0x48dbfb, 'BLOX'],
+    [-64, 128, 16, 15, 35, 0x1dd1a1, 0xf4fff9, 0xffd93d, 'HARBOR'],
+    [0, 128, 17, 16, 41, 0xff6b6b, 0xfff2ee, 0x3bd4ff, 'CANDY'],
+    [64, 128, 15, 15, 36, 0x5f27cd, 0xf0ebff, 0xa6ff2e, 'TOYBOX']
+  ];
+  for (const [tx, tz, w, d, h, c1, c2, c3, lbl] of towers) {
+    buildComicSkyscraper(tx, tz, w, d, h, c1, c2, c3, lbl);
+  }
+}
+
+function buildHorizonSkyline() {
+  // 42 HUGE cel-shaded horizon skyscrapers surrounding the entire city (3 GPU draw calls, ZERO collision cost!)
+  const bodyItems = [];
+  const trimItems = [];
+  const outItems = [];
+  const palette = [0x6c5ce7, 0x54a0ff, 0xff6b8b, 0xff9f43, 0x1dd1a1, 0x48dbfb, 0xfeca57, 0xa29bfe];
+  const count = 42;
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2;
+    const dist = rand(236, 300);
+    const x = Math.cos(a) * dist;
+    const z = Math.sin(a) * dist;
+    const w = rand(20, 34);
+    const d = rand(20, 34);
+    const h = rand(46, 98);
+    const col = palette[i % palette.length];
+    bodyItems.push({ x, y: h / 2 - 1, z, ry: rand(0, 0.35), sx: w, sy: h, sz: d, col });
+    trimItems.push({ x, y: h + 1.5, z, ry: rand(0, 0.35), sx: w * 0.72, sy: 6, sz: d * 0.72, col: 0xffe066 });
+    outItems.push({ x, y: h / 2 - 1, z, ry: rand(0, 0.35), sx: w + 1.4, sy: h + 1.2, sz: d + 1.4 });
+  }
+  const boxG = new THREE.BoxGeometry(1, 1, 1);
+  makeInstanced(boxG, makeToonMat(0xffffff), bodyItems, { useColor: true });
+  makeInstanced(boxG, makeToonMat(0xffffff, { emissive: 0xffe880, emissiveIntensity: 0.16 }), trimItems, { useColor: true });
+  makeInstanced(boxG, INK_MAT, outItems, {});
+}
+
 function buildPerimeter() {
-  // White chunky toy picket fence around +-124 -> GPU InstancedMesh!
-  for (let p = -124; p <= 124; p += 8) {
-    for (const [x, z, ry] of [[p, -124, 0], [p, 124, 0], [-124, p, Math.PI / 2], [124, p, Math.PI / 2]]) {
-      INST.fencePosts.push({ x, y: 1.6, z });
-      if (p < 124) {
-        INST.fenceRails.push({ x: ry === 0 ? x + 4 : x, y: 2.2, z: ry === 0 ? z : z + 4, ry });
+  // White chunky toy picket fence around +-188 -> GPU InstancedMesh!
+  const lim = 188;
+  for (let p = -lim; p <= lim; p += 10) {
+    for (const [x, z, ry] of [[p, -lim, 0], [p, lim, 0], [-lim, p, Math.PI / 2], [lim, p, Math.PI / 2]]) {
+      INST.fencePosts.push({ x, y: 1.8, z });
+      if (p < lim) {
+        INST.fenceRails.push({ x: ry === 0 ? x + 5 : x, y: 2.3, z: ry === 0 ? z : z + 5, ry, sx: 1.25 });
       }
     }
   }
   // Scenic rolling pastel hills beyond fence -> GPU InstancedMesh!
-  const hillCols = [0x6fd979, 0x8be673, 0x5cc47b];
-  for (let i = 0; i < 28; i++) {
-    const a = (i / 28) * Math.PI * 2;
-    const dist = rand(144, 170);
-    const r = rand(18, 32);
+  const hillCols = [0x60d16d, 0x7ce06b, 0x4dbf70];
+  for (let i = 0; i < 36; i++) {
+    const a = (i / 36) * Math.PI * 2;
+    const dist = rand(212, 245);
+    const r = rand(24, 42);
     INST.hills.push({
-      x: Math.cos(a) * dist, y: -r * 0.22, z: Math.sin(a) * dist,
-      sx: r * 1.2, sy: r * 0.58, sz: r * 1.1, col: pick(hillCols)
+      x: Math.cos(a) * dist, y: -r * 0.24, z: Math.sin(a) * dist,
+      sx: r * 1.3, sy: r * 0.56, sz: r * 1.15, col: pick(hillCols)
     });
   }
-  // Cute outer toy trees lining the perimeter
-  for (let p = -114; p <= 114; p += 26) {
-    buildPuffTree(p, -114, rand(1.1, 1.45));
-    buildPuffTree(p, 114, rand(1.1, 1.45));
-    buildPuffTree(-114, p, rand(1.1, 1.45));
-    buildPuffTree(114, p, rand(1.1, 1.45));
+  // Cute outer toy trees lining the expanded perimeter
+  for (let p = -176; p <= 176; p += 32) {
+    buildPuffTree(p, -176, rand(1.2, 1.6));
+    buildPuffTree(p, 176, rand(1.2, 1.6));
+    buildPuffTree(-176, p, rand(1.2, 1.6));
+    buildPuffTree(176, p, rand(1.2, 1.6));
   }
+  // Giant cel-shaded horizon skyscraper ring (pure vista, zero collision lag!)
+  buildHorizonSkyline();
 }
 
 function buildClouds() {
@@ -6496,11 +6740,24 @@ function createBaby(opts = {}) {
   // Chubby waddling legs & feet (smooth sculpted!)
   const legL = new THREE.Group();
   legL.position.set(-0.24, 0.38, 0);
-  const footL = new THREE.Mesh(new THREE.SphereGeometry(0.18, 18, 14), skinMat);
-  footL.scale.set(1.0, 0.72, 1.45);
-  footL.position.set(0, -0.22, 0.06);
+  const shoeAccentMat = makeToonMat(opts.bandColor !== undefined ? opts.bandColor : 0x3bd4ff);
+  const shoeWhiteMat = makeToonMat(0xfffdf8);
+  const shoeSoleMat = makeToonMat(0x2d2a45);
+  const footL = new THREE.Mesh(new THREE.SphereGeometry(0.19, 14, 10), shoeWhiteMat);
+  footL.scale.set(1.05, 0.76, 1.5);
+  footL.position.set(0, -0.21, 0.08);
   footL.castShadow = true;
   legL.add(footL);
+  const soleL = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 0.09, 12), shoeSoleMat);
+  soleL.scale.set(1.02, 1, 1.42);
+  soleL.position.set(0, -0.31, 0.08);
+  legL.add(soleL);
+  const tongueL = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.09, 0.14), shoeAccentMat);
+  tongueL.position.set(0, -0.1, 0.14);
+  legL.add(tongueL);
+  const heelL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.12, 0.1), shoeAccentMat);
+  heelL.position.set(0, -0.18, -0.18);
+  legL.add(heelL);
   const thighL = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.32, 18), skinMat);
   thighL.position.y = -0.05;
   legL.add(thighL);
@@ -6533,21 +6790,57 @@ function createBaby(opts = {}) {
   band.position.y = 0.22;
   body.add(band);
 
-  // Cute bare baby tummy / chest
+  // Cute bare baby tummy / chest + neon diaper suspender straps + gold pins!
   const chest = new THREE.Mesh(new THREE.SphereGeometry(0.44, 24, 20), skinMat);
   chest.position.y = 0.34;
   chest.scale.set(1.0, 0.88, 0.92);
   chest.castShadow = true;
   body.add(chest);
+  const goldPinMat = makeToonMat(0xffd93d);
+  for (const sx of [-0.46, 0.46]) {
+    const tab = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.18, 0.24), makeToonMat(bCol));
+    tab.position.set(sx, 0.16, 0.12);
+    body.add(tab);
+    const pin = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), goldPinMat);
+    pin.position.set(sx * 1.07, 0.17, 0.18);
+    body.add(pin);
+  }
+  // Cute Mini Dino/Toy Backpack on the baby's back (pops in behind-the-back chase cam!)
+  const packG = new THREE.Group();
+  packG.position.set(0, 0.38, -0.44);
+  const packMat = makeToonMat(bCol === 0xa6ff2e ? 0xff4fa3 : bCol);
+  const packBody = new THREE.Mesh(makeBeveledBox(0.56, 0.56, 0.28, 0.09, 2), packMat);
+  packBody.castShadow = true;
+  packG.add(packBody);
+  const packPocket = new THREE.Mesh(makeBeveledBox(0.4, 0.24, 0.12, 0.05, 2), makeToonMat(0xffe042));
+  packPocket.position.set(0, -0.1, -0.16);
+  packG.add(packPocket);
+  const packBadge = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.06, 10), makeToonMat(0xffffff));
+  packBadge.rotation.x = Math.PI / 2;
+  packBadge.position.set(0, 0.12, -0.15);
+  packG.add(packBadge);
+  for (const sx of [-0.24, 0.24]) {
+    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.055, 8, 14, Math.PI * 1.15), packMat);
+    strap.position.set(sx, 0.06, 0.14);
+    strap.rotation.y = Math.PI / 2;
+    strap.rotation.z = -0.3;
+    packG.add(strap);
+  }
+  body.add(packG);
 
   // Chubby swinging arms
   const armL = new THREE.Group();
   armL.position.set(-0.46, 0.44, 0);
+  const wristMat = makeToonMat(0xff4fa3);
   const aMeshL = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.26, 10, 14), skinMat);
   aMeshL.position.set(-0.08, -0.15, 0);
   aMeshL.rotation.z = 0.35;
   aMeshL.castShadow = true;
   armL.add(aMeshL);
+  const cuffL = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.135, 0.09, 10), wristMat);
+  cuffL.position.set(-0.14, -0.26, 0); cuffL.rotation.z = 0.35; armL.add(cuffL);
+  const handL = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), skinMat);
+  handL.position.set(-0.17, -0.34, 0.02); armL.add(handL);
   body.add(armL);
 
   const armR = new THREE.Group();
@@ -6557,6 +6850,10 @@ function createBaby(opts = {}) {
   aMeshR.rotation.z = -0.35;
   aMeshR.castShadow = true;
   armR.add(aMeshR);
+  const cuffR = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.135, 0.09, 10), wristMat);
+  cuffR.position.set(0.14, -0.26, 0); cuffR.rotation.z = -0.35; armR.add(cuffR);
+  const handR = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), skinMat);
+  handR.position.set(0.17, -0.34, 0.02); armR.add(handR);
   body.add(armR);
 
   // Oversized Smooth Chibi Head!
@@ -6571,9 +6868,12 @@ function createBaby(opts = {}) {
 
   // Cute sculpted ears
   [-0.56, 0.56].forEach(ex => {
-    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 14), skinMat);
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.145, 14, 12), skinMat);
     ear.position.set(ex, 0.0, -0.02);
     head.add(ear);
+    const earIn = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffa8bd }));
+    earIn.position.set(ex * 1.03, 0.0, 0.04);
+    head.add(earIn);
   });
 
   // Big glossy HDRI-reflective chibi eyes with double catchlights!
@@ -7079,73 +7379,143 @@ function createAdult(x, z, roleIdx = 0) {
   const pantsMat = makeToonMat(role.pants);
   const hairMat = makeToonMat(role.hair);
 
-  // Shadow blob
-  const sh = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.3, 2.3),
-    new THREE.MeshBasicMaterial({ map: TEX.glow, color: 0x000000, transparent: true, opacity: 0.25, depthWrite: false })
-  );
-  sh.rotation.x = -Math.PI / 2; sh.position.y = 0.04;
-  root.add(sh);
-
-  const legL = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.72, 6, 8), pantsMat);
-  legL.position.set(-0.32, 0.72, 0); legL.castShadow = true;
+  // Sculpted stylized comic legs + chunky boots!
+  const bootMat = makeToonMat(0x28233a);
+  const beltMat = makeToonMat(0x1e1930);
+  const goldMat = makeToonMat(0xffd93d);
+  const legL = new THREE.Group();
+  legL.position.set(-0.32, 0.72, 0);
+  const legMeshL = new THREE.Mesh(new THREE.CapsuleGeometry(0.21, 0.68, 6, 10), pantsMat);
+  legMeshL.castShadow = true; legL.add(legMeshL);
+  const bootL = new THREE.Mesh(makeBeveledBox(0.46, 0.34, 0.7, 0.09, 2), bootMat);
+  bootL.position.set(0, -0.54, 0.12); bootL.castShadow = true; legL.add(bootL);
   root.add(legL);
   const legR = legL.clone();
   legR.position.x = 0.32;
   root.add(legR);
 
-  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.74, 1.55, 12), shirtMat);
-  torso.position.y = 1.95; torso.castShadow = true;
+  // Sculpted jacket/shirt torso + belt + gold buckle + collar + role props!
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.74, 1.56, 14), shirtMat);
+  torso.position.y = 1.96; torso.castShadow = true;
   root.add(torso);
+  const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.76, 0.22, 14), beltMat);
+  belt.position.y = 1.32; root.add(belt);
+  const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.26, 0.14), goldMat);
+  buckle.position.set(0, 1.32, 0.74); root.add(buckle);
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.12, 8, 16), makeToonMat(0xfffdf4));
+  collar.rotation.x = Math.PI / 2; collar.position.y = 2.68; root.add(collar);
+  // Role-specific chest/back personality!
+  if (role.cap) {
+    // Cop: gold star badge + radio shoulder pack + back utility pouch
+    const badge = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), goldMat);
+    badge.position.set(0.28, 2.28, 0.66); root.add(badge);
+    const backPack = new THREE.Mesh(makeBeveledBox(0.58, 0.34, 0.24, 0.06, 2), bootMat);
+    backPack.position.set(0, 1.36, -0.78); root.add(backPack);
+    for (const sx of [-0.58, 0.58]) {
+      const ep = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.12, 0.32), goldMat);
+      ep.position.set(sx, 2.62, 0); root.add(ep);
+    }
+  } else if (role.stache) {
+    // Dad: bold red necktie + backpack straps
+    const tie = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.78, 4), makeToonMat(0xff4757));
+    tie.rotation.z = Math.PI; tie.rotation.y = Math.PI / 4; tie.position.set(0, 2.18, 0.7); root.add(tie);
+  } else if (role.bun) {
+    // Mom: cute apron/scarf & bow on back!
+    const apron = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.96, 0.16), makeToonMat(0xfff4e0));
+    apron.position.set(0, 1.72, 0.68); root.add(apron);
+    const bow = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.28, 0.22), makeToonMat(0xff6b8b));
+    bow.position.set(0, 1.44, -0.76); root.add(bow);
+  } else {
+    // Teacher: smart knit vest stripe + bowtie
+    const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.72, 0.26, 14), goldMat);
+    stripe.position.y = 2.02; root.add(stripe);
+    const bowT = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.16, 0.14), makeToonMat(0xff4757));
+    bowT.position.set(0, 2.58, 0.62); root.add(bowT);
+  }
 
-  const armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.78, 6, 8), shirtMat);
-  armL.position.set(-0.85, 2.05, 0); armL.castShadow = true;
+  // Sculpted arms with cuffs + hands!
+  const armL = new THREE.Group();
+  armL.position.set(-0.88, 2.12, 0);
+  const armMeshL = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.74, 6, 10), shirtMat);
+  armMeshL.castShadow = true; armL.add(armMeshL);
+  const handMeshL = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), skin);
+  handMeshL.position.y = -0.5; armL.add(handMeshL);
   root.add(armL);
   const armR = armL.clone();
-  armR.position.x = 0.85;
+  armR.position.x = 0.88;
   root.add(armR);
 
   const head = new THREE.Group();
-  head.position.y = 3.22;
+  head.position.y = 3.32;
   root.add(head);
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.58, 16, 14), skin);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.6, 16, 14), skin);
   skull.castShadow = true;
   head.add(skull);
+  // Ears & nose!
+  for (const ex of [-0.58, 0.58]) {
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), skin);
+    ear.position.set(ex, 0.02, -0.02); head.add(ear);
+  }
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), skin);
+  nose.scale.set(0.95, 0.85, 1.35);
+  nose.position.set(0, -0.04, 0.58); head.add(nose);
 
-  // Angry eyes & thick brows
+  // Angry comic eyes, glossy whites & thick brows
   const eyeMat = new THREE.MeshBasicMaterial({ color: 0x1a1525 });
+  const eyeWMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const browMat = new THREE.MeshBasicMaterial({ color: role.hair });
-  [-0.2, 0.2].forEach((ex, i) => {
-    const e = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 8), eyeMat);
-    e.position.set(ex, 0.06, 0.5);
-    head.add(e);
-    const b = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.075, 0.08), browMat);
-    b.position.set(ex, 0.22, 0.52);
-    b.rotation.z = i === 0 ? -0.38 : 0.38;
+  [-0.21, 0.21].forEach((ex, i) => {
+    const ew = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), eyeWMat);
+    ew.position.set(ex, 0.09, 0.49); head.add(ew);
+    const e = new THREE.Mesh(new THREE.SphereGeometry(0.068, 8, 8), eyeMat);
+    e.position.set(ex, 0.08, 0.58); head.add(e);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.085, 0.09), browMat);
+    b.position.set(ex, 0.24, 0.53);
+    b.rotation.z = i === 0 ? -0.4 : 0.4;
     head.add(b);
   });
   // Frowny mouth
-  const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.038, 6, 12, Math.PI), eyeMat);
-  mouth.position.set(0, -0.24, 0.5);
+  const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.04, 6, 12, Math.PI), eyeMat);
+  mouth.position.set(0, -0.26, 0.5);
   mouth.rotation.z = Math.PI;
   head.add(mouth);
 
-  // Hair / Hat details
+  // Sculpted Hair / Hat details
   if (role.cap) {
-    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.34, 14), makeToonMat(0x1e3a5f));
-    cap.position.y = 0.42; head.add(cap);
-    const visor = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.08, 0.55), makeToonMat(0x0f172a));
-    visor.position.set(0, 0.28, 0.55); head.add(visor);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.61, 0.36, 16), makeToonMat(0x1b3a66));
+    cap.position.y = 0.44; head.add(cap);
+    const bandC = new THREE.Mesh(new THREE.CylinderGeometry(0.625, 0.625, 0.1, 16), goldMat);
+    bandC.position.y = 0.3; head.add(bandC);
+    const emblem = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), goldMat);
+    emblem.position.set(0, 0.46, 0.62); head.add(emblem);
+    const visor = new THREE.Mesh(makeBeveledBox(0.96, 0.09, 0.56, 0.03, 2), makeToonMat(0x0f172a));
+    visor.position.set(0, 0.27, 0.58); head.add(visor);
   } else {
-    const hair = new THREE.Mesh(new THREE.SphereGeometry(0.6, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), hairMat);
+    const hair = new THREE.Mesh(new THREE.SphereGeometry(0.63, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
     hair.position.y = 0.08; head.add(hair);
+    // Back hair volume so NPCs look rich from behind too!
+    const backHair = new THREE.Mesh(new THREE.SphereGeometry(0.56, 14, 10), hairMat);
+    backHair.scale.set(1.02, 0.85, 0.72);
+    backHair.position.set(0, -0.02, -0.24); head.add(backHair);
     if (role.bun) {
-      const bun = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), hairMat);
-      bun.position.set(0, 0.66, -0.18); head.add(bun);
-    }
-    if (role.stache) {
-      const st = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.12, 0.12), hairMat);
-      st.position.set(0, -0.12, 0.54); head.add(st);
+      const bun = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 10), hairMat);
+      bun.position.set(0, 0.68, -0.24); head.add(bun);
+      const pin = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.06, 8, 12), makeToonMat(0xff6b8b));
+      pin.position.set(0, 0.64, -0.24); pin.rotation.x = Math.PI / 2; head.add(pin);
+      const shades = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.18, 0.14), new THREE.MeshBasicMaterial({ color: 0x1a1525 }));
+      shades.position.set(0, 0.08, 0.58); head.add(shades);
+    } else if (role.stache) {
+      const stL = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), hairMat);
+      stL.scale.set(1.3, 0.55, 0.7); stL.position.set(-0.15, -0.14, 0.56); stL.rotation.z = 0.25; head.add(stL);
+      const stR = stL.clone(); stR.position.x = 0.15; stR.rotation.z = -0.25; head.add(stR);
+      const spike = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.42, 6), hairMat);
+      spike.position.set(0, 0.72, 0.12); spike.rotation.x = 0.25; head.add(spike);
+    } else {
+      // Teacher round glasses!
+      for (const gx of [-0.21, 0.21]) {
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.032, 8, 14), goldMat);
+        rim.position.set(gx, 0.09, 0.58); head.add(rim);
+      }
     }
   }
 
@@ -8084,7 +8454,13 @@ function spawnVehicles() {
     ['cart', -64, 32, -Math.PI / 2],
     ['stroller', 32, 16, 0],
     ['juice', -32, -16, Math.PI],
-    ['firetruck', -96, -12, 0]
+    ['firetruck', -96, -12, 0],
+    ['pedal', -128, -96, Math.PI / 2],
+    ['cart', 128, -96, -Math.PI / 2],
+    ['juice', -128, 96, Math.PI / 2],
+    ['stroller', 128, 96, 0],
+    ['firetruck', 0, -160, Math.PI / 2],
+    ['pedal', 0, 160, -Math.PI / 2]
   ];
   for (const [type, x, z, rot] of spawns) {
     vehicles.push(createVehicle(type, x, z, rot));
@@ -8095,7 +8471,9 @@ function spawnAdults() {
   const patrolSpots = [
     [-32, -48], [32, -48], [-32, 48], [32, 48],
     [-64, -32], [64, -32], [-64, 32], [64, 32],
-    [0, -32], [26, 36], [-96, 28], [96, -28]
+    [0, -32], [26, 36], [-96, 28], [96, -28],
+    [-128, -96], [128, -96], [-128, 96], [128, 96],
+    [-32, -160], [32, 160], [-160, -32], [160, 32]
   ];
   patrolSpots.forEach(([x, z], i) => {
     adults.push(createAdult(x, z, i));
@@ -10567,7 +10945,7 @@ function updateLighting(dt) {
     skyUniforms.bottomColor.value.copy(_skyBotDay).lerp(_skyBotSunset, sunsetFactor * 0.6).lerp(_skyBotNight, nightFactor * 0.94);
     tmpColor.copy(fogDay).lerp(fogSunset, sunsetFactor * 0.9).lerp(fogNight, nightFactor * 0.95);
     scene.fog.color.copy(tmpColor);
-    scene.fog.density = lerp(0.0034, 0.0048, nightFactor);
+    scene.fog.density = lerp(0.0017, 0.0028, nightFactor);
   }
 
   // Soft warm rim fill light gently trailing baby so neon diaper & glossy eyes pop at night!
@@ -11637,8 +12015,8 @@ function drawMinimap() {
   mmCtx.fillStyle = '#4e5568';
   const rw = ROAD_WIDTH * scale;
   for (const rc of ROAD_CENTERS) {
-    mmCtx.fillRect(tx(rc) - rw / 2, ty(-114), rw, 228 * scale);
-    mmCtx.fillRect(tx(-114), ty(rc) - rw / 2, 228 * scale, rw);
+    mmCtx.fillRect(tx(rc) - rw / 2, ty(-178), rw, 356 * scale);
+    mmCtx.fillRect(tx(-178), ty(rc) - rw / 2, 356 * scale, rw);
   }
 
   // Glowing Brawl Portal diamond on City Minimap!
@@ -11720,6 +12098,7 @@ let ambientEmitTimer = 0;
 let skidTimer = 0;
 
 function updateWorldInteractions(dt, time) {
+  if (ferrisWheelGroup) ferrisWheelGroup.rotation.z += dt * 0.42;
   // Animate swirling GLSL portal vortices & emit portal sparks + Brawl fire braziers!
   for (const u of portalUniforms) u.value = time;
   if (cityPortalLight) cityPortalLight.intensity = 3.2 + Math.sin(time * 5.2) * 0.9;
