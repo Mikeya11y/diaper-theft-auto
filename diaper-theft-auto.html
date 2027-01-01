@@ -2989,81 +2989,105 @@ function buildTextures() {
   // 4. Funky Neon Diaper Texture!
   {
     const { c, ctx } = makeCanvas(256, 128);
-    // Soft cotton base
-    ctx.fillStyle = '#fffdf8';
+    // Clean white baby diaper with bright pink 5-petal flowers (matches user reference!)
+    ctx.fillStyle = '#f5f6fb';
     ctx.fillRect(0, 0, 256, 128);
-    // Subtle quilted dimples
-    ctx.fillStyle = 'rgba(200, 215, 240, 0.25)';
-    for (let x = 8; x < 256; x += 16) {
-      for (let y = 34; y < 120; y += 16) {
-        ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+    // Soft cotton belly/leg shading seam
+    const dg = ctx.createLinearGradient(0, 0, 0, 128);
+    dg.addColorStop(0, '#eef1fa');
+    dg.addColorStop(0.22, '#ffffff');
+    dg.addColorStop(0.76, '#f4f6fc');
+    dg.addColorStop(1, '#dce2f0');
+    ctx.fillStyle = dg;
+    ctx.fillRect(0, 0, 256, 128);
+    // Soft stitched waistband edge
+    ctx.fillStyle = '#e7ebf6';
+    ctx.fillRect(0, 0, 256, 18);
+    ctx.strokeStyle = 'rgba(130, 138, 172, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(0, 19); ctx.lineTo(256, 19); ctx.stroke();
+    ctx.setLineDash([]);
+    // Draw cute pink 5-petal flowers around front & back
+    const drawFlower = (fx, fy, r, rot = 0) => {
+      ctx.save();
+      ctx.translate(fx, fy);
+      ctx.rotate(rot);
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        ctx.save();
+        ctx.rotate(a);
+        ctx.fillStyle = i % 2 === 0 ? '#ff4fa3' : '#ff6eb6';
+        ctx.beginPath();
+        ctx.ellipse(r * 0.62, 0, r * 0.56, r * 0.34, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
       }
-    }
-    // Electric zig-zag stripe band
-    ctx.lineWidth = 8;
-    ctx.strokeStyle = '#00f5d4';
-    ctx.beginPath();
-    for (let x = 0; x <= 256; x += 16) {
-      const y = (x / 16) % 2 === 0 ? 52 : 68;
-      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-    // Second hot pink zig-zag
-    ctx.lineWidth = 5;
-    ctx.strokeStyle = '#ff3ea5';
-    ctx.beginPath();
-    for (let x = 0; x <= 256; x += 16) {
-      const y = (x / 16) % 2 === 0 ? 92 : 104;
-      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-    // Neon waistband
-    const wg = ctx.createLinearGradient(0, 0, 256, 0);
-    wg.addColorStop(0, '#a8ff00');
-    wg.addColorStop(0.5, '#00f5d4');
-    wg.addColorStop(1, '#ff3ea5');
-    ctx.fillStyle = wg;
-    ctx.fillRect(0, 0, 256, 26);
-    ctx.strokeStyle = '#221c35';
-    ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(0, 26); ctx.lineTo(256, 26); ctx.stroke();
-    // Stars & lightning bolts
-    const drawStar = (cx, cy, r, col) => {
-      ctx.fillStyle = col;
-      ctx.strokeStyle = '#221c35';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      for (let i = 0; i < 10; i++) {
-        const ang = (i * Math.PI) / 5 - Math.PI / 2;
-        const rr = i % 2 === 0 ? r : r * 0.45;
-        const px = cx + Math.cos(ang) * rr;
-        const py = cy + Math.sin(ang) * rr;
-        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      }
-      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffe3f1';
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
     };
-    const drawBolt = (cx, cy, s, col) => {
-      ctx.fillStyle = col;
-      ctx.strokeStyle = '#221c35';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(cx + 2 * s, cy - 12 * s);
-      ctx.lineTo(cx - 7 * s, cy + 1 * s);
-      ctx.lineTo(cx - 1 * s, cy + 1 * s);
-      ctx.lineTo(cx - 4 * s, cy + 13 * s);
-      ctx.lineTo(cx + 7 * s, cy - 2 * s);
-      ctx.lineTo(cx + 1 * s, cy - 2 * s);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-    };
-    drawStar(36, 80, 12, '#ffe600');
-    drawBolt(96, 78, 1.0, '#ffea00');
-    drawStar(154, 78, 11, '#a6ff2e');
-    drawBolt(218, 76, 1.0, '#38b6ff');
-    // Side neon velcro tabs
-    ctx.fillStyle = '#ffea00';
-    ctx.fillRect(0, 6, 18, 16);
-    ctx.fillRect(238, 6, 18, 16);
+    drawFlower(44, 66, 20, 0.2);
+    drawFlower(98, 56, 11, 0.7);
+    drawFlower(142, 68, 22, -0.3);
+    drawFlower(196, 54, 13, 0.5);
+    drawFlower(236, 70, 18, 0.1);
+    drawFlower(18, 42, 10, -0.4);
+    drawFlower(118, 86, 10, 0.9);
+    // Subtle pink leg elastic trim
+    ctx.strokeStyle = 'rgba(255, 105, 178, 0.45)';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(0, 118); ctx.lineTo(256, 118); ctx.stroke();
     TEX.diaper = toTex(c, 1, 1);
+
+    // Rich chestnut-brown painted hair strands texture (matches reference!)
+    const { c: hc, ctx: hctx } = makeCanvas(256, 256);
+    hctx.fillStyle = '#6c3e1e';
+    hctx.fillRect(0, 0, 256, 256);
+    for (let x = 0; x < 256; x += 6) {
+      const dark = (x / 6) % 2 === 0;
+      hctx.fillStyle = dark ? 'rgba(62, 32, 12, 0.55)' : 'rgba(148, 92, 48, 0.42)';
+      hctx.fillRect(x, 0, 3, 256);
+    }
+    for (let i = 0; i < 90; i++) {
+      hctx.strokeStyle = i % 3 === 0 ? 'rgba(196, 136, 82, 0.32)' : 'rgba(46, 22, 8, 0.38)';
+      hctx.lineWidth = 2;
+      const sx = rand(0, 256);
+      hctx.beginPath(); hctx.moveTo(sx, 0); hctx.quadraticCurveTo(sx + rand(-10, 10), 128, sx + rand(-6, 6), 256); hctx.stroke();
+    }
+    TEX.hairStrands = toTex(hc, 2, 1);
+
+    // Hot pink polka-dot bow texture (matches reference!)
+    const { c: bc2, ctx: bctx2 } = makeCanvas(128, 128);
+    const bg2 = bctx2.createLinearGradient(0, 0, 0, 128);
+    bg2.addColorStop(0, '#ff6bc8');
+    bg2.addColorStop(0.5, '#e83fa2');
+    bg2.addColorStop(1, '#c92a88');
+    bctx2.fillStyle = bg2;
+    bctx2.fillRect(0, 0, 128, 128);
+    bctx2.fillStyle = 'rgba(255, 240, 250, 0.88)';
+    for (let ry = 18; ry < 128; ry += 32) {
+      for (let rx = (ry % 64 === 18 ? 16 : 32); rx < 128; rx += 32) {
+        bctx2.beginPath(); bctx2.arc(rx, ry, 7.5, 0, Math.PI * 2); bctx2.fill();
+      }
+    }
+    TEX.bowPolka = toTex(bc2, 1, 1);
+
+    // Glowing comic skyscraper window grid for the 42 horizon skyline towers!
+    const { c: wc, ctx: wctx } = makeCanvas(128, 256);
+    wctx.fillStyle = '#ffffff';
+    wctx.fillRect(0, 0, 128, 256);
+    for (let wy = 14; wy < 246; wy += 24) {
+      for (let wx = 10; wx < 120; wx += 22) {
+        const lit = Math.random() > 0.34;
+        wctx.fillStyle = lit ? 'rgba(255, 244, 184, 0.88)' : 'rgba(32, 36, 72, 0.42)';
+        wctx.fillRect(wx, wy, 14, 14);
+        wctx.strokeStyle = 'rgba(28, 21, 51, 0.35)';
+        wctx.lineWidth = 1.5;
+        wctx.strokeRect(wx, wy, 14, 14);
+      }
+    }
+    TEX.skylineWin = toTex(wc, 1, 2);
   }
   // 5. Building Window Emissive Map (glowing warm windows at night!)
   {
@@ -6286,10 +6310,37 @@ function buildIceCreamPark(cx, cz) {
   const scoop2 = new THREE.Mesh(new THREE.SphereGeometry(2.2, 28, 22), makeGlossMat(0x7af5cb, { clearcoat: 0.6 }));
   scoop2.position.set(-1.6, 21.8, 0);
   g.add(scoop2);
-  addAwning(g, TEX.awningRed, 16, 3.0, 0, 5.2, -8.7, Math.PI);
-  addWindowPanel(g, 13, 4.5, 0, 8.5, -7.62, Math.PI, 3, 1);
-  addWindowPanel(g, 13, 4.5, 0, 8.5, 7.62, 0, 3, 1);
-  addSignBoard(g, 'SCOOPS', 'SUGAR RUSH', '#ff85c0', '#fffde0', 14, 4, 0, 12.1, -8.0, Math.PI);
+  // Corner trim columns so SCOOPS feels architectural instead of a flat box
+  const trimColMat = makeToonMat(0xfff5e4);
+  for (const cxp of [-9.1, 9.1]) {
+    for (const czp of [-7.55, 7.55]) {
+      const col = new THREE.Mesh(makeBeveledBox(1.1, 11.7, 1.1, 0.2, 2), trimColMat);
+      col.position.set(cxp, 5.85, czp); g.add(col);
+    }
+  }
+  // Real ground-floor glass shop door + handles + glowing display windows on both front & back!
+  for (const [zf, ry] of [[-7.62, Math.PI], [7.62, 0]]) {
+    const dir = zf > 0 ? 1 : -1;
+    const doorFrame = new THREE.Mesh(makeBeveledBox(4.2, 5.0, 0.35, 0.1, 2), makeToonMat(0x2d234a));
+    doorFrame.position.set(0, 2.5, zf + dir * 0.08); g.add(doorFrame);
+    const doorGlass = new THREE.Mesh(new THREE.BoxGeometry(3.3, 4.3, 0.16), makeToonMat(0x7af5ff, { emissive: 0x3bd4ff, emissiveIntensity: 0.28 }));
+    doorGlass.position.set(0, 2.45, zf + dir * 0.22); g.add(doorGlass);
+    const handle = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.1, 0.22), makeToonMat(0xffd93d));
+    handle.position.set(0.45, 2.3, zf + dir * 0.32); g.add(handle);
+    // Flanking display windows
+    for (const wx of [-5.2, 5.2]) {
+      const wFrame = new THREE.Mesh(makeBeveledBox(4.4, 3.6, 0.3, 0.1, 2), trimColMat);
+      wFrame.position.set(wx, 2.9, zf + dir * 0.08); g.add(wFrame);
+      const wPane = new THREE.Mesh(new THREE.BoxGeometry(3.7, 2.9, 0.14), makeToonMat(0xffe999, { emissive: 0xffd166, emissiveIntensity: 0.22 }));
+      wPane.position.set(wx, 2.9, zf + dir * 0.2); g.add(wPane);
+    }
+  }
+  addAwning(g, TEX.awningRed, 17.5, 3.2, 0, 5.6, -8.8, Math.PI);
+  addAwning(g, TEX.awningRed, 17.5, 3.2, 0, 5.6, 8.8, 0);
+  addWindowPanel(g, 13, 3.8, 0, 8.8, -7.62, Math.PI, 3, 1);
+  addWindowPanel(g, 13, 3.8, 0, 8.8, 7.62, 0, 3, 1);
+  addSignBoard(g, 'SCOOPS', 'SUGAR RUSH', '#ff85c0', '#fffde0', 14.8, 4.2, 0, 12.1, -8.1, Math.PI);
+  addSignBoard(g, 'SCOOPS', 'SUGAR RUSH', '#ff85c0', '#fffde0', 14.8, 4.2, 0, 12.1, 8.1, 0);
   outlineObjectGroup(g, 1.022, 0.8);
   scene.add(g);
   addCollider(cx, cz, 18, 15, 22);
@@ -6561,7 +6612,7 @@ function buildHorizonSkyline() {
     outItems.push({ x, y: h / 2 - 1, z, ry: rand(0, 0.35), sx: w + 1.4, sy: h + 1.2, sz: d + 1.4 });
   }
   const boxG = new THREE.BoxGeometry(1, 1, 1);
-  makeInstanced(boxG, makeToonMat(0xffffff), bodyItems, { useColor: true });
+  makeInstanced(boxG, makeToonMat(0xffffff, { map: TEX.skylineWin }), bodyItems, { useColor: true });
   makeInstanced(boxG, makeToonMat(0xffffff, { emissive: 0xffe880, emissiveIntensity: 0.16 }), trimItems, { useColor: true });
   makeInstanced(boxG, INK_MAT, outItems, {});
 }
@@ -6737,199 +6788,206 @@ function createBaby(opts = {}) {
   blob.position.y = 0.04;
   root.add(blob);
 
-  // Chubby waddling legs & feet (smooth sculpted!)
-  const legL = new THREE.Group();
-  legL.position.set(-0.24, 0.38, 0);
-  const shoeAccentMat = makeToonMat(opts.bandColor !== undefined ? opts.bandColor : 0x3bd4ff);
-  const shoeWhiteMat = makeToonMat(0xfffdf8);
-  const shoeSoleMat = makeToonMat(0x2d2a45);
-  const footL = new THREE.Mesh(new THREE.SphereGeometry(0.19, 14, 10), shoeWhiteMat);
-  footL.scale.set(1.05, 0.76, 1.5);
-  footL.position.set(0, -0.21, 0.08);
-  footL.castShadow = true;
-  legL.add(footL);
-  const soleL = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 0.09, 12), shoeSoleMat);
-  soleL.scale.set(1.02, 1, 1.42);
-  soleL.position.set(0, -0.31, 0.08);
-  legL.add(soleL);
-  const tongueL = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.09, 0.14), shoeAccentMat);
-  tongueL.position.set(0, -0.1, 0.14);
-  legL.add(tongueL);
-  const heelL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.12, 0.1), shoeAccentMat);
-  heelL.position.set(0, -0.18, -0.18);
-  legL.add(heelL);
-  const thighL = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.32, 18), skinMat);
-  thighL.position.y = -0.05;
-  legL.add(thighL);
-  squash.add(legL);
+  // Reference-matched rich chestnut hair + pink polka-dot bow materials!
+  const refHairMat = makeToonMat(0xffffff, { map: TEX.hairStrands });
+  const refBowMat = makeToonMat(0xffffff, { map: TEX.bowPolka });
+  const refWhiteMat = makeToonMat(0xfffdf8);
+  const bCol = opts.bandColor !== undefined ? opts.bandColor : 0xff6eb6;
 
+  // Chubby tapered toddler legs & cute bare feet with little toes!
+  const legL = new THREE.Group();
+  legL.position.set(-0.23, 0.42, 0);
+  const thighL = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.125, 0.42, 16), skinMat);
+  thighL.position.y = -0.06; thighL.castShadow = true; legL.add(thighL);
+  const footL = new THREE.Mesh(new THREE.SphereGeometry(0.145, 14, 12), skinMat);
+  footL.scale.set(1.0, 0.65, 1.48); footL.position.set(0, -0.28, 0.08); footL.castShadow = true; legL.add(footL);
+  // 4 cute tiny toes peeking out front
+  for (let ti = 0; ti < 4; ti++) {
+    const toe = new THREE.Mesh(new THREE.SphereGeometry(0.036 - ti * 0.004, 8, 6), skinMat);
+    toe.position.set(-0.075 + ti * 0.048, -0.31, 0.25 - ti * 0.014);
+    legL.add(toe);
+  }
+  squash.add(legL);
   const legR = legL.clone();
-  legR.position.x = 0.24;
+  legR.position.x = 0.23;
+  // Mirror toe positions slightly on right foot
+  legR.scale.x = -1;
   squash.add(legR);
 
-  // Body pivot for waddle tilt
+  // Body pivot for bouncy waddle tilt
   const body = new THREE.Group();
-  body.position.y = 0.68;
+  body.position.y = 0.64;
   squash.add(body);
 
-  // Funky Neon Patterned Diaper (plump smooth!)
-  const diaper = new THREE.Mesh(new THREE.SphereGeometry(0.56, 30, 24), diaperMat);
-  diaper.scale.set(1.06, 0.84, 1.0);
-  diaper.position.y = -0.04;
+  // Crisp White Flower-Patterned Diaper + Cute Rounded Side Button Tabs!
+  const diaper = new THREE.Mesh(new THREE.SphereGeometry(0.54, 28, 22), diaperMat);
+  diaper.scale.set(1.05, 0.80, 0.96);
+  diaper.position.y = -0.02;
   diaper.rotation.y = Math.PI * 0.5;
   diaper.castShadow = true;
   body.add(diaper);
+  // Subtle rounded pink side fastening buttons (matches baby_ref.jpg!)
+  for (const sx of [-0.52, 0.52]) {
+    const sideBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.08, 12), makeToonMat(bCol));
+    sideBtn.rotation.z = Math.PI / 2;
+    sideBtn.position.set(sx, 0.10, 0.06);
+    body.add(sideBtn);
+    const sideIn = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.1, 10), refWhiteMat);
+    sideIn.rotation.z = Math.PI / 2;
+    sideIn.position.set(sx, 0.10, 0.06);
+    body.add(sideIn);
+  }
 
-  // Plump glossy neon waistband ring for extra pop!
-  const bCol = opts.bandColor !== undefined ? opts.bandColor : 0xa6ff2e;
-  const band = new THREE.Mesh(
-    new THREE.TorusGeometry(0.49, 0.068, 14, 34),
-    makeGlossMat(bCol, { emissive: bCol, emissiveIntensity: 0.28, roughness: 0.28 })
-  );
-  band.rotation.x = Math.PI / 2;
-  band.position.y = 0.22;
-  body.add(band);
-
-  // Cute bare baby tummy / chest + neon diaper suspender straps + gold pins!
-  const chest = new THREE.Mesh(new THREE.SphereGeometry(0.44, 24, 20), skinMat);
-  chest.position.y = 0.34;
-  chest.scale.set(1.0, 0.88, 0.92);
+  // Cute Pear-Shaped Bare Toddler Tummy + Tiny Belly Button + Smooth Neck!
+  const chest = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.48, 0.68, 20), skinMat);
+  chest.position.y = 0.44;
+  chest.scale.set(1.02, 1.0, 0.92);
   chest.castShadow = true;
   body.add(chest);
-  const goldPinMat = makeToonMat(0xffd93d);
-  for (const sx of [-0.46, 0.46]) {
-    const tab = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.18, 0.24), makeToonMat(bCol));
-    tab.position.set(sx, 0.16, 0.12);
-    body.add(tab);
-    const pin = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), goldPinMat);
-    pin.position.set(sx * 1.07, 0.17, 0.18);
-    body.add(pin);
-  }
-  // Cute Mini Dino/Toy Backpack on the baby's back (pops in behind-the-back chase cam!)
-  const packG = new THREE.Group();
-  packG.position.set(0, 0.38, -0.44);
-  const packMat = makeToonMat(bCol === 0xa6ff2e ? 0xff4fa3 : bCol);
-  const packBody = new THREE.Mesh(makeBeveledBox(0.56, 0.56, 0.28, 0.09, 2), packMat);
-  packBody.castShadow = true;
-  packG.add(packBody);
-  const packPocket = new THREE.Mesh(makeBeveledBox(0.4, 0.24, 0.12, 0.05, 2), makeToonMat(0xffe042));
-  packPocket.position.set(0, -0.1, -0.16);
-  packG.add(packPocket);
-  const packBadge = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.06, 10), makeToonMat(0xffffff));
-  packBadge.rotation.x = Math.PI / 2;
-  packBadge.position.set(0, 0.12, -0.15);
-  packG.add(packBadge);
-  for (const sx of [-0.24, 0.24]) {
-    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.055, 8, 14, Math.PI * 1.15), packMat);
-    strap.position.set(sx, 0.06, 0.14);
-    strap.rotation.y = Math.PI / 2;
-    strap.rotation.z = -0.3;
-    packG.add(strap);
-  }
-  body.add(packG);
+  const belly = new THREE.Mesh(new THREE.SphereGeometry(0.45, 22, 18), skinMat);
+  belly.position.set(0, 0.30, 0.06);
+  belly.scale.set(1.04, 0.80, 0.92);
+  body.add(belly);
+  const bellyBtn = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 6), new THREE.MeshBasicMaterial({ color: 0xc98a6b }));
+  bellyBtn.position.set(0, 0.25, 0.46);
+  body.add(bellyBtn);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.24, 0.22, 14), skinMat);
+  neck.position.y = 0.78;
+  body.add(neck);
 
-  // Chubby swinging arms
+  // Relaxed Natural A-Pose Toddler Arms (angled naturally downward/outward, NO floating wristbands!)
   const armL = new THREE.Group();
-  armL.position.set(-0.46, 0.44, 0);
-  const wristMat = makeToonMat(0xff4fa3);
-  const aMeshL = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.26, 10, 14), skinMat);
-  aMeshL.position.set(-0.08, -0.15, 0);
-  aMeshL.rotation.z = 0.35;
+  armL.position.set(-0.31, 0.64, 0);
+  const aMeshL = new THREE.Mesh(new THREE.CapsuleGeometry(0.105, 0.44, 10, 12), skinMat);
+  aMeshL.position.set(-0.18, -0.22, 0.03);
+  aMeshL.rotation.z = -0.68;
   aMeshL.castShadow = true;
   armL.add(aMeshL);
-  const cuffL = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.135, 0.09, 10), wristMat);
-  cuffL.position.set(-0.14, -0.26, 0); cuffL.rotation.z = 0.35; armL.add(cuffL);
-  const handL = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), skinMat);
-  handL.position.set(-0.17, -0.34, 0.02); armL.add(handL);
+  const handL = new THREE.Mesh(new THREE.SphereGeometry(0.105, 10, 8), skinMat);
+  handL.scale.set(1.15, 0.75, 0.9);
+  handL.position.set(-0.36, -0.44, 0.05);
+  armL.add(handL);
   body.add(armL);
 
   const armR = new THREE.Group();
-  armR.position.set(0.46, 0.44, 0);
-  const aMeshR = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.26, 10, 14), skinMat);
-  aMeshR.position.set(0.08, -0.15, 0);
-  aMeshR.rotation.z = -0.35;
+  armR.position.set(0.31, 0.64, 0);
+  const aMeshR = new THREE.Mesh(new THREE.CapsuleGeometry(0.105, 0.44, 10, 12), skinMat);
+  aMeshR.position.set(0.18, -0.22, 0.03);
+  aMeshR.rotation.z = 0.68;
   aMeshR.castShadow = true;
   armR.add(aMeshR);
-  const cuffR = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.135, 0.09, 10), wristMat);
-  cuffR.position.set(0.14, -0.26, 0); cuffR.rotation.z = -0.35; armR.add(cuffR);
-  const handR = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), skinMat);
-  handR.position.set(0.17, -0.34, 0.02); armR.add(handR);
+  const handR = new THREE.Mesh(new THREE.SphereGeometry(0.105, 10, 8), skinMat);
+  handR.scale.set(1.15, 0.75, 0.9);
+  handR.position.set(0.36, -0.44, 0.05);
+  armR.add(handR);
   body.add(armR);
 
-  // Oversized Smooth Chibi Head!
+  // Bigger Expressive Chibi Head (just like baby_ref.jpg!)
   const head = new THREE.Group();
-  head.position.y = 0.98;
+  head.position.y = 1.24;
   body.add(head);
 
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.56, 36, 28), skinMat);
-  skull.scale.set(1.06, 0.98, 1.0);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.64, 34, 26), skinMat);
+  skull.scale.set(1.10, 1.0, 1.02);
   skull.castShadow = true;
   head.add(skull);
 
-  // Cute sculpted ears
-  [-0.56, 0.56].forEach(ex => {
-    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.145, 14, 12), skinMat);
-    ear.position.set(ex, 0.0, -0.02);
+  // Sculpted ears with cute inner pink ear detail
+  [-0.66, 0.66].forEach(ex => {
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 12), skinMat);
+    ear.scale.set(0.75, 1.1, 0.75);
+    ear.position.set(ex, -0.05, -0.02);
     head.add(ear);
-    const earIn = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffa8bd }));
-    earIn.position.set(ex * 1.03, 0.0, 0.04);
+    const earIn = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicMaterial({ color: 0xf4a0b2 }));
+    earIn.scale.set(0.5, 0.9, 0.5);
+    earIn.position.set(ex * 1.02, -0.05, 0.04);
     head.add(earIn);
   });
 
+  // === FULL SCULPTED CHESTNUT-BROWN HAIR + SCALLOPED BANGS + SIDE WISPS (Matches Reference!) ===
+  // Main hair cap wrapping crown & back of the head (so back view looks FULL & adorable!)
+  const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.665, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.56), refHairMat);
+  hairBack.scale.set(1.11, 1.03, 1.05);
+  hairBack.position.set(0, 0.05, -0.05);
+  hairBack.rotation.x = -0.34;
+  hairBack.castShadow = true;
+  head.add(hairBack);
+  // Full rounded back hair puff covering nape cleanly
+  const hairNape = new THREE.Mesh(new THREE.SphereGeometry(0.64, 22, 16), refHairMat);
+  hairNape.scale.set(1.06, 0.88, 0.76);
+  hairNape.position.set(0, -0.02, -0.26);
+  head.add(hairNape);
+  // Rounded side volume puffs framing temples
+  for (const sx of [-0.56, 0.56]) {
+    const hSide = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 12), refHairMat);
+    hSide.scale.set(0.75, 1.15, 0.95);
+    hSide.position.set(sx, 0.22, 0.06);
+    head.add(hSide);
+    // Cute curved sideburn wisps right in front of the ears!
+    const wisp = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.36, 8), refHairMat);
+    wisp.rotation.z = sx < 0 ? 2.85 : -2.85;
+    wisp.rotation.x = 0.25;
+    wisp.position.set(sx * 0.92, 0.20, 0.39);
+    head.add(wisp);
+  }
+  // Scalloped baby bangs across the forehead (framing the big face & ultimate face-swap!)
+  for (let bi = -2; bi <= 2; bi++) {
+    const bang = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), refHairMat);
+    bang.scale.set(0.92, 0.78, 0.62);
+    bang.position.set(bi * 0.16, 0.49 - Math.abs(bi) * 0.03, 0.51 - Math.abs(bi) * 0.04);
+    head.add(bang);
+  }
+
   // Big glossy HDRI-reflective chibi eyes with double catchlights!
   const eyes = [];
-  [-0.22, 0.22].forEach(ex => {
+  [-0.25, 0.25].forEach(ex => {
     const eGroup = new THREE.Group();
-    eGroup.position.set(ex, 0.06, 0.47);
-    const white = new THREE.Mesh(new THREE.SphereGeometry(0.145, 22, 18), eyeWhiteMat);
-    white.scale.set(1, 1.12, 0.55);
+    eGroup.position.set(ex, 0.04, 0.58);
+    const white = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 16), eyeWhiteMat);
+    white.scale.set(1, 1.12, 0.52);
     eGroup.add(white);
-    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.092, 18, 14), pupilMat);
-    pupil.position.set(0, -0.01, 0.06);
-    pupil.scale.set(1, 1.08, 0.5);
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.10, 16, 12), pupilMat);
+    pupil.position.set(0, -0.01, 0.062);
+    pupil.scale.set(1, 1.08, 0.48);
     eGroup.add(pupil);
-    // Double sparkle catchlights (Pixar/Blender eye luster!)
-    const spark1 = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    spark1.position.set(0.035, 0.04, 0.095);
+    const spark1 = new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    spark1.position.set(0.038, 0.042, 0.10);
     eGroup.add(spark1);
-    const spark2 = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    spark2.position.set(-0.032, -0.032, 0.094);
+    const spark2 = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    spark2.position.set(-0.034, -0.034, 0.098);
     eGroup.add(spark2);
     head.add(eGroup);
     eyes.push(eGroup);
   });
 
   // Mischievous rounded eyebrows (tilt fiercer as Tantrum Stars rise!)
-  const browMat = new THREE.MeshStandardMaterial({ color: 0x5c361c, roughness: 0.6 });
-  const browL = new THREE.Mesh(makeBeveledBox(0.21, 0.055, 0.055, 0.022, 2), browMat);
-  browL.position.set(-0.22, 0.25, 0.51);
-  browL.rotation.z = -0.18;
+  const browMat = new THREE.MeshBasicMaterial({ color: 0x5c3419 });
+  const browL = new THREE.Mesh(makeBeveledBox(0.23, 0.06, 0.06, 0.024, 2), browMat);
+  browL.position.set(-0.25, 0.23, 0.65);
+  browL.rotation.z = -0.16;
   head.add(browL);
   const browR = browL.clone();
-  browR.position.x = 0.22;
-  browR.rotation.z = 0.18;
+  browR.position.x = 0.25;
+  browR.rotation.z = 0.16;
   head.add(browR);
 
   // Rosy cheeks
-  [-0.36, 0.36].forEach(cx => {
-    const c = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 12), cheekMat);
-    c.position.set(cx, -0.08, 0.44);
-    c.scale.set(1.2, 0.72, 0.35);
+  [-0.41, 0.41].forEach(cx => {
+    const c = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 10), cheekMat);
+    c.position.set(cx, -0.10, 0.52);
+    c.scale.set(1.2, 0.72, 0.32);
     head.add(c);
   });
 
   // Tiny button nose
-  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 12), makeToonMat(0xf5b393, { roughness: 0.42 }));
-  nose.position.set(0, -0.04, 0.56);
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.082, 12, 10), makeToonMat(0xf5b393));
+  nose.position.set(0, -0.05, 0.66);
   head.add(nose);
 
   // Signature Pacifier!
   const paciGroup = new THREE.Group();
-  paciGroup.position.set(0, -0.2, 0.54);
-  const shield = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.17, 0.15, 0.06, 14),
-    makeToonMat(0x00f5d4, { roughness: 0.25 })
-  );
+  paciGroup.position.set(0, -0.23, 0.63);
+  const shield = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.15, 0.06, 14), makeToonMat(0x00f5d4));
   shield.rotation.x = Math.PI / 2;
   shield.scale.set(1.15, 1, 0.85);
   paciGroup.add(shield);
@@ -6942,17 +7000,41 @@ function createBaby(opts = {}) {
   paciGroup.add(ring);
   head.add(paciGroup);
 
-  // Bouncy Curly Hair Swirl on top!
+  // === HIGH SPROUT PONYTAIL + WHITE ELASTIC + BIG PINK POLKA-DOT BOW (Signature silhouette!) ===
   const curl = new THREE.Group();
-  curl.position.set(0, 0.55, 0.08);
-  const curlRing = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.055, 8, 16, Math.PI * 1.55), hairMat);
-  curlRing.rotation.set(0.3, Math.PI * 0.5, 0.2);
-  curlRing.position.y = 0.08;
-  curlRing.castShadow = true;
-  curl.add(curlRing);
-  const curlTip = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), hairMat);
-  curlTip.position.set(0, 0.12, 0.13);
-  curl.add(curlTip);
+  curl.position.set(0, 0.64, 0.04);
+  // White elastic tie ring
+  const elastic = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.042, 8, 16), refWhiteMat);
+  elastic.rotation.x = Math.PI / 2;
+  elastic.position.y = 0.06;
+  curl.add(elastic);
+  // Sculpted Pink Polka-Dot Bow (left/right pinched loops + center knot!)
+  const bowG = new THREE.Group();
+  bowG.position.set(0, 0.12, 0.11);
+  for (const sx of [-1, 1]) {
+    const loop = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 12), refBowMat);
+    loop.scale.set(1.15, 0.72, 0.46);
+    loop.position.set(sx * 0.21, 0.02, 0);
+    loop.rotation.z = sx * -0.22;
+    loop.castShadow = true;
+    bowG.add(loop);
+  }
+  const knot = new THREE.Mesh(makeBeveledBox(0.15, 0.17, 0.16, 0.05, 2), refBowMat);
+  knot.position.set(0, 0.01, 0.02);
+  bowG.add(knot);
+  curl.add(bowG);
+  // 3 curved fanned sprout hair tips shooting upward (matches baby_ref.jpg!)
+  const sproutCurves = [
+    new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.04, 0), new THREE.Vector3(-0.08, 0.28, -0.02), new THREE.Vector3(-0.28, 0.48, -0.04)]),
+    new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.04, 0), new THREE.Vector3(0.02, 0.30, 0.0), new THREE.Vector3(0.05, 0.50, 0.02)]),
+    new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.04, 0), new THREE.Vector3(0.09, 0.26, -0.02), new THREE.Vector3(0.28, 0.42, -0.04)])
+  ];
+  sproutCurves.forEach((cv, idx) => {
+    const r = idx === 1 ? 0.068 : 0.058;
+    const sp = new THREE.Mesh(new THREE.TubeGeometry(cv, 10, r, 8, false), refHairMat);
+    sp.castShadow = true;
+    curl.add(sp);
+  });
   head.add(curl);
 
   // Ultimate Skill Face Swap Group (hidden until Q / AAG! Ultimate triggers for 3.0s!)
@@ -6962,8 +7044,8 @@ function createBaby(opts = {}) {
     map: TEX.ultiFace, transparent: true, alphaTest: 0.08, side: THREE.DoubleSide
   });
   // Large bold comic face mask right over the baby's face!
-  const ultiFront = new THREE.Mesh(new THREE.PlaneGeometry(1.52, 1.52), ultiFaceMat);
-  ultiFront.position.set(0, 0.05, 0.61);
+  const ultiFront = new THREE.Mesh(new THREE.PlaneGeometry(1.62, 1.62), ultiFaceMat);
+  ultiFront.position.set(0, 0.06, 0.72);
   ultiGroup.add(ultiFront);
   // Subtle fiery spinning super-aura halo behind the head
   const ultiHaloMat = new THREE.MeshBasicMaterial({ color: 0xffae1a });
@@ -6995,7 +7077,7 @@ function createBaby(opts = {}) {
       if ('SRGBColorSpace' in THREE) tagTex.colorSpace = THREE.SRGBColorSpace;
       tagSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tagTex, transparent: true, depthTest: false }));
       tagSprite.scale.set(3.2, 0.85, 1);
-      tagSprite.position.set(0, 2.75, 0);
+      tagSprite.position.set(0, 3.45, 0);
       tagSprite.renderOrder = 8;
       root.add(tagSprite);
     }
@@ -7222,9 +7304,15 @@ function createVehicle(type, x, z, rot = 0) {
     const grille = new THREE.Mesh(makeBeveledBox(1.3, 0.52, 0.2, 0.08, 2), makeGlossMat(0xf4f7fb, { metalness: 0.9, roughness: 0.14 }));
     grille.position.set(0, 0.88, 1.84);
     body.add(grille);
-    const spoiler = new THREE.Mesh(makeBeveledBox(2.2, 0.2, 0.62, 0.07, 2), makeGlossMat(0x221c35, { roughness: 0.28 }));
+    const spoilerMat = makeGlossMat(0x221c35, { roughness: 0.28 });
+    const spoiler = new THREE.Mesh(makeBeveledBox(2.2, 0.2, 0.62, 0.07, 2), spoilerMat);
     spoiler.position.set(0, 1.62, -1.55);
     body.add(spoiler);
+    for (const sx of [-0.66, 0.66]) {
+      const strut = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.56, 0.28), spoilerMat);
+      strut.position.set(sx, 1.32, -1.48);
+      body.add(strut);
+    }
     const steer = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.06, 12, 24), makeGlossMat(0x221c35));
     steer.position.set(0, 1.55, 0.35); steer.rotation.x = 0.6;
     body.add(steer);
