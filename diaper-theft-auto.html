@@ -1777,11 +1777,13 @@
       #gfxDrawer {
         top: calc(max(8px, env(safe-area-inset-top)) + 36px);
         right: max(8px, env(safe-area-inset-right));
-        width: min(250px, calc(100vw - 16px));
+        width: min(260px, calc(100vw - 16px));
         max-height: calc(100dvh - 54px);
         overflow-y: auto;
         z-index: 32;
       }
+      #gfxLightBtns { flex-wrap: nowrap; gap: 3px; }
+      #gfxLightBtns .light-btn { flex: 1 1 0; padding: 5px 2px; font-size: 9.5px; white-space: nowrap; }
       #mpToast {
         top: calc(max(8px, env(safe-area-inset-top)) + 36px);
         right: max(8px, env(safe-area-inset-right));
@@ -1799,6 +1801,15 @@
       .inv-grid.cols3, .skin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .inv-avatar { width: 58px; height: 58px; }
       .inv-desc { font-size: 10px; min-height: 0; }
+    }
+
+    /* Tight narrow Android Portrait (<= 380px wide) */
+    @media (max-width: 380px) and (orientation: portrait) {
+      .utility-row { gap: 2.5px; }
+      .icon-btn { width: 27px; height: 27px; font-size: 12px; border-radius: 8px; }
+      .brawl-btn { height: 27px !important; font-size: 8px !important; padding: 0 4px !important; }
+      #mpBtn { height: 27px !important; font-size: 8px !important; padding: 0 4px !important; }
+      .vitals-card, .tantrum-box, .mission-pill { width: 146px; }
     }
 
     /* Extra-compact Mobile Landscape (e.g. 844x390, 667x375) */
