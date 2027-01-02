@@ -1701,6 +1701,90 @@
       padding: 1px 7px; text-shadow: 0 1px 0 var(--ink);
     }
     .sugar-pill.show { display: inline-block; }
+    .grow-pill {
+      display: none; background: linear-gradient(135deg, #ffe63d, #ff9f1c);
+      color: #1d1533; border: 1.5px solid var(--ink); border-radius: 99px;
+      font-size: 8.5px; font-weight: 900; padding: 1px 6px; margin-left: 3px;
+    }
+    .grow-pill.show { display: inline-block; }
+    .goo-pill {
+      display: none; background: linear-gradient(135deg, #ffffff, #cde8ff);
+      color: #1d1533; border: 1.5px solid var(--ink); border-radius: 99px;
+      font-size: 8.5px; font-weight: 900; padding: 1px 6px; margin-left: 3px;
+    }
+    .goo-pill.show { display: inline-block; }
+    .t-btn.punch.banana-mode {
+      background: linear-gradient(135deg, #fff05a, #ffb703) !important;
+      box-shadow: 0 3px 0 var(--ink), 0 0 14px rgba(255, 224, 66, 0.9) !important;
+    }
+    /* ---- Battle Royale Over-The-Shoulder Crosshair & Hitmarker ---- */
+    #brCrosshair {
+      position: fixed;
+      left: 50%; top: 50%;
+      width: 40px; height: 40px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 20;
+      display: none;
+    }
+    #brCrosshair.show { display: block; }
+    #brCrosshair .ch-dot {
+      position: absolute; left: 50%; top: 50%;
+      width: 5px; height: 5px; border-radius: 50%;
+      background: #fff; border: 1.5px solid #1d1533;
+      transform: translate(-50%, -50%);
+    }
+    #brCrosshair .ch-tick {
+      position: absolute; background: #fff;
+      border: 1.5px solid #1d1533; border-radius: 2px;
+      transition: transform 0.08s ease-out, background 0.1s ease;
+    }
+    #brCrosshair .ch-t { width: 4px; height: 10px; left: 50%; top: 2px; margin-left: -2px; }
+    #brCrosshair .ch-b { width: 4px; height: 10px; left: 50%; bottom: 2px; margin-left: -2px; }
+    #brCrosshair .ch-l { width: 10px; height: 4px; top: 50%; left: 2px; margin-top: -2px; }
+    #brCrosshair .ch-r { width: 10px; height: 4px; top: 50%; right: 2px; margin-top: -2px; }
+    #brCrosshair.ads .ch-t { transform: translateY(3px); }
+    #brCrosshair.ads .ch-b { transform: translateY(-3px); }
+    #brCrosshair.ads .ch-l { transform: translateX(3px); }
+    #brCrosshair.ads .ch-r { transform: translateX(-3px); }
+    #brCrosshair.bloom .ch-t { transform: translateY(-6px); }
+    #brCrosshair.bloom .ch-b { transform: translateY(6px); }
+    #brCrosshair.bloom .ch-l { transform: translateX(-6px); }
+    #brCrosshair.bloom .ch-r { transform: translateX(6px); }
+    #brCrosshair.hit .ch-tick, #brCrosshair.hit .ch-dot { background: #ff4757; }
+    #brHitmarker {
+      position: absolute; left: 50%; top: 50%;
+      width: 24px; height: 24px; transform: translate(-50%, -50%) rotate(45deg);
+      opacity: 0; pointer-events: none; transition: opacity 0.08s ease;
+    }
+    #brHitmarker::before, #brHitmarker::after {
+      content: ''; position: absolute; background: #ff4757; border: 1.5px solid #fff; border-radius: 2px;
+    }
+    #brHitmarker::before { left: 50%; top: 0; width: 4px; height: 24px; margin-left: -2px; }
+    #brHitmarker::after { top: 50%; left: 0; height: 4px; width: 24px; margin-top: -2px; }
+    #brCrosshair.hit #brHitmarker { opacity: 1; }
+    /* Mobile floating ADS Aim button (only visible in Adult Form!) */
+    #touchAim {
+      position: fixed;
+      right: calc(max(12px, env(safe-area-inset-right)) + 168px);
+      bottom: calc(max(14px, env(safe-area-inset-bottom)) + 14px);
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92); color: #1d1533;
+      border: 3px solid var(--ink); box-shadow: 0 3px 0 var(--ink);
+      font-size: 9px; font-weight: 900; z-index: 18;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      line-height: 1.05; touch-action: none;
+    }
+    #touchAim .ti { font-size: 16px; line-height: 1; }
+    #touchAim.show { display: flex; }
+    #touchAim.active { background: #ff6b6b; color: #fff; box-shadow: 0 2px 0 var(--ink), 0 0 12px rgba(255, 71, 87, 0.85); }
+    @media (max-width: 720px) and (orientation: portrait) {
+      #touchAim {
+        right: calc(max(10px, env(safe-area-inset-right)) + 188px);
+        bottom: calc(max(12px, env(safe-area-inset-bottom)) + 114px);
+        width: 48px; height: 48px;
+      }
+    }
     /* ---- Structured Mobile & Touch HUD (Portrait + Landscape Zero-Overlap!) ---- */
     @media (max-width: 900px), (max-height: 520px), (hover: none) and (pointer: coarse) {
       #hud {
@@ -1871,6 +1955,102 @@
       top: calc(max(8px, env(safe-area-inset-top)) + 48px);
       right: max(12px, env(safe-area-inset-right));
     }
+
+    /* === 5x5 CITY MINI BATTLE ROYALE & EMOTE WHEEL === */
+    #stormEdge {
+      position: fixed; inset: 0; pointer-events: none; z-index: 12; opacity: 0;
+      box-shadow: inset 0 0 85px 28px rgba(176, 38, 255, 0.72), inset 0 0 18px 4px rgba(255, 79, 200, 0.9);
+      transition: opacity 0.22s ease;
+    }
+    #stormEdge.active { opacity: 1; animation: stormPulse 0.85s ease-in-out infinite alternate; }
+    @keyframes stormPulse { from { opacity: 0.55; } to { opacity: 0.98; } }
+
+    #royaleHud {
+      position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 40px); left: 50%;
+      transform: translateX(-50%); z-index: 22; display: none; align-items: center; gap: 7px;
+      background: linear-gradient(135deg, rgba(44, 16, 78, 0.95), rgba(88, 22, 130, 0.95));
+      color: #fff; border: 3px solid #221c35; border-radius: 999px;
+      padding: 5px 10px 5px 12px; font-weight: 900; font-size: 11px;
+      box-shadow: 0 4px 0 #221c35, 0 0 18px rgba(208, 66, 255, 0.45);
+      pointer-events: auto; white-space: nowrap;
+    }
+    #royaleHud.show { display: flex; }
+    #royaleHud .ry-phase { background: #ff4fc8; color: #fff; padding: 2px 7px; border-radius: 999px; border: 2px solid #221c35; font-size: 10px; }
+    #royaleHud .ry-timer { color: #ffe042; font-variant-numeric: tabular-nums; min-width: 30px; text-align: center; }
+    #royaleHud .ry-safe { background: #22d37a; color: #16241d; padding: 2px 7px; border-radius: 999px; font-size: 10px; }
+    #royaleHud .ry-safe.warn { background: #ff4757; color: #fff; animation: stormPulse 0.45s ease-in-out infinite alternate; }
+    #royaleHud .ry-exit {
+      background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.35); color: #fff;
+      width: 22px; height: 22px; border-radius: 50%; cursor: pointer; font-weight: 900; font-size: 11px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    .quick-side-pills {
+      position: fixed; z-index: 21; display: flex; gap: 5px; pointer-events: auto;
+      right: max(12px, env(safe-area-inset-right));
+      top: calc(max(8px, env(safe-area-inset-top)) + 168px);
+    }
+    .side-pill {
+      height: 28px; padding: 0 9px; border-radius: 10px; border: 3px solid #221c35;
+      font-weight: 900; font-size: 10.5px; cursor: pointer; color: #221c35;
+      box-shadow: 0 3px 0 #221c35; display: inline-flex; align-items: center; gap: 3px;
+      transition: transform 0.08s ease;
+    }
+    .side-pill:active { transform: translateY(2px); box-shadow: 0 1px 0 #221c35; }
+    #royalePillBtn { background: linear-gradient(135deg, #b84dff, #ff4fc8); color: #fff; }
+    #royalePillBtn.active { background: linear-gradient(135deg, #22d37a, #00b894); color: #16241d; }
+    #emoteBtn { background: linear-gradient(135deg, #8ef8ff, #5ae8b0); }
+
+    #emoteWheel {
+      position: fixed; bottom: max(76px, calc(env(safe-area-inset-bottom) + 74px)); left: 50%;
+      transform: translateX(-50%) scale(0.88); z-index: 30; display: none; align-items: center; gap: 6px;
+      background: #fffdf6; border: 4px solid #221c35; border-radius: 18px; padding: 7px 9px;
+      box-shadow: 0 6px 0 #221c35; pointer-events: auto; opacity: 0;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    #emoteWheel.show { display: flex; opacity: 1; transform: translateX(-50%) scale(1); }
+    .em-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      min-width: 58px; padding: 6px 7px; border-radius: 12px; border: 3px solid #221c35;
+      background: linear-gradient(180deg, #fff9d6, #ffe378); color: #221c35;
+      font-weight: 900; font-size: 9.5px; cursor: pointer; box-shadow: 0 3px 0 #221c35;
+    }
+    .em-btn .ei { font-size: 19px; line-height: 1; }
+    .em-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #221c35; }
+    .em-btn.close { min-width: 32px; background: #ffd2dc; padding: 6px; font-size: 14px; }
+
+    #brVictoryBanner {
+      position: fixed; inset: 0; z-index: 42; display: none; align-items: center; justify-content: center;
+      background: rgba(24, 12, 46, 0.56); pointer-events: auto;
+    }
+    #brVictoryBanner.show { display: flex; }
+    .br-vic-card {
+      background: linear-gradient(180deg, #fff7c2, #ffde59); border: 5px solid #221c35;
+      border-radius: 24px; padding: 20px 26px; text-align: center; color: #221c35;
+      box-shadow: 0 9px 0 #221c35, 0 0 40px rgba(255, 224, 66, 0.7); max-width: 330px; width: 88vw;
+    }
+    .br-vic-title { font-size: 26px; font-weight: 900; line-height: 1.05; margin: 4px 0; text-shadow: 0 2px 0 #fff; }
+    .br-vic-sub { font-size: 12.5px; font-weight: 800; color: #4d3572; margin-bottom: 12px; }
+    .br-vic-btns { display: flex; gap: 8px; justify-content: center; }
+    .br-vic-btns button {
+      border: 3px solid #221c35; border-radius: 12px; padding: 8px 14px; font-weight: 900;
+      font-size: 12.5px; cursor: pointer; box-shadow: 0 3px 0 #221c35;
+    }
+    #brVicReplay { background: #22d37a; color: #16241d; }
+    #brVicFree { background: #fff; color: #221c35; }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+      .quick-side-pills { top: calc(max(8px, env(safe-area-inset-top)) + 132px); right: max(12px, env(safe-area-inset-right)); }
+      .side-pill { height: 24px; padding: 0 7px; font-size: 9.5px; }
+      #royaleHud { top: calc(max(8px, env(safe-area-inset-top)) + 34px); font-size: 9.5px; padding: 3px 8px; gap: 5px; }
+      #emoteWheel { bottom: max(12px, env(safe-area-inset-bottom)); }
+    }
+    @media (max-width: 560px) and (orientation: portrait) {
+      .quick-side-pills { top: calc(max(8px, env(safe-area-inset-top)) + 128px); right: max(8px, env(safe-area-inset-right)); }
+      .side-pill { height: 25px; padding: 0 7px; font-size: 9.5px; }
+      #royaleHud { top: calc(max(8px, env(safe-area-inset-top)) + 206px); left: 50%; font-size: 10px; padding: 4px 10px; gap: 6px; }
+      #emoteWheel { bottom: max(168px, calc(env(safe-area-inset-bottom) + 162px)); }
+    }
   </style>
 </head>
 <body>
@@ -1881,6 +2061,44 @@
   <div id="fireEdge"></div>
   <div id="shinraFlash"></div>
   <div id="speedLines"></div>
+  <div id="stormEdge" aria-hidden="true"></div>
+  <div id="royaleHud" aria-live="polite">
+    <span class="ry-phase" id="ryPhase">BR 1/5</span>
+    <span class="ry-timer" id="ryTimer">0:45</span>
+    <span class="ry-safe" id="rySafe">SAFE ✓</span>
+    <span id="ryCrates">📦 0</span>
+    <button type="button" class="ry-exit" id="ryExitBtn" title="Exit Battle Royale">✕</button>
+  </div>
+  <div class="quick-side-pills">
+    <button type="button" id="royalePillBtn" class="side-pill" title="Start/Exit 5×5 City Mini Battle Royale">👑 BR</button>
+    <button type="button" id="emoteBtn" class="side-pill" title="Open Emote Wheel (V)">💃</button>
+  </div>
+  <div id="emoteWheel" role="menu" aria-label="Emotes">
+    <button type="button" class="em-btn" data-emote="wiggle"><span class="ei">🕺</span>WIGGLE</button>
+    <button type="button" class="em-btn" data-emote="dab"><span class="ei">🙌</span>DAB</button>
+    <button type="button" class="em-btn" data-emote="floss"><span class="ei">💥</span>FLOSS</button>
+    <button type="button" class="em-btn" data-emote="spin"><span class="ei">🔄</span>SPIN</button>
+    <button type="button" class="em-btn close" id="emoteCloseBtn" aria-label="Close Emotes">✕</button>
+  </div>
+  <div id="brVictoryBanner" role="dialog" aria-label="Victory Pacifier">
+    <div class="br-vic-card">
+      <div style="font-size:48px;line-height:1;">👑🍼</div>
+      <div class="br-vic-title">#1 VICTORY<br/>PACIFIER!</div>
+      <div class="br-vic-sub" id="brVicSub">You outlasted the 5×5 City Storm!</div>
+      <div class="br-vic-btns">
+        <button type="button" id="brVicReplay">👑 PLAY AGAIN</button>
+        <button type="button" id="brVicFree">🏙 FREE ROAM</button>
+      </div>
+    </div>
+  </div>
+  <div id="brCrosshair" aria-hidden="true">
+    <div class="ch-tick ch-t"></div>
+    <div class="ch-tick ch-b"></div>
+    <div class="ch-tick ch-l"></div>
+    <div class="ch-tick ch-r"></div>
+    <div class="ch-dot"></div>
+    <div id="brHitmarker"></div>
+  </div>
   <div id="killFeed"></div>
   <div id="warpFlash"></div>
   <div id="brawlBoard" class="hidden">
@@ -1908,6 +2126,9 @@
       <input id="mpRoomInput" class="mp-input" maxlength="16" placeholder="PUBLIC" style="text-transform:uppercase;" />
       <button id="mpJoinBtn" class="alt">JOIN</button>
       <button id="mpNewRoomBtn" title="Generate new room code">NEW</button>
+    </div>
+    <div class="mp-row">
+      <button id="mpRoyaleBtn" class="alt" style="flex:1;background:linear-gradient(135deg,#c44dff,#ff4fc8);color:#fff;">👑 START CITY ROYALE</button>
     </div>
     <div class="mp-row">
       <button id="mpCopyBtn" class="sec" style="flex:1;">📋 COPY INVITE LINK</button>
@@ -2036,7 +2257,7 @@
             <div class="vital-track"><div class="vital-fill hp" id="hpFill"></div></div>
           </div>
           <div class="vital-row">
-            <div class="vital-lbl"><span>⚡ Stamina <span id="sugarBadge" class="sugar-pill">SUGAR RUSH!</span></span><span id="stmVal">100%</span></div>
+            <div class="vital-lbl"><span>⚡ Stamina <span id="sugarBadge" class="sugar-pill">SUGAR RUSH!</span><span id="growBadge" class="grow-pill">🍌 18s</span><span id="gooBadge" class="goo-pill">🥛 GOO'D!</span></span><span id="stmVal">100%</span></div>
             <div class="vital-track"><div class="vital-fill stm" id="stmFill"></div></div>
           </div>
         </div>
@@ -2154,6 +2375,7 @@
         <span class="keycap">C</span><span class="c-lbl">Sprint (Stamina)</span>
         <span class="keycap">F</span><span class="c-lbl">Bonk Punch</span>
         <span class="keycap">B</span><span class="c-lbl">Brawl Arena</span>
+        <span class="keycap">V</span><span class="c-lbl">Emotes</span>
         <span class="keycap">E</span><span class="c-lbl">Hijack / Exit</span>
         <span class="keycap">N</span><span class="c-lbl">Normal Pass</span>
         <span class="keycap">M</span><span class="c-lbl">Shadow Map</span>
@@ -2170,6 +2392,7 @@
     <div id="joyBase" class="joy-base">
       <div id="joyKnob" class="joy-knob"></div>
     </div>
+    <button id="touchAim" type="button"><span class="ti">🎯</span>AIM</button>
     <div class="touch-btns">
       <button id="touchRide" class="t-btn ride">📣 HONK</button>
       <button id="touchInv" class="t-btn inv"><span class="ti">🎒</span>INV</button>
@@ -2177,7 +2400,7 @@
       <button id="touchUlti" class="t-btn ulti"><span class="ti" id="touchUltiIcon">🔥</span><span id="touchUltiLbl">AAG!</span></button>
       <button id="touchSprint" class="t-btn sprint"><span class="ti">🏃</span>RUN</button>
       <button id="touchJump" class="t-btn jump"><span class="ti">⬆</span>JUMP</button>
-      <button id="touchPunch" class="t-btn punch"><span class="ti">👊</span>BONK</button>
+      <button id="touchPunch" class="t-btn punch"><span class="ti" id="touchPunchIcon">👊</span><span id="touchPunchLbl">BONK</span></button>
     </div>
   </div>
 
@@ -2836,6 +3059,64 @@ class SoundFX {
       this._tone(f, f * 1.06, 0.16, 'triangle', 0.12, i * 0.045);
       this._tone(f * 2, f * 2, 0.12, 'sine', 0.05, i * 0.045 + 0.01);
     });
+  }
+  growUp() {
+    this._tone(180, 620, 0.42, 'sawtooth', 0.11, 0);
+    this._tone(260, 880, 0.36, 'triangle', 0.12, 0.08);
+    this._tone(523, 1046, 0.25, 'sine', 0.10, 0.22);
+  }
+  shrinkDown() {
+    this._tone(640, 170, 0.36, 'triangle', 0.11, 0);
+    this._tone(420, 140, 0.24, 'sine', 0.08, 0.1);
+  }
+  gooShot() {
+    this._tone(460, 165, 0.11, 'sine', 0.14, 0);
+    this._tone(290, 95, 0.09, 'triangle', 0.08, 0.02);
+  }
+  gooSplat() {
+    this._tone(260, 95, 0.12, 'sine', 0.11, 0);
+    this._tone(160, 65, 0.14, 'triangle', 0.08, 0.02);
+    if (!this.ctx || this.muted) return;
+    try {
+      const sz = Math.floor(this.ctx.sampleRate * 0.08);
+      const buf = this.ctx.createBuffer(1, sz, this.ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < sz; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / sz);
+      const src = this.ctx.createBufferSource(); src.buffer = buf;
+      const flt = this.ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 620;
+      const g = this.ctx.createGain(); g.gain.value = 0.09;
+      src.connect(flt); flt.connect(g); g.connect(this._out());
+      src.start();
+    } catch (_) {}
+  }
+  emoteJingle(kind) {
+    if (this.muted) return;
+    if (kind === 'dab') {
+      this._tone(523, 784, 0.14, 'triangle', 0.14, 0);
+      this._tone(1046, 1046, 0.22, 'sine', 0.12, 0.08);
+    } else if (kind === 'floss') {
+      [523, 659, 587, 784].forEach((f, i) => this._tone(f, f * 1.04, 0.09, 'square', 0.07, i * 0.11));
+    } else if (kind === 'spin') {
+      this._tone(340, 880, 0.28, 'sawtooth', 0.09, 0);
+      this._tone(520, 1180, 0.24, 'triangle', 0.09, 0.12);
+    } else {
+      [440, 554, 659, 554].forEach((f, i) => this._tone(f, f, 0.1, 'triangle', 0.11, i * 0.1));
+    }
+  }
+  crateDrop() {
+    this._tone(740, 320, 0.45, 'sine', 0.12, 0);
+    this._tone(980, 440, 0.35, 'triangle', 0.08, 0.15);
+  }
+  crateOpen() {
+    [523, 659, 784, 1046].forEach((f, i) => this._tone(f, f * 1.02, 0.16, 'triangle', 0.13, i * 0.06));
+  }
+  stormTick() {
+    this._tone(190, 95, 0.14, 'sawtooth', 0.1, 0);
+  }
+  victoryFanfare() {
+    const seq = [[523, 0], [659, 0.11], [784, 0.22], [1046, 0.34], [784, 0.50], [1046, 0.62]];
+    for (const [f, t] of seq) this._tone(f, f * 1.01, 0.34, 'triangle', 0.15, t);
+    this._tone(261, 261, 0.8, 'sawtooth', 0.08, 0.34);
   }
   missionClear() {
     this._tone(523.3, 523.3, 0.18, 'triangle', 0.16, 0.0);
@@ -6880,6 +7161,30 @@ function createBaby(opts = {}) {
   handR.scale.set(1.15, 0.75, 0.9);
   handR.position.set(0.36, -0.44, 0.05);
   armR.add(handR);
+
+  // === BANANA BLASTER (appears in Big Kid / Adult Form!) ===
+  const bananaGun = new THREE.Group();
+  bananaGun.position.set(0.36, -0.44, 0.08);
+  bananaGun.rotation.set(1.18, 0, -0.15);
+  bananaGun.visible = false;
+  const bCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, -0.14, -0.22),
+    new THREE.Vector3(0, 0.04, 0.12),
+    new THREE.Vector3(0, 0.16, 0.48),
+    new THREE.Vector3(0, 0.10, 0.78)
+  ]);
+  const bBarrel = new THREE.Mesh(new THREE.TubeGeometry(bCurve, 12, 0.125, 10, false), makeToonMat(0xffe033));
+  bBarrel.castShadow = true; bananaGun.add(bBarrel);
+  const bTip = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.10, 0.12, 10), makeToonMat(0x4a311a));
+  bTip.rotation.x = Math.PI / 2 + 0.18; bTip.position.set(0, 0.08, 0.84); bananaGun.add(bTip);
+  const bNoz = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.025, 8, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  bNoz.position.set(0, 0.08, 0.89); bananaGun.add(bNoz);
+  const bStem = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.18, 8), makeToonMat(0x4a311a));
+  bStem.rotation.x = -0.35; bStem.position.set(0, -0.18, -0.28); bananaGun.add(bStem);
+  const bGrip = new THREE.Mesh(makeBeveledBox(0.11, 0.28, 0.14, 0.03, 2), makeToonMat(0x2d2444));
+  bGrip.position.set(0, -0.14, -0.02); bGrip.rotation.x = 0.25; bananaGun.add(bGrip);
+  outlineObjectGroup(bananaGun, 1.08, 0.06);
+  armR.add(bananaGun);
   body.add(armR);
 
   // Bigger Expressive Chibi Head (just like baby_ref.jpg!)
@@ -7188,11 +7493,163 @@ function createBaby(opts = {}) {
     blob.material.needsUpdate = true;
     blob.userData.noOutline = true;
   }
+  // === TOTALLY DIFFERENT ADULT HERO CHARACTER (Swaps in when drinking Big Kid Potion!) ===
+  const adultHero = new THREE.Group();
+  adultHero.visible = false;
+  const aSkin = makeToonMat(0xf0be9c);
+  const aJacket = makeToonMat(0x00b4d8); // Vibrant cyan bomber jacket!
+  const aShirt = makeToonMat(0xfffdf8);  // Crisp white graphic tee
+  const aPants = makeToonMat(0x28243d);  // Dark streetwear cargo pants
+  const aShoe = makeToonMat(0xff4757);   // Chunky red-white sneakers
+  const aHair = makeToonMat(0x2d1e17);   // Cool dark spiky hair
+  const aGold = makeToonMat(0xffd93d);
+  const aShade = new THREE.MeshBasicMaterial({ color: 0x161124 });
+
+  // Strong athletic adult legs + chunky red/white sneakers
+  const aLegL = new THREE.Group();
+  aLegL.position.set(-0.34, 1.15, 0);
+  const aPantL = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.92, 6, 12), aPants);
+  aPantL.castShadow = true; aLegL.add(aPantL);
+  const aSneakerL = new THREE.Mesh(makeBeveledBox(0.50, 0.34, 0.86, 0.1, 2), aShoe);
+  aSneakerL.position.set(0, -0.78, 0.16); aSneakerL.castShadow = true; aLegL.add(aSneakerL);
+  const aSoleL = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.12, 0.88), aShirt);
+  aSoleL.position.set(0, -0.94, 0.16); aLegL.add(aSoleL);
+  adultHero.add(aLegL);
+  const aLegR = aLegL.clone();
+  aLegR.position.x = 0.34;
+  adultHero.add(aLegR);
+
+  // Broad-shouldered upper body (bomber jacket + white tee + belt + gold chain!)
+  const aTorso = new THREE.Group();
+  aTorso.position.y = 2.02;
+  const aBody = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.62, 1.72, 14), aJacket);
+  aBody.scale.set(1.04, 1, 0.72); aBody.castShadow = true; aTorso.add(aBody);
+  const aTee = new THREE.Mesh(new THREE.BoxGeometry(0.72, 1.62, 0.18), aShirt);
+  aTee.position.set(0, 0.02, 0.50); aTorso.add(aTee);
+  const aBelt = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.24, 0.92), makeToonMat(0x1b1629));
+  aBelt.position.set(0, -0.78, 0); aTorso.add(aBelt);
+  const aBuckle = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.22, 0.16), aGold);
+  aBuckle.position.set(0, -0.78, 0.48); aTorso.add(aBuckle);
+  const aChain = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.055, 8, 16, Math.PI), aGold);
+  aChain.rotation.z = Math.PI; aChain.position.set(0, 0.52, 0.56); aTorso.add(aChain);
+  // Jacket collar & back stripe emblem
+  const aCollar = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.14, 8, 14), makeToonMat(0x0096c7));
+  aCollar.rotation.x = Math.PI / 2; aCollar.position.y = 0.86; aTorso.add(aCollar);
+  const aBackBadge = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.56, 0.12), aGold);
+  aBackBadge.position.set(0, 0.12, -0.58); aTorso.add(aBackBadge);
+  adultHero.add(aTorso);
+
+  // Muscular Left Arm (support stance)
+  const aArmL = new THREE.Group();
+  aArmL.position.set(-0.98, 2.66, 0);
+  const aSleeveL = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.86, 6, 10), aJacket);
+  aSleeveL.position.set(-0.08, -0.34, 0.12); aSleeveL.rotation.set(-0.55, 0, -0.18); aSleeveL.castShadow = true; aArmL.add(aSleeveL);
+  const aHandL = new THREE.Mesh(new THREE.SphereGeometry(0.20, 10, 8), aSkin);
+  aHandL.position.set(-0.18, -0.68, 0.46); aArmL.add(aHandL);
+  adultHero.add(aArmL);
+
+  // Muscular Right Arm + CHUNKY FORWARD-AIMING BANANA BLASTER!
+  const aArmR = new THREE.Group();
+  aArmR.position.set(0.96, 2.62, 0);
+  const aSleeveR = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.88, 6, 10), aJacket);
+  aSleeveR.position.set(0, 0, 0.46); aSleeveR.rotation.x = Math.PI / 2; aSleeveR.castShadow = true; aArmR.add(aSleeveR);
+  const aHandR = new THREE.Mesh(new THREE.SphereGeometry(0.20, 10, 8), aSkin);
+  aHandR.position.set(0, 0, 0.96); aArmR.add(aHandR);
+
+  const aGun = new THREE.Group();
+  aGun.position.set(0, 0.14, 1.18);
+  const abCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, -0.18, -0.25),
+    new THREE.Vector3(0, 0.08, 0.25),
+    new THREE.Vector3(0, 0.14, 0.78),
+    new THREE.Vector3(0, 0.02, 1.24)
+  ]);
+  const abBarrel = new THREE.Mesh(new THREE.TubeGeometry(abCurve, 14, 0.17, 10, false), makeToonMat(0xffe033));
+  abBarrel.castShadow = true; aGun.add(abBarrel);
+  const abTip = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 0.18, 10), makeToonMat(0x4a311a));
+  abTip.rotation.x = Math.PI / 2 + 0.18; abTip.position.set(0, 0.0, 1.32); aGun.add(abTip);
+  const abNoz = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.032, 8, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  abNoz.position.set(0, 0.0, 1.40); aGun.add(abNoz);
+  const abStem = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.24, 8), makeToonMat(0x4a311a));
+  abStem.rotation.x = -0.35; abStem.position.set(0, -0.24, -0.32); aGun.add(abStem);
+  const abGrip = new THREE.Mesh(makeBeveledBox(0.15, 0.42, 0.22, 0.04, 2), makeToonMat(0x28243d));
+  abGrip.position.set(0, -0.22, -0.04); aGun.add(abGrip);
+  const abMag = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.36, 10), makeToonMat(0xffffff));
+  abMag.position.set(0, -0.24, 0.46); aGun.add(abMag);
+  aArmR.add(aGun);
+  adultHero.add(aArmR);
+
+  // Cool Sculpted Adult Head (strong jawline, aviator shades, goatee, spiky hair!)
+  const aHead = new THREE.Group();
+  aHead.position.y = 3.44;
+  const aNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.36, 12), aSkin);
+  aNeck.position.y = -0.46; aHead.add(aNeck);
+  const aSkull = new THREE.Mesh(new THREE.SphereGeometry(0.56, 18, 14), aSkin);
+  aSkull.scale.set(0.95, 1.06, 0.98); aSkull.castShadow = true; aHead.add(aSkull);
+  const aJaw = new THREE.Mesh(makeBeveledBox(0.76, 0.48, 0.72, 0.18, 2), aSkin);
+  aJaw.position.set(0, -0.24, 0.1); aHead.add(aJaw);
+  for (const ex of [-0.54, 0.54]) {
+    const ae = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), aSkin);
+    ae.position.set(ex, 0, -0.02); aHead.add(ae);
+  }
+  const aNose = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, 0.24), aSkin);
+  aNose.position.set(0, -0.06, 0.56); aHead.add(aNose);
+  // Aviator Sunglasses!
+  for (const sx of [-0.21, 0.21]) {
+    const lens = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.22, 0.12), aShade);
+    lens.position.set(sx, 0.10, 0.52); aHead.add(lens);
+  }
+  const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.05, 0.08), aGold);
+  bridge.position.set(0, 0.16, 0.55); aHead.add(bridge);
+  // Cool confident smirk + goatee
+  const goatee = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.14, 0.12), aHair);
+  goatee.position.set(0, -0.34, 0.50); aHead.add(goatee);
+  // Sculpted dark spiky hair!
+  const aHairBase = new THREE.Mesh(new THREE.SphereGeometry(0.58, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.58), aHair);
+  aHairBase.position.set(0, 0.12, -0.04); aHead.add(aHairBase);
+  const aHairBack = new THREE.Mesh(new THREE.SphereGeometry(0.54, 14, 10), aHair);
+  aHairBack.scale.set(0.98, 0.85, 0.78); aHairBack.position.set(0, -0.02, -0.22); aHead.add(aHairBack);
+  for (let si = -2; si <= 2; si++) {
+    const sp = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.46, 6), aHair);
+    sp.position.set(si * 0.18, 0.62 - Math.abs(si) * 0.05, 0.12 - Math.abs(si) * 0.06);
+    sp.rotation.x = 0.22; sp.rotation.z = -si * 0.18;
+    aHead.add(sp);
+  }
+  adultHero.add(aHead);
+  outlineObjectGroup(adultHero, 1.05, 0.12);
+  root.add(adultHero);
+
+  // Hide tiny baby banana gun (we now use the real Adult Hero's gun!)
+  bananaGun.visible = false;
+
+  // Sticky white milk-goo coating ring when hit by Banana Blaster!
+  const gooCoat = new THREE.Group();
+  gooCoat.visible = false;
+  gooCoat.userData.noOutline = true;
+  const gMat = makeToonMat(0xf4fbff, { transparent: true, opacity: 0.86 });
+  for (let gi = 0; gi < 6; gi++) {
+    const ga = (gi / 6) * Math.PI * 2;
+    const blobG = new THREE.Mesh(new THREE.SphereGeometry(0.18 + (gi % 2) * 0.06, 10, 8), gMat);
+    blobG.position.set(Math.cos(ga) * 0.56, 0.52 + (gi % 3) * 0.28, Math.sin(ga) * 0.52);
+    blobG.scale.set(1.0, 1.35, 1.0);
+    gooCoat.add(blobG);
+  }
+  root.add(gooCoat);
+
+  function setAdultMode(on) {
+    const isAdult = !!on;
+    squash.visible = !isAdult;
+    adultHero.visible = isAdult;
+    if (tagSprite) tagSprite.position.y = isAdult ? 4.95 : 3.45;
+  }
+  function setGooVisual(on) { gooCoat.visible = !!on; }
   outlineObjectGroup(squash, 1.055, 0.14);
   function setTagVisible(vis) { if (tagSprite) tagSprite.visible = vis; }
   scene.add(root);
   return {
     root, squash, body, head, armL, armR, legL, legR, eyes, browL, browR, curl, paciGroup, blob,
+    bananaGun: aGun, adultHero, aLegL, aLegR, aArmL, aArmR, aTorso, aHead, aGun,
+    gooCoat, setAdultMode, setGooVisual,
     ultiGroup, ultiHalo, ultiFloorRing, ultiFaceMat, ultiHaloMat, ultiRingMat, hatCape, updateTag, setTagVisible, setHat, setUltiMode
   };
 }
@@ -7636,14 +8093,16 @@ function createAdult(x, z, roleIdx = 0) {
   root.add(dizzyGroup);
 
   outlineObjectGroup(root, 1.055, 0.18);
-  addBlobShadow(root, 2.1, 2.1, 0.045, 0.46);
+  const blobShadow = addBlobShadow(root, 2.1, 2.1, 0.045, 0.46);
   scene.add(root);
   return {
-    root, legL, legR, armL, armR, head, alertSprite, dizzyGroup, role,
+    root, legL, legR, armL, armR, head, alertSprite, dizzyGroup, role, blobShadow,
     pos: root.position, rot: rand(0, Math.PI * 2),
     vx: 0, vz: 0, state: 'patrol', stunTimer: 0,
     targetX: x, targetZ: z, walkPhase: rand(0, 6.28),
-    patrolWait: rand(0, 2)
+    patrolWait: rand(0, 2),
+    ragActive: false, ragY: 0, ragVy: 0, ragRotX: 0, ragRotZ: 0,
+    ragSpinX: 0, ragSpinZ: 0, ragSpinY: 0, ragBounces: 0, ragRecover: 0
   };
 }
 
@@ -8729,6 +9188,15 @@ const state = {
   punchResetTimer: 0,
   hitStopTimer: 0,
   sugarTimer: 0,
+  adultTimer: 0,
+  gooSlowTimer: 0,
+  gooDotTimer: 0,
+  gooDotAccum: 0,
+  gooShootTimer: 0,
+  adultScaleCur: 1.0,
+  adsActive: false,
+  chBloomTimer: 0,
+  chHitTimer: 0,
   touchSprintOn: false,
   honkCd: 0,
   giantStompTick: 0,
@@ -8738,11 +9206,89 @@ const state = {
   ownedHats: (() => { try { return JSON.parse(localStorage.getItem('dta_owned_hats') || '["none"]'); } catch (_) { return ['none']; } })(),
   portalCd: 0,
   invulnTimer: 0,
-  respawnTimer: 0
+  respawnTimer: 0,
+
+  // Fluid Fortnite-style animation & Burst Toy Ragdoll state
+  prevRot: Math.PI,
+  turnRate: 0,
+  landTimer: 0,
+  strafeX: 0,
+  strafeZ: 0,
+  bodyLeanZ: 0,
+  bodyLeanX: 0,
+  bodyTwistY: 0,
+  ragTimer: 0,
+  ragY: 0,
+  ragVy: 0,
+  ragVx: 0,
+  ragVz: 0,
+  ragRotX: 0,
+  ragRotZ: 0,
+  ragSpinX: 0,
+  ragSpinZ: 0,
+  ragBounces: 0,
+  ragRecover: 0,
+
+  // 5x5 City Mini Battle Royale (shrinking storm + supply crate drops)
+  royaleActive: false,
+  royalePhase: 0,
+  royalePhaseTimer: 0,
+  royaleStartR: 185,
+  royaleWon: false,
+  stormCx: 0, stormCz: 0, stormR: 185,
+  stormTargetCx: 0, stormTargetCz: 0, stormTargetR: 120,
+  stormFromCx: 0, stormFromCz: 0, stormFromR: 185,
+  stormDmgTick: 0,
+  crateDropTick: 0,
+  cratesOpened: 0,
+
+  // Synced Fortnite-style Emotes
+  emoteId: '',
+  emoteTimer: 0,
+  emoteVfxTick: 0,
+  emoteMenuOpen: false
 };
 
 baby.root.position.copy(state.pos);
 baby.root.rotation.y = state.rot;
+
+// Burst "Toy Ragdoll" knockdown impulse helpers!
+function triggerAdultRagdoll(ad, vx, vz, vy = 10.5, dur = 3.2) {
+  if (!ad) return;
+  ad.stunTimer = Math.max(ad.stunTimer || 0, dur);
+  ad.state = 'stunned';
+  ad.vx = vx;
+  ad.vz = vz;
+  ad.ragActive = true;
+  ad.ragVy = Math.max(ad.ragVy || 0, vy);
+  ad.ragY = Math.max(ad.ragY || 0, 0.25);
+  ad.ragSpinX = (Math.random() > 0.5 ? 1 : -1) * (8.5 + Math.random() * 6.5);
+  ad.ragSpinZ = (Math.random() > 0.5 ? 1 : -1) * (6.5 + Math.random() * 6.5);
+  ad.ragSpinY = (Math.random() - 0.5) * 9.0;
+  ad.ragBounces = 0;
+  ad.ragRecover = 0;
+  if (ad.blobShadow) ad.blobShadow.visible = false;
+}
+function triggerPlayerRagdoll(vx, vz, vy = 9.5, dur = 0.95) {
+  if (state.vehicle) return;
+  state.ragTimer = Math.max(state.ragTimer, dur);
+  state.ragVx = vx;
+  state.ragVz = vz;
+  state.ragVy = Math.max(state.ragVy, vy);
+  state.ragY = Math.max(state.ragY, 0.2);
+  state.ragSpinX = (Math.random() > 0.5 ? 1 : -1) * 10.5;
+  state.ragSpinZ = (Math.random() > 0.5 ? 1 : -1) * 7.5;
+  state.ragBounces = 0;
+  state.ragRecover = 0;
+}
+function resetPlayerRagdollPose() {
+  state.ragTimer = 0;
+  state.ragY = 0; state.ragVy = 0; state.ragVx = 0; state.ragVz = 0;
+  state.ragRotX = 0; state.ragRotZ = 0; state.ragSpinX = 0; state.ragSpinZ = 0;
+  state.ragBounces = 0; state.ragRecover = 0;
+  if (baby.squash) { baby.squash.position.y = 0; baby.squash.rotation.set(0, 0, 0); }
+  if (baby.adultHero) { baby.adultHero.position.y = 0; baby.adultHero.rotation.set(0, 0, 0); }
+}
 
 /* ============================================================
    INPUT & TOUCH CONTROLS
@@ -9259,6 +9805,35 @@ const fpsChipTop = document.getElementById('fpsChipTop');
 const fpsChipDrawer = document.getElementById('fpsChipDrawer');
 const speedLinesEl = document.getElementById('speedLines');
 const sugarBadgeEl = document.getElementById('sugarBadge');
+const growBadgeEl = document.getElementById('growBadge');
+const gooBadgeEl = document.getElementById('gooBadge');
+const touchPunchBtnEl = document.getElementById('touchPunch');
+const touchPunchIconEl = document.getElementById('touchPunchIcon');
+const touchPunchLblEl = document.getElementById('touchPunchLbl');
+const brCrosshairEl = document.getElementById('brCrosshair');
+const touchAimBtnEl = document.getElementById('touchAim');
+if (touchAimBtnEl) {
+  touchAimBtnEl.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation(); sfx.unlock();
+    state.adsActive = !state.adsActive;
+    touchAimBtnEl.classList.toggle('active', state.adsActive);
+  });
+}
+window.addEventListener('contextmenu', e => {
+  if (state.adultTimer > 0 && state.mode === 'playing') e.preventDefault();
+});
+window.addEventListener('mousedown', e => {
+  if (e.button === 2 && state.adultTimer > 0 && state.mode === 'playing') {
+    state.adsActive = true;
+    if (touchAimBtnEl) touchAimBtnEl.classList.add('active');
+  }
+});
+window.addEventListener('mouseup', e => {
+  if (e.button === 2) {
+    state.adsActive = false;
+    if (touchAimBtnEl) touchAimBtnEl.classList.remove('active');
+  }
+});
 const killFeedEl = document.getElementById('killFeed');
 const missionTextEl = document.getElementById('missionText');
 const missionRewardEl = document.getElementById('missionReward');
@@ -9381,18 +9956,34 @@ startNextMission();
 
 // 3 Power-Up Orbs (Warm Milk Heal, Sugar Rush, Golden Pacifier)
 const POWERUP_DEFS = [
-  { kind: 'heal', color: 0x38e59a, label: '🥛 +50 HP!', x: -16, z: 22 },
-  { kind: 'sugar', color: 0xff4fc8, label: '🍭 SUGAR RUSH!', x: 18, z: 18 },
-  { kind: 'ulti', color: 0xffd93d, label: '✨ ULTI FULL!', x: 0, z: -18 }
+  { kind: 'heal', color: 0x38e59a, label: '🥛 +50 HP!', x: -16, z: 22, world: 'city' },
+  { kind: 'sugar', color: 0xff4fc8, label: '🍭 SUGAR RUSH!', x: 18, z: 18, world: 'city' },
+  { kind: 'ulti', color: 0xffd93d, label: '✨ ULTI FULL!', x: 0, z: -18, world: 'city' },
+  { kind: 'grow', color: 0x00f0ff, label: '🧪 BIG KID FORM! 🍌', x: 11, z: 18, world: 'city' },
+  { kind: 'grow', color: 0x00f0ff, label: '🧪 BIG KID FORM! 🍌', x: -64, z: -36, world: 'city' },
+  { kind: 'grow', color: 0x00f0ff, label: '🧪 BIG KID FORM! 🍌', x: 0, z: BRAWL_CZ, world: 'brawl' }
 ];
 const powerups = POWERUP_DEFS.map(d => {
   const g = new THREE.Group();
-  const gy = getGroundY(d.x, d.z);
+  const gy = d.world === 'brawl' ? 0 : getGroundY(d.x, d.z);
   g.position.set(d.x, gy + 1.35, d.z);
-  const orb = new THREE.Mesh(
-    new THREE.OctahedronGeometry(0.82, 0),
-    new THREE.MeshStandardMaterial({ color: d.color, emissive: d.color, emissiveIntensity: 0.75, roughness: 0.15, metalness: 0.35 })
-  );
+  let orb;
+  if (d.kind === 'grow') {
+    // Chunky glowing Big Kid Potion baby bottle!
+    orb = new THREE.Group();
+    const bot = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.50, 1.05, 14), makeToonMat(0x00f0ff, { emissive: 0x00c8ff, emissiveIntensity: 0.55 }));
+    orb.add(bot);
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.50, 0.50, 0.22, 14), makeToonMat(0xffd93d));
+    collar.position.y = 0.62; orb.add(collar);
+    const nip = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), makeToonMat(0xff6bc9));
+    nip.scale.set(1, 1.35, 1); nip.position.y = 0.88; orb.add(nip);
+    outlineObjectGroup(orb, 1.07, 0.1);
+  } else {
+    orb = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.82, 0),
+      makeToonMat(d.color, { emissive: d.color, emissiveIntensity: 0.55 })
+    );
+  }
   g.add(orb);
   const ring = new THREE.Mesh(
     new THREE.TorusGeometry(1.15, 0.08, 8, 20),
@@ -9414,15 +10005,26 @@ function updatePowerups(dt, time) {
     }
     pw.obj.position.y = pw.y0 + Math.sin(time * 3.4 + i) * 0.28;
     pw.orb.rotation.y = time * 2.4;
-    if (state.world === 'city' && Math.hypot(actor.x - pw.x, actor.z - pw.z) < 2.6) {
-      pw.active = false; pw.obj.visible = false; pw.respawn = 18.0;
-      sfx.powerup();
-      spawnConfetti(pw.x, pw.y0, pw.z, 18, [pw.color, 0xffffff, 0xffe042]);
-      spawnPopup(actor, pw.label, '#fff');
-      pushFeed(pw.label, '#62f5a9');
-      if (pw.kind === 'heal') { state.hp = Math.min(state.maxHp, state.hp + 50); state.catchProgress = Math.max(0, state.catchProgress - 0.5); }
-      else if (pw.kind === 'sugar') { state.sugarTimer = 8.0; state.stamina = state.maxStamina; }
-      else if (pw.kind === 'ulti') { state.ultiCharge = 100; }
+    pw.obj.visible = (pw.world === state.world) && pw.active;
+    if (pw.world === state.world && Math.hypot(actor.x - pw.x, actor.z - pw.z) < 2.7) {
+      pw.active = false; pw.obj.visible = false; pw.respawn = pw.kind === 'grow' ? 22.0 : 18.0;
+      if (pw.kind === 'grow') {
+        state.adultTimer = 18.0;
+        sfx.growUp();
+        spawnConfetti(pw.x, pw.y0, pw.z, 24, [0x00f0ff, 0xffe033, 0xff4fa3, 0xffffff]);
+        spawnRing(pw.x, pw.y0 - 0.8, pw.z, 0x00f0ff, 8.5, 0.45);
+        spawnPopup(actor, '🧪 BIG KID + 🍌 GUN!', '#ffe042');
+        pushFeed('🧪 Big Kid Form! (F / 🍌 FIRE)', '#ffe042');
+        if (baby.setAdultMode) baby.setAdultMode(true);
+      } else {
+        sfx.powerup();
+        spawnConfetti(pw.x, pw.y0, pw.z, 18, [pw.color, 0xffffff, 0xffe042]);
+        spawnPopup(actor, pw.label, '#fff');
+        pushFeed(pw.label, '#62f5a9');
+        if (pw.kind === 'heal') { state.hp = Math.min(state.maxHp, state.hp + 50); state.catchProgress = Math.max(0, state.catchProgress - 0.5); }
+        else if (pw.kind === 'sugar') { state.sugarTimer = 8.0; state.stamina = state.maxStamina; }
+        else if (pw.kind === 'ulti') { state.ultiCharge = 100; }
+      }
     }
   }
 }
@@ -9780,15 +10382,14 @@ function updateUltimate(dt, time) {
       if (d < def.adultR) {
         const nx = d > 0.01 ? dx / d : fx, nz = d > 0.01 ? dz / d : fz;
         if (def.gold) {
-          const pushStr = (1 - d / def.adultR) * 32 + 12;
-          ad.vx = nx * pushStr;
-          ad.vz = nz * pushStr;
-          ad.state = 'stunned';
+          const pushStr = (1 - d / def.adultR) * 36 + 15;
+          triggerAdultRagdoll(ad, nx * pushStr, nz * pushStr, 15.5 + (1 - d / def.adultR) * 9.0, 5.0);
         }
         if (ad.stunTimer < 2.2) {
-          ad.stunTimer = def.gold ? 5.0 : 3.2;
-          ad.pos.x += nx * (def.gold ? 5.2 : 2.2);
-          ad.pos.z += nz * (def.gold ? 5.2 : 2.2);
+          const pStr = def.gold ? 30 : 19;
+          triggerAdultRagdoll(ad, nx * pStr, nz * pStr, def.gold ? 16.5 : 10.5, def.gold ? 5.0 : 3.2);
+          ad.pos.x += nx * (def.gold ? 3.8 : 1.6);
+          ad.pos.z += nz * (def.gold ? 3.8 : 1.6);
           sfx.stun();
           addScore(60, 8, pick(def.popups), def.color, ad.pos);
           spawnSparks(ad.pos.x, ad.pos.y + 1.5, ad.pos.z, def.lightColor, 8);
@@ -9902,7 +10503,8 @@ function syncSelfTag() {
     _selfTagLastKey = key;
     baby.updateTag(MY_NAME, rhp, state.maxHp, MY_HEX);
   }
-  if (baby.setTagVisible) baby.setTagVisible(!state.vehicle);
+  const brAiming = state.adultTimer > 0 && !state.vehicle;
+  if (baby.setTagVisible) baby.setTagVisible(!state.vehicle && !brAiming);
 }
 function pickRandomNick() {
   return RANDOM_NICKS[(Math.random() * RANDOM_NICKS.length) | 0];
@@ -10153,7 +10755,18 @@ function onMpMessage(pkt) {
     rp.deaths = pkt.deaths || 0;
     rp.ulti = !!pkt.ulti;
     rp.ultiId = pkt.ultiId === 'mitron' ? 'mitron' : 'aag';
+    rp.adult = !!pkt.adult;
+    rp.goo = !!pkt.goo;
+    if (rp.mesh && rp.mesh.setAdultMode) rp.mesh.setAdultMode(rp.adult);
+    if (rp.mesh && rp.mesh.setGooVisual) rp.mesh.setGooVisual(rp.goo);
+    if (rp.mesh) {
+      rp.mesh.root.scale.set(1, 1, 1);
+    }
     rp.lastSeen = Date.now();
+  } else if (pkt.type === 'goo_hit' && pkt.to === MY_ID) {
+    applyDamageToPlayer(pkt.dmg || 5, 0, 0, "GOO'D!", pkt.from);
+    applyGooDebuff(pkt.slow || 3.0, pkt.dot || 3.0);
+    sfx.gooSplat();
   } else if (pkt.type === 'hit' && pkt.to === MY_ID) {
     applyDamageToPlayer(pkt.dmg || 20, pkt.kx || 0, pkt.kz || 0, pkt.cause || 'BONK!', pkt.from);
   } else if (pkt.type === 'ko' && pkt.killer === MY_ID) {
@@ -10167,6 +10780,24 @@ function onMpMessage(pkt) {
       rp.punchTimer = 0.22;
       spawnSparks(pkt.x, pkt.y + 1.0, pkt.z, 0xfff078, 8);
       spawnRing(pkt.x, pkt.y + 0.5, pkt.z, rp.color, 3.0, 0.22);
+    } else if (pkt.ev === 'goo_shot') {
+      spawnGooShot(pkt.x, pkt.y, pkt.z, pkt.dx || 0, pkt.dz || 1, pkt.from, pkt.dy || 0.08);
+      sfx.gooShot();
+    } else if (pkt.ev === 'emote') {
+      rp.emoteId = pkt.emote || '';
+      rp.emoteTimer = pkt.emote ? 6.5 : 0;
+      if (!rp.emoteId && rp.mesh) { rp.mesh.squash.rotation.y = 0; if (rp.mesh.adultHero) rp.mesh.adultHero.rotation.y = 0; }
+    } else if (pkt.ev === 'br_start') {
+      if (!state.royaleActive) startCityRoyale(true, (pkt.cx !== undefined) ? { x: pkt.cx, z: pkt.cz } : null);
+    } else if (pkt.ev === 'br_stop') {
+      if (state.royaleActive) stopCityRoyale(true);
+    } else if (pkt.ev === 'br_crate') {
+      spawnSupplyCrate(pkt.x || 0, pkt.z || 0, pkt.id, pkt.kind, true);
+    } else if (pkt.ev === 'br_crate_open') {
+      const c = supplyCrates.find(x => x.id === pkt.id);
+      if (c) openSupplyCrate(c, true);
+    } else if (pkt.ev === 'br_win') {
+      if (state.royaleActive) { stopCityRoyale(true); showDistrict(`👑 ${pkt.name || 'PLAYER'} WON ROYALE!`); }
     } else if (pkt.ev === 'stink') {
       spawnStinkBurst(rp.pos.x, rp.pos.y + 0.6, rp.pos.z);
     } else if (pkt.ev === 'ulti') {
@@ -10252,12 +10883,16 @@ function applyDamageToPlayer(dmg, kx, kz, cause = 'HIT!', fromId = null) {
   state.velY = Math.max(state.velY, 4.5);
   state.hurtFlashTimer = 0.35;
   state.shake = Math.max(state.shake, 0.45);
+  if (dmg >= 22 && !state.vehicle && Math.hypot(kx, kz) > 2) {
+    triggerPlayerRagdoll(kx * 0.65, kz * 0.65, 9.2, 0.78);
+  }
   spawnSparks(state.pos.x, state.pos.y + 1.0, state.pos.z, 0xff4d6d, 10);
   spawnPopup(state.pos, `${cause} -${dmg}`, '#ff7a90');
   if (state.hp <= 0) {
     state.deaths++;
     state.respawnTimer = 2.0;
     state.hp = 0;
+    triggerPlayerRagdoll(kx * 0.85, kz * 0.85, 13.5, 1.85);
     sfx.koBurst();
     spawnConfetti(state.pos.x, state.pos.y + 1.0, state.pos.z, 26);
     spawnPopup(state.pos, 'K.O.!! 💀', '#ff4d6d');
@@ -10285,7 +10920,336 @@ function triggerBrawlDamage(cx, cz, radius, dmg, force, cause = 'BONK!') {
   }
 }
 
+
+// === BANANA BLASTER: THICK WHITE MILK-GOO PROJECTILES, PUDDLES, SLOW & DoT ===
+const gooProjectiles = [];
+const gooPuddles = [];
+const _gooGeo = new THREE.SphereGeometry(0.42, 12, 10);
+const _gooMat = makeToonMat(0xf8fcff, { emissive: 0xd8f0ff, emissiveIntensity: 0.25 });
+const _puddleGeo = new THREE.CircleGeometry(2.2, 18);
+const _puddleMat = new THREE.MeshBasicMaterial({ color: 0xf4fbff, transparent: true, opacity: 0.78, depthWrite: false });
+
+function spawnGooShot(ox, oy, oz, dirX, dirZ, ownerId = MY_ID, dirY = 0.08) {
+  const m = new THREE.Mesh(_gooGeo, _gooMat);
+  m.scale.set(0.92, 0.92, 1.38);
+  m.position.set(ox, oy, oz);
+  addInkOutline(m, 1.09);
+  scene.add(m);
+  const spd = 42;
+  gooProjectiles.push({
+    mesh: m, ownerId,
+    vx: dirX * spd, vy: dirY * spd + 1.8, vz: dirZ * spd,
+    life: 2.0
+  });
+}
+const _aimRay = new THREE.Raycaster();
+const _aimNdc = new THREE.Vector2(0, 0);
+const _aimDir = new THREE.Vector3();
+const _aimTarget = new THREE.Vector3();
+function getCrosshairWorldDir(ox, oy, oz) {
+  // Cast a clean center-screen ray along camera look vector (BR style!)
+  _aimRay.setFromCamera(_aimNdc, camera);
+  // Check nearest enemy/adult along ray, else converge at 36u downrange
+  const ro = _aimRay.ray.origin, rd = _aimRay.ray.direction;
+  let bestT = 36;
+  const check = (tx, ty, tz, rad) => {
+    const vx = tx - ro.x, vy = ty - ro.y, vz = tz - ro.z;
+    const t = vx * rd.x + vy * rd.y + vz * rd.z;
+    if (t > 2 && t < bestT) {
+      const px = ro.x + rd.x * t - tx, py = ro.y + rd.y * t - ty, pz = ro.z + rd.z * t - tz;
+      if (px * px + py * py + pz * pz <= rad * rad) bestT = t;
+    }
+  };
+  if (state.world === 'city') {
+    for (const ad of adults) check(ad.pos.x, ad.pos.y + 1.8, ad.pos.z, 2.1);
+  } else {
+    for (const rp of remotePlayers.values()) {
+      if (rp.world === 'brawl') check(rp.pos.x, rp.pos.y + 1.8, rp.pos.z, 2.2);
+    }
+  }
+  _aimTarget.copy(ro).addScaledVector(rd, bestT);
+  _aimDir.set(_aimTarget.x - ox, _aimTarget.y - oy, _aimTarget.z - oz).normalize();
+  return _aimDir;
+}
+
+function spawnGooPuddle(x, z, ownerId = MY_ID) {
+  if (gooPuddles.length >= 16) {
+    const old = gooPuddles.shift();
+    scene.remove(old.mesh);
+  }
+  const gy = getGroundY(x, z);
+  const p = new THREE.Mesh(_puddleGeo, _puddleMat);
+  p.rotation.x = -Math.PI / 2;
+  p.position.set(x, gy + 0.045, z);
+  p.scale.setScalar(0.35);
+  scene.add(p);
+  gooPuddles.push({ mesh: p, x, z, r: 2.3, life: 4.5, ownerId });
+}
+
+function applyGooDebuff(slowSec = 3.0, dotSec = 3.0) {
+  state.gooSlowTimer = Math.max(state.gooSlowTimer, slowSec);
+  state.gooDotTimer = Math.max(state.gooDotTimer, dotSec);
+  if (baby.setGooVisual) baby.setGooVisual(true);
+}
+
+function triggerBananaShot() {
+  if (state.mode !== 'playing' || state.punchCd > 0 || state.respawnTimer > 0) return;
+  if (!spendStamina(4)) return;
+  state.punchCd = 0.26;
+  state.gooShootTimer = 0.16;
+  state.chBloomTimer = 0.14;
+  // Face the crosshair immediately on shot (responsive BR shooting!)
+  state.rot = state.camYaw + Math.PI;
+  const fx = Math.sin(state.rot), fz = Math.cos(state.rot);
+  const rx = -fz, rz = fx;
+  // Spawn precisely at Adult Hero's Banana Blaster nozzle!
+  const ox = state.pos.x + fx * 2.25 + rx * 0.96;
+  const oy = state.pos.y + 2.75;
+  const oz = state.pos.z + fz * 2.25 + rz * 0.96;
+  const aim = getCrosshairWorldDir(ox, oy, oz);
+  spawnGooShot(ox, oy, oz, aim.x, aim.z, MY_ID, aim.y);
+  spawnPuff(ox, oy, oz, 0xffffff, 0.55, aim.x * 2, 0.8, aim.z * 2, 0.22);
+  sfx.gooShot();
+  state.shake = Math.max(state.shake, state.adsActive ? 0.08 : 0.14);
+  mpSend({ type: 'event', ev: 'goo_shot', x: +ox.toFixed(2), y: +oy.toFixed(2), z: +oz.toFixed(2), dx: +aim.x.toFixed(3), dy: +aim.y.toFixed(3), dz: +aim.z.toFixed(3) });
+}
+
+function updateGooSystem(dt, time) {
+  // Adult Form countdown & smooth grow/shrink!
+  const wasAdult = state.adultTimer > 0;
+  if (state.adultTimer > 0) {
+    state.adultTimer = Math.max(0, state.adultTimer - dt);
+    if (state.adultTimer === 0 && wasAdult) {
+      sfx.shrinkDown();
+      spawnPopup(state.pos, 'BACK TO BABY!', '#ff9ff3');
+      if (baby.setAdultMode) baby.setAdultMode(false);
+    }
+  }
+  const adultOn = state.adultTimer > 0;
+  if (growBadgeEl) {
+    growBadgeEl.classList.toggle('show', adultOn);
+    if (adultOn) growBadgeEl.textContent = `🍌 ${Math.ceil(state.adultTimer)}s`;
+  }
+  if (touchPunchBtnEl && touchPunchIconEl && touchPunchLblEl) {
+    touchPunchBtnEl.classList.toggle('banana-mode', adultOn);
+    touchPunchIconEl.textContent = adultOn ? '🍌' : '👊';
+    touchPunchLblEl.textContent = adultOn ? 'FIRE' : 'BONK';
+  }
+  if (state.gooShootTimer > 0) state.gooShootTimer = Math.max(0, state.gooShootTimer - dt);
+  // REAL character mesh swap (Baby <-> Totally Different Adult Hero!) + POOF effect!
+  const giantActive = state.ultiTimer > 0 && state.activeUltiId === 'giant';
+  const showAdult = adultOn && !giantActive && !state.vehicle;
+  if (baby.setAdultMode && baby.adultHero && baby.adultHero.visible !== showAdult) {
+    baby.setAdultMode(showAdult);
+    spawnPuff(state.pos.x, state.pos.y + 1.6, state.pos.z, showAdult ? 0x00f0ff : 0xffffff, 2.2, 0, 1.5, 0, 0.45);
+    spawnRing(state.pos.x, state.pos.y + 0.5, state.pos.z, showAdult ? 0x00f0ff : 0xff6bc9, 7.2, 0.4);
+  }
+  if (!giantActive && !state.vehicle) {
+    baby.root.scale.set(1, 1, 1);
+  }
+  if (!adultOn) state.adsActive = false;
+  // Crosshair HUD state (show only in Adult Form on foot!)
+  if (state.chBloomTimer > 0) state.chBloomTimer = Math.max(0, state.chBloomTimer - dt);
+  if (state.chHitTimer > 0) state.chHitTimer = Math.max(0, state.chHitTimer - dt);
+  if (brCrosshairEl) {
+    brCrosshairEl.classList.toggle('show', showAdult && state.mode === 'playing');
+    brCrosshairEl.classList.toggle('ads', showAdult && state.adsActive);
+    brCrosshairEl.classList.toggle('bloom', state.chBloomTimer > 0);
+    brCrosshairEl.classList.toggle('hit', state.chHitTimer > 0);
+  }
+  if (touchAimBtnEl) {
+    touchAimBtnEl.classList.toggle('show', showAdult && state.mode === 'playing');
+    touchAimBtnEl.classList.toggle('active', showAdult && state.adsActive);
+  }
+  // Fluid Fortnite-style procedural animation for Adult Hero (strafe twist, bank/lean, jump tuck, land dip, ADS lock, recoil & Toy Ragdoll!)
+  if (showAdult && baby.adultHero) {
+    const k = Math.min(1, dt * 14);
+    if (state.ragTimer > 0) {
+      // Toy Ragdoll flail while tumbling!
+      baby.adultHero.position.y = state.ragY + Math.abs(Math.sin(state.ragRotX)) * 1.55;
+      baby.adultHero.rotation.x = state.ragRotX;
+      baby.adultHero.rotation.z = state.ragRotZ;
+      baby.aLegL.rotation.x = Math.sin(time * 26) * 0.95;
+      baby.aLegR.rotation.x = -Math.sin(time * 26) * 0.95;
+      baby.aArmL.rotation.x = -1.6 + Math.cos(time * 28) * 0.9;
+      baby.aArmR.rotation.x = -1.4 - Math.cos(time * 28) * 0.9;
+    } else {
+      const recL = state.ragRecover > 0 ? state.ragRecover : 0;
+      baby.adultHero.position.y = lerp(baby.adultHero.position.y, 0, Math.min(1, dt * 16));
+      baby.adultHero.rotation.x = lerp(baby.adultHero.rotation.x, Math.sin(time * 24) * recL * 0.22, Math.min(1, dt * 14));
+      baby.adultHero.rotation.z = lerp(baby.adultHero.rotation.z, Math.cos(time * 20) * recL * 0.22, Math.min(1, dt * 14));
+
+      const sw = Math.sin(state.waddlePhase * 0.92);
+      const cw = Math.cos(state.waddlePhase * 0.92);
+      const spdN = clamp(state.speed / 12.6, 0, 1.48);
+      const backSign = state.strafeZ < -0.25 ? -1 : 1;
+      const strafeYaw = clamp(-state.strafeX * 0.48 * backSign, -0.52, 0.52);
+      const landDip = state.landTimer > 0 ? Math.sin((state.landTimer / 0.22) * Math.PI) * 0.28 : 0;
+      const bankRoll = clamp(state.turnRate * 0.045, -0.22, 0.22);
+      const adsStab = state.adsActive ? 0.35 : 1.0;
+
+      if (spdN > 0.08 && state.grounded) {
+        const stride = sw * 0.68 * spdN * backSign;
+        baby.aLegL.rotation.x = lerp(baby.aLegL.rotation.x, stride + landDip * 0.5, k);
+        baby.aLegR.rotation.x = lerp(baby.aLegR.rotation.x, -stride + landDip * 0.5, k);
+        baby.aLegL.rotation.y = lerp(baby.aLegL.rotation.y, strafeYaw, k);
+        baby.aLegR.rotation.y = lerp(baby.aLegR.rotation.y, strafeYaw, k);
+        baby.aArmL.rotation.x = lerp(baby.aArmL.rotation.x, -0.32 - sw * 0.52 * spdN * adsStab, k);
+        baby.aArmL.rotation.z = lerp(baby.aArmL.rotation.z, -0.14 - Math.abs(cw) * 0.08 * spdN, k);
+        // Counter-twist torso so Banana Blaster stays trained dead-on crosshair while legs strafe!
+        baby.aTorso.rotation.y = lerp(baby.aTorso.rotation.y, -strafeYaw * 0.52, k);
+        baby.aTorso.rotation.x = lerp(baby.aTorso.rotation.x, 0.11 * spdN * backSign + landDip * 0.65, k);
+        baby.aTorso.rotation.z = lerp(baby.aTorso.rotation.z, sw * 0.055 * spdN * adsStab + bankRoll, k);
+        baby.aTorso.position.y = 2.02 + Math.abs(cw) * 0.11 * spdN * adsStab - landDip * 0.45;
+        baby.aHead.position.y = 3.44 + Math.abs(cw) * 0.08 * spdN * adsStab - landDip * 0.38;
+      } else if (!state.grounded) {
+        const rise = clamp(state.velY / 12, -1, 1);
+        baby.aLegL.rotation.x = lerp(baby.aLegL.rotation.x, rise > 0 ? 0.58 : 0.28, k);
+        baby.aLegR.rotation.x = lerp(baby.aLegR.rotation.x, rise > 0 ? -0.22 : -0.45, k);
+        baby.aLegL.rotation.y = lerp(baby.aLegL.rotation.y, 0, k);
+        baby.aLegR.rotation.y = lerp(baby.aLegR.rotation.y, 0, k);
+        baby.aArmL.rotation.x = lerp(baby.aArmL.rotation.x, -0.85 + rise * 0.25, k);
+        baby.aTorso.rotation.y = lerp(baby.aTorso.rotation.y, 0, k);
+        baby.aTorso.rotation.x = lerp(baby.aTorso.rotation.x, 0.12 * rise, k);
+        baby.aTorso.rotation.z = lerp(baby.aTorso.rotation.z, bankRoll * 0.6, k);
+        baby.aTorso.position.y = lerp(baby.aTorso.position.y, 2.02, k);
+        baby.aHead.position.y = lerp(baby.aHead.position.y, 3.44, k);
+      } else {
+        // Confident breathing idle stance
+        const br = Math.sin(time * 2.4);
+        baby.aLegL.rotation.x = lerp(baby.aLegL.rotation.x, landDip * 0.55, k);
+        baby.aLegR.rotation.x = lerp(baby.aLegR.rotation.x, landDip * 0.55, k);
+        baby.aLegL.rotation.y = lerp(baby.aLegL.rotation.y, 0, k);
+        baby.aLegR.rotation.y = lerp(baby.aLegR.rotation.y, 0, k);
+        baby.aArmL.rotation.x = lerp(baby.aArmL.rotation.x, br * 0.06 * adsStab - 0.12, k * 0.7);
+        baby.aArmL.rotation.z = lerp(baby.aArmL.rotation.z, -0.06, k * 0.7);
+        baby.aTorso.rotation.y = lerp(baby.aTorso.rotation.y, 0, k);
+        baby.aTorso.rotation.x = lerp(baby.aTorso.rotation.x, landDip * 0.7, k);
+        baby.aTorso.rotation.z = lerp(baby.aTorso.rotation.z, Math.sin(time * 1.2) * 0.025 * adsStab, k * 0.7);
+        baby.aTorso.position.y = 2.02 + br * 0.035 - landDip * 0.48;
+        baby.aHead.position.y = 3.44 + br * 0.028 - landDip * 0.42;
+      }
+      // Snappy weapon aim tracking + subtle bob + crisp recoil kick!
+      const recoil = state.gooShootTimer > 0 ? state.gooShootTimer * 1.65 : 0;
+      const pitchTilt = clamp(state.camPitch - 0.28, -0.58, 0.58);
+      const gunBob = (spdN > 0.08 && state.grounded) ? Math.sin(state.waddlePhase * 1.84) * 0.04 * adsStab : Math.sin(time * 2.4) * 0.015 * adsStab;
+      baby.aArmR.rotation.x = lerp(baby.aArmR.rotation.x, -pitchTilt * 0.88 - recoil + gunBob, Math.min(1, dt * 18));
+      baby.aArmR.rotation.z = lerp(baby.aArmR.rotation.z, state.adsActive ? -0.08 : 0, k);
+      baby.aHead.rotation.x = lerp(baby.aHead.rotation.x, pitchTilt * 0.48, k);
+      baby.aHead.rotation.y = lerp(baby.aHead.rotation.y, clamp(-state.strafeX * 0.14, -0.2, 0.2), k);
+      baby.aHead.rotation.z = lerp(baby.aHead.rotation.z, -bankRoll * 0.55, k);
+    }
+  }
+
+  // Sticky goo slow + DoT on local player
+  if (state.gooSlowTimer > 0) state.gooSlowTimer = Math.max(0, state.gooSlowTimer - dt);
+  if (state.gooDotTimer > 0) {
+    state.gooDotTimer = Math.max(0, state.gooDotTimer - dt);
+    state.gooDotAccum += dt;
+    if (state.gooDotAccum >= 1.0) {
+      state.gooDotAccum -= 1.0;
+      if (state.world === 'brawl' && state.mode === 'playing' && state.respawnTimer <= 0) {
+        applyDamageToPlayer(2, 0, 0, "GOO'D!", null);
+      }
+      spawnPuff(state.pos.x, state.pos.y + 1.0, state.pos.z, 0xffffff, 0.45, rand(-0.6, 0.6), 0.5, rand(-0.6, 0.6), 0.35);
+    }
+  }
+  if (gooBadgeEl) gooBadgeEl.classList.toggle('show', state.gooSlowTimer > 0 || state.gooDotTimer > 0);
+  if (baby.setGooVisual) baby.setGooVisual(state.gooSlowTimer > 0 || state.gooDotTimer > 0);
+
+  // Update flying goo projectiles
+  for (let i = gooProjectiles.length - 1; i >= 0; i--) {
+    const gp = gooProjectiles[i];
+    gp.life -= dt;
+    gp.vy -= 18 * dt;
+    gp.mesh.position.x += gp.vx * dt;
+    gp.mesh.position.y += gp.vy * dt;
+    gp.mesh.position.z += gp.vz * dt;
+    if (Math.random() < 0.45) {
+      spawnPuff(gp.mesh.position.x, gp.mesh.position.y, gp.mesh.position.z, 0xf2faff, 0.28, 0, -0.4, 0, 0.22);
+    }
+    let hit = false;
+    const gx = gp.mesh.position.x, gy = gp.mesh.position.y, gz = gp.mesh.position.z;
+
+    if (gp.ownerId === MY_ID) {
+      // Hit Grumpy Adults in City (slow -35% + dizzy after 3 hits + low dmg!)
+      if (state.world === 'city') {
+        for (const ad of adults) {
+          if (Math.hypot(ad.pos.x - gx, ad.pos.z - gz) < 1.85 && Math.abs(gy - (ad.pos.y + 1.6)) < 2.2) {
+            ad.gooTimer = 3.2;
+            ad.gooHits = (ad.gooHits || 0) + 1;
+            if (ad.gooHits >= 3) {
+              const gLen = Math.hypot(gp.vx, gp.vz) || 1;
+              triggerAdultRagdoll(ad, (gp.vx / gLen) * 14, (gp.vz / gLen) * 14, 9.5, 2.8);
+              ad.gooHits = 0;
+            }
+            state.chHitTimer = 0.22;
+            addScore(15, 6, "GOO'D! 🐌", '#e0f6ff', ad.pos);
+            sfx.gooSplat();
+            spawnGooPuddle(ad.pos.x, ad.pos.z, MY_ID);
+            hit = true;
+            break;
+          }
+        }
+      }
+      // Hit Real Remote Players in Brawl Arena!
+      if (!hit && state.world === 'brawl') {
+        for (const rp of remotePlayers.values()) {
+          if (rp.world !== 'brawl') continue;
+          if (Math.hypot(rp.pos.x - gx, rp.pos.z - gz) < 2.1 && Math.abs(gy - (rp.pos.y + 1.3)) < 2.3) {
+            state.chHitTimer = 0.22;
+            mpSend({ type: 'goo_hit', to: rp.id, dmg: 5, slow: 3.0, dot: 3.0 });
+            spawnPopup(rp.pos, "GOO'D! -5", '#e0f6ff');
+            sfx.gooSplat();
+            spawnGooPuddle(rp.pos.x, rp.pos.z, MY_ID);
+            hit = true;
+            break;
+          }
+        }
+      }
+    }
+
+    const groundY = getGroundY(gx, gz);
+    if (!hit && (gy <= groundY + 0.3 || gp.life <= 0)) {
+      spawnGooPuddle(gx, gz, gp.ownerId);
+      sfx.gooSplat();
+      hit = true;
+    }
+    if (hit) {
+      for (let s = 0; s < 6; s++) {
+        spawnPuff(gx, Math.max(groundY + 0.4, gy), gz, 0xffffff, rand(0.35, 0.7), rand(-3, 3), rand(1.2, 3.2), rand(-3, 3), 0.36);
+      }
+      scene.remove(gp.mesh);
+      gooProjectiles.splice(i, 1);
+    }
+  }
+
+  // Update sticky ground goo puddles
+  for (let i = gooPuddles.length - 1; i >= 0; i--) {
+    const pd = gooPuddles[i];
+    pd.life -= dt;
+    const grow = Math.min(1, (4.5 - pd.life) * 6);
+    const fade = pd.life < 1 ? pd.life : 1;
+    pd.mesh.scale.setScalar(0.35 + 0.65 * grow * fade);
+    // Slow adults walking over puddles
+    if (state.world === 'city') {
+      for (const ad of adults) {
+        if (Math.hypot(ad.pos.x - pd.x, ad.pos.z - pd.z) < pd.r) ad.gooTimer = Math.max(ad.gooTimer || 0, 1.5);
+      }
+    }
+    // Slow enemy player walking over someone else's puddle in Brawl!
+    if (pd.ownerId !== MY_ID && state.world === 'brawl' && Math.hypot(state.pos.x - pd.x, state.pos.z - pd.z) < pd.r) {
+      applyGooDebuff(1.2, 0.8);
+    }
+    if (pd.life <= 0) {
+      scene.remove(pd.mesh);
+      gooPuddles.splice(i, 1);
+    }
+  }
+}
+
 function triggerPunch() {
+  if (state.adultTimer > 0 && !state.vehicle) { triggerBananaShot(); return; }
   if (state.mode !== 'playing' || state.punchCd > 0 || state.respawnTimer > 0) return;
   if (!spendStamina(10)) return;
   state.punchStep = state.punchResetTimer > 0 ? ((state.punchStep % 3) + 1) : 1;
@@ -10316,6 +11280,14 @@ function updateMultiplayerAndBrawl(dt, time) {
   if (state.punchCd > 0) state.punchCd = Math.max(0, state.punchCd - dt);
   if (state.punchResetTimer > 0) state.punchResetTimer = Math.max(0, state.punchResetTimer - dt);
   if (state.honkCd > 0) state.honkCd = Math.max(0, state.honkCd - dt);
+  updateGooSystem(dt, time);
+  if (state.gooShootTimer > 0) {
+    baby.armR.rotation.x = -1.55 + state.gooShootTimer * 2.2;
+    baby.armR.rotation.z = -0.35;
+  } else if (state.adultTimer > 0 && !state.vehicle) {
+    baby.armR.rotation.x = -1.35;
+    baby.armR.rotation.z = -0.35;
+  }
   if (state.punchTimer > 0) {
     state.punchTimer = Math.max(0, state.punchTimer - dt);
     if (state.punchStep === 1) {
@@ -10328,9 +11300,9 @@ function updateMultiplayerAndBrawl(dt, time) {
       baby.armR.rotation.x = -1.75; baby.armL.rotation.x = -1.75;
       baby.body.rotation.y += dt * 22;
     }
-  } else if (baby.body.rotation.y !== 0) {
+  } else if (state.speed <= 0.8 && Math.abs(baby.body.rotation.y) > 0.005) {
     baby.body.rotation.y *= Math.pow(0.01, dt);
-    if (Math.abs(baby.body.rotation.y) < 0.01) baby.body.rotation.y = 0;
+    if (Math.abs(baby.body.rotation.y) < 0.005) baby.body.rotation.y = 0;
   }
   if (state.invulnTimer > 0) state.invulnTimer = Math.max(0, state.invulnTimer - dt);
 
@@ -10369,7 +11341,7 @@ function updateMultiplayerAndBrawl(dt, time) {
       type: 'state', name: MY_NAME, color: MY_COLOR, world: state.world,
       x: +p.x.toFixed(2), y: +p.y.toFixed(2), z: +p.z.toFixed(2),
       rot: +(state.vehicle ? state.vehicle.rot : state.rot).toFixed(2),
-      hp: Math.round(state.hp), ko: state.ko, deaths: state.deaths, ulti: state.ultiTimer > 0, ultiId: state.activeUltiId, hat: state.hat, veh: state.vehicle ? state.vehicle.type : ''
+      hp: Math.round(state.hp), ko: state.ko, deaths: state.deaths, ulti: state.ultiTimer > 0, ultiId: state.activeUltiId, hat: state.hat, adult: state.adultTimer > 0, goo: state.gooSlowTimer > 0, veh: state.vehicle ? state.vehicle.type : ''
     });
   }
 
@@ -10392,14 +11364,48 @@ function updateMultiplayerAndBrawl(dt, time) {
     rp.rot += dr * Math.min(1, dt * 14);
     rp.mesh.root.rotation.y = rp.rot;
     const spd = Math.hypot(rp.pos.x - prevX, rp.pos.z - prevZ) / Math.max(0.016, dt);
-    if (spd > 0.6) {
-      rp.waddle += dt * 12;
-      rp.mesh.legL.rotation.x = Math.sin(rp.waddle) * 0.65;
-      rp.mesh.legR.rotation.x = -Math.sin(rp.waddle) * 0.65;
+    const rSpdN = clamp(spd / 12.6, 0, 1.45);
+    const rBank = clamp(dr * 2.2, -0.26, 0.26);
+    if (rSpdN > 0.08) {
+      rp.waddle += dt * (9.5 + rSpdN * 6.5);
+      const rsw = Math.sin(rp.waddle);
+      if (rp.adult && rp.mesh.aLegL) {
+        rp.mesh.aLegL.rotation.x = rsw * 0.64 * rSpdN;
+        rp.mesh.aLegR.rotation.x = -rsw * 0.64 * rSpdN;
+        rp.mesh.aArmL.rotation.x = -0.25 - rsw * 0.45 * rSpdN;
+        rp.mesh.aTorso.rotation.x = 0.1 * rSpdN;
+        rp.mesh.aTorso.rotation.z = rsw * 0.05 * rSpdN + rBank;
+      } else {
+        rp.mesh.legL.rotation.x = rsw * 0.72 * rSpdN;
+        rp.mesh.legR.rotation.x = -rsw * 0.72 * rSpdN;
+        rp.mesh.armL.rotation.x = -rsw * 0.62 * rSpdN;
+        rp.mesh.body.rotation.x = 0.12 * rSpdN;
+        rp.mesh.body.rotation.z = rsw * 0.12 * rSpdN + rBank;
+        rp.mesh.body.rotation.y = -rsw * 0.14 * rSpdN;
+        rp.mesh.body.position.y = 0.64 + Math.abs(Math.cos(rp.waddle)) * 0.14 * rSpdN;
+      }
+    } else {
+      const rl = Math.min(1, dt * 10);
+      rp.mesh.legL.rotation.x = lerp(rp.mesh.legL.rotation.x, 0, rl);
+      rp.mesh.legR.rotation.x = lerp(rp.mesh.legR.rotation.x, 0, rl);
+      rp.mesh.armL.rotation.x = lerp(rp.mesh.armL.rotation.x, Math.sin(time * 2.4) * 0.08, rl);
+      rp.mesh.body.rotation.x = lerp(rp.mesh.body.rotation.x, 0, rl);
+      rp.mesh.body.rotation.z = lerp(rp.mesh.body.rotation.z, 0, rl);
+      rp.mesh.body.rotation.y = lerp(rp.mesh.body.rotation.y, 0, rl);
+      rp.mesh.body.position.y = lerp(rp.mesh.body.position.y, 0.64 + Math.sin(time * 2.8) * 0.03, rl);
+    }
+    if (rp.emoteId && rp.emoteTimer > 0 && rSpdN <= 0.12) {
+      rp.emoteTimer -= dt;
+      applyEmotePose(rp.mesh, !!rp.adult, rp.emoteId, time);
+      if (rp.emoteTimer <= 0) { rp.emoteId = ''; rp.mesh.squash.rotation.y = 0; if (rp.mesh.adultHero) rp.mesh.adultHero.rotation.y = 0; }
+    } else if (rp.emoteId && rSpdN > 0.12) {
+      rp.emoteId = ''; rp.emoteTimer = 0; rp.mesh.squash.rotation.y = 0; if (rp.mesh.adultHero) rp.mesh.adultHero.rotation.y = 0;
     }
     if (rp.punchTimer > 0) {
       rp.punchTimer -= dt;
       rp.mesh.armR.rotation.x = -1.65;
+    } else if (rSpdN > 0.08) {
+      rp.mesh.armR.rotation.x = Math.sin(rp.waddle) * 0.62 * rSpdN;
     } else {
       rp.mesh.armR.rotation.x *= Math.pow(0.05, dt);
     }
@@ -10765,10 +11771,7 @@ function triggerStinkDash() {
     if (d < blastR) {
       const nx = d > 0.01 ? dx / d : Math.sin(heading);
       const nz = d > 0.01 ? dz / d : Math.cos(heading);
-      ad.stunTimer = 3.8;
-      ad.vx = nx * 16;
-      ad.vz = nz * 16;
-      ad.state = 'stunned';
+      triggerAdultRagdoll(ad, nx * 21, nz * 21, 13.5, 3.8);
       stunnedCount++;
       addScore(110, 32, pick(['EW!!', 'GROSS!', 'YUCK!', 'KO!']), '#9eff2a', ad.pos);
       sfx.stun();
@@ -10837,6 +11840,7 @@ function triggerBusted(reason = 'The Grumpy Adults caught you past bedtime!') {
   if (state.mode !== 'playing') return;
   state.mode = 'busted';
   state.bustedTimer = 0;
+  triggerPlayerRagdoll(-Math.sin(state.rot) * 6, -Math.cos(state.rot) * 6, 8.5, 1.8);
   sfx.busted();
   document.getElementById('bustedReason').textContent = reason;
   document.getElementById('bScore').textContent = `$${state.score.toLocaleString()}`;
@@ -10913,6 +11917,13 @@ function resetGame() {
   state.dashTimer = 0;
   state.catchProgress = 0;
   state.camYaw = 0;
+  state.prevRot = state.rot;
+  state.turnRate = 0;
+  state.landTimer = 0;
+  state.strafeX = 0; state.strafeZ = 0;
+  if (typeof stopCityRoyale === 'function') stopCityRoyale(false);
+  if (typeof stopEmote === 'function') stopEmote(true);
+  resetPlayerRagdollPose();
   baby.root.position.copy(state.pos);
   baby.root.rotation.set(0, state.rot, 0);
 
@@ -10935,6 +11946,9 @@ function resetGame() {
     a.state = 'patrol';
     a.stunTimer = 0;
     a.vx = 0; a.vz = 0;
+    a.ragActive = false; a.ragY = 0; a.ragVy = 0; a.ragRotX = 0; a.ragRotZ = 0; a.ragBounces = 0; a.ragRecover = 0;
+    a.root.rotation.set(0, a.rot, 0);
+    if (a.blobShadow) a.blobShadow.visible = true;
     a.alertSprite.visible = false;
     a.dizzyGroup.visible = false;
   });
@@ -11212,6 +12226,8 @@ function updatePlayer(dt, time) {
   if (state.dashCooldown > 0) state.dashCooldown = Math.max(0, state.dashCooldown - dt);
   if (state.dashTimer > 0) state.dashTimer = Math.max(0, state.dashTimer - dt);
   if (state.jumpBufferTimer > 0) state.jumpBufferTimer = Math.max(0, state.jumpBufferTimer - dt);
+  if (state.landTimer > 0) state.landTimer = Math.max(0, state.landTimer - dt);
+  if (state.ragRecover > 0) state.ragRecover = Math.max(0, state.ragRecover - dt * 1.8);
   if (state.camOrbitHold > 0) state.camOrbitHold = Math.max(0, state.camOrbitHold - dt);
   if (state.staminaDelay > 0) state.staminaDelay = Math.max(0, state.staminaDelay - dt);
   if (state.hurtFlashTimer > 0) state.hurtFlashTimer = Math.max(0, state.hurtFlashTimer - dt);
@@ -11221,6 +12237,13 @@ function updatePlayer(dt, time) {
   }
 
   const inp = getMoveInput();
+  if (state.emoteId && (inp.mag > 0.14 || state.vehicle || state.dashTimer > 0 || state.punchTimer > 0 || state.gooShootTimer > 0)) {
+    baby.squash.rotation.y = 0;
+    if (baby.adultHero) baby.adultHero.rotation.y = 0;
+    stopEmote(false);
+  }
+  state.strafeX = lerp(state.strafeX, inp.ix, Math.min(1, dt * 12));
+  state.strafeZ = lerp(state.strafeZ, -inp.iz, Math.min(1, dt * 12));
   if (state.sugarTimer > 0) state.sugarTimer = Math.max(0, state.sugarTimer - dt);
   if (sugarBadgeEl) sugarBadgeEl.classList.toggle('show', state.sugarTimer > 0);
   const sprintHeld = keys.has('KeyC') || state.touchSprintOn;
@@ -11343,10 +12366,7 @@ function updatePlayer(dt, time) {
       if (d < def.radius + 1.05 && Math.abs(v.speed) > 7 && ad.stunTimer <= 0.1) {
         const nx = d > 0.01 ? dx / d : Math.sin(v.rot);
         const nz = d > 0.01 ? dz / d : Math.cos(v.rot);
-        ad.stunTimer = 3.2;
-        ad.state = 'stunned';
-        ad.vx = nx * (14 * def.ramPower);
-        ad.vz = nz * (14 * def.ramPower);
+        triggerAdultRagdoll(ad, nx * (19 * def.ramPower), nz * (19 * def.ramPower), 12.5 + 3.2 * def.ramPower, 3.6);
         sfx.bonk(true);
         state.shake = Math.max(state.shake, 0.35);
         addScore(180, 48, pick(['BONK!', 'SPLAT!', 'BEEP BEEP!']), '#ff6b6b', ad.pos);
@@ -11379,11 +12399,17 @@ function updatePlayer(dt, time) {
     } else if (inp.mag > 0.06) {
       const mlen = Math.hypot(mx, mz) || 1;
       mx /= mlen; mz /= mlen;
-      const moveSpd = baseSpd * inp.mag * (state.sprinting ? 1.42 : 1.0);
+      const gooSlowMult = state.gooSlowTimer > 0 ? 0.65 : 1.0;
+      const moveSpd = baseSpd * inp.mag * (state.sprinting ? 1.42 : 1.0) * gooSlowMult;
       state.pos.x += mx * moveSpd * dt;
       state.pos.z += mz * moveSpd * dt;
-      const targetRot = Math.atan2(mx, mz);
-      state.rot += angleDiff(state.rot, targetRot) * Math.min(1, dt * 13);
+      if (state.adultTimer > 0 && !state.vehicle) {
+        // BR Strafe: Adult Hero tracks crosshair while running sideways/backwards!
+        state.rot += angleDiff(state.rot, state.camYaw + Math.PI) * Math.min(1, dt * 14);
+      } else {
+        const targetRot = Math.atan2(mx, mz);
+        state.rot += angleDiff(state.rot, targetRot) * Math.min(1, dt * 13);
+      }
       state.speed = lerp(state.speed, moveSpd, dt * 12);
     } else {
       state.speed = lerp(state.speed, 0, dt * 14);
@@ -11402,9 +12428,10 @@ function updatePlayer(dt, time) {
         state.velY = 0;
         state.grounded = true;
         state.coyoteTimer = 0.12;
-        state.squashY = 0.64; // Plump landing squash!
+        state.squashY = 0.62; // Plump landing squash!
+        state.landTimer = 0.22; // Fluid landing crouch recovery!
         sfx.land();
-        spawnDust(state.pos.x, gY, state.pos.z, 5);
+        spawnDust(state.pos.x, gY, state.pos.z, 6);
         if (state.jumpBufferTimer > 0) triggerJump();
       }
     } else {
@@ -11418,33 +12445,111 @@ function updatePlayer(dt, time) {
     const xzScale = 1 / Math.sqrt(Math.max(0.45, state.squashY));
     baby.squash.scale.set(xzScale, state.squashY, xzScale);
 
-    // Bouncy Waddle Animation!
-    const spdNorm = clamp(state.speed / baseSpd, 0, 1.5);
-    if (spdNorm > 0.08 && state.grounded) {
-      state.waddlePhase += dt * (9.5 + spdNorm * 6.5);
-      const sw = Math.sin(state.waddlePhase);
-      baby.legL.rotation.x = sw * 0.72 * spdNorm;
-      baby.legR.rotation.x = -sw * 0.72 * spdNorm;
-      baby.armL.rotation.x = -sw * 0.65 * spdNorm;
-      baby.armR.rotation.x = sw * 0.65 * spdNorm;
-      baby.body.rotation.z = sw * 0.14 * spdNorm;
-      baby.body.rotation.x = state.dashTimer > 0 ? 0.35 : 0.08 * spdNorm;
-      baby.body.position.y = 0.68 + Math.abs(Math.cos(state.waddlePhase)) * 0.14 * spdNorm;
-    } else if (!state.grounded) {
-      baby.legL.rotation.x = 0.45;
-      baby.legR.rotation.x = -0.35;
-      baby.armL.rotation.x = -1.1;
-      baby.armR.rotation.x = -1.1;
-      baby.body.rotation.z = lerp(baby.body.rotation.z, 0, dt * 8);
-      baby.body.rotation.x = lerp(baby.body.rotation.x, 0.1, dt * 8);
+    // Smooth turn-rate banking (Fortnite-style lean into corners!)
+    const rawTurn = angleDiff(state.prevRot, state.rot) / Math.max(0.016, dt);
+    state.prevRot = state.rot;
+    state.turnRate = lerp(state.turnRate, clamp(rawTurn, -6.5, 6.5), Math.min(1, dt * 10));
+
+    // Burst Toy Ragdoll update for local player!
+    if (state.ragTimer > 0) {
+      state.ragTimer = Math.max(0, state.ragTimer - dt);
+      state.pos.x += state.ragVx * dt;
+      state.pos.z += state.ragVz * dt;
+      state.ragVx *= Math.pow(0.24, dt);
+      state.ragVz *= Math.pow(0.24, dt);
+      resolveWorldCollision(state.pos, 0.72);
+      state.ragVy -= 34 * dt;
+      state.ragY += state.ragVy * dt;
+      state.ragRotX += state.ragSpinX * dt;
+      state.ragRotZ += state.ragSpinZ * dt;
+      if (state.ragY <= 0) {
+        state.ragY = 0;
+        if (state.ragBounces < 2 && Math.abs(state.ragVy) > 4.2) {
+          state.ragVy = Math.abs(state.ragVy) * 0.44;
+          state.ragSpinX *= 0.62;
+          state.ragSpinZ *= 0.62;
+          state.ragBounces++;
+          spawnDust(state.pos.x, state.pos.y, state.pos.z, 5);
+        } else {
+          state.ragVy = 0;
+          state.ragSpinX *= Math.pow(0.05, dt);
+          state.ragSpinZ *= Math.pow(0.05, dt);
+        }
+      }
+      if (state.ragTimer <= 0) state.ragRecover = 1.0;
+    }
+
+    // Fluid Fortnite-style Baby Animation (idle breathing, corner bank, sprint pump, jump tuck, land dip, dash dive, Toy Ragdoll!)
+    const spdNorm = clamp(state.speed / baseSpd, 0, 1.55);
+    const k = Math.min(1, dt * 14);
+    const bankRoll = clamp(state.turnRate * 0.055, -0.26, 0.26);
+    const landDip = state.landTimer > 0 ? Math.sin((state.landTimer / 0.22) * Math.PI) * 0.22 : 0;
+
+    if (state.ragTimer > 0) {
+      baby.squash.position.y = state.ragY + Math.abs(Math.sin(state.ragRotX)) * 0.95;
+      baby.squash.rotation.x = state.ragRotX;
+      baby.squash.rotation.z = state.ragRotZ;
+      baby.legL.rotation.x = Math.sin(time * 28) * 1.1;
+      baby.legR.rotation.x = -Math.sin(time * 28) * 1.1;
+      baby.armL.rotation.x = -1.7 + Math.cos(time * 30) * 0.95;
+      baby.armR.rotation.x = -1.7 - Math.cos(time * 30) * 0.95;
     } else {
-      baby.legL.rotation.x = lerp(baby.legL.rotation.x, 0, dt * 10);
-      baby.legR.rotation.x = lerp(baby.legR.rotation.x, 0, dt * 10);
-      baby.armL.rotation.x = lerp(baby.armL.rotation.x, Math.sin(time * 2.5) * 0.08, dt * 6);
-      baby.armR.rotation.x = lerp(baby.armR.rotation.x, -Math.sin(time * 2.5) * 0.08, dt * 6);
-      baby.body.rotation.z = lerp(baby.body.rotation.z, 0, dt * 10);
-      baby.body.rotation.x = lerp(baby.body.rotation.x, 0, dt * 10);
-      baby.body.position.y = 0.68 + Math.sin(time * 3.2) * 0.03;
+      const recW = state.ragRecover > 0 ? state.ragRecover : 0;
+      baby.squash.position.y = lerp(baby.squash.position.y, 0, Math.min(1, dt * 16));
+      baby.squash.rotation.x = lerp(baby.squash.rotation.x, Math.sin(time * 26) * recW * 0.26, k);
+      baby.squash.rotation.z = lerp(baby.squash.rotation.z, Math.cos(time * 22) * recW * 0.26, k);
+
+      if (state.dashTimer > 0) {
+        // Aerodynamic Naruto-style Stink Dash dive!
+        state.waddlePhase += dt * 22;
+        const dw = Math.sin(state.waddlePhase);
+        baby.legL.rotation.x = lerp(baby.legL.rotation.x, dw * 0.85, k);
+        baby.legR.rotation.x = lerp(baby.legR.rotation.x, -dw * 0.85, k);
+        baby.armL.rotation.x = lerp(baby.armL.rotation.x, 1.15, k);
+        baby.armR.rotation.x = lerp(baby.armR.rotation.x, 1.15, k);
+        baby.body.rotation.x = lerp(baby.body.rotation.x, 0.52, k);
+        baby.body.rotation.z = lerp(baby.body.rotation.z, bankRoll, k);
+        baby.head.rotation.x = lerp(baby.head.rotation.x, -0.36, k);
+        baby.body.position.y = 0.64 + Math.abs(Math.cos(state.waddlePhase)) * 0.14;
+      } else if (spdNorm > 0.08 && state.grounded) {
+        state.waddlePhase += dt * (9.5 + spdNorm * 7.2);
+        const sw = Math.sin(state.waddlePhase);
+        const cw = Math.cos(state.waddlePhase);
+        const sprintBoost = state.sprinting ? 1.24 : 1.0;
+        baby.legL.rotation.x = lerp(baby.legL.rotation.x, sw * 0.78 * spdNorm * sprintBoost + landDip * 0.6, k);
+        baby.legR.rotation.x = lerp(baby.legR.rotation.x, -sw * 0.78 * spdNorm * sprintBoost + landDip * 0.6, k);
+        baby.armL.rotation.x = lerp(baby.armL.rotation.x, -sw * 0.74 * spdNorm * sprintBoost - landDip * 0.8, k);
+        baby.armR.rotation.x = lerp(baby.armR.rotation.x, sw * 0.74 * spdNorm * sprintBoost - landDip * 0.8, k);
+        baby.body.rotation.z = lerp(baby.body.rotation.z, sw * 0.13 * spdNorm + bankRoll, k);
+        baby.body.rotation.x = lerp(baby.body.rotation.x, 0.11 * spdNorm * sprintBoost + landDip * 0.65, k);
+        if (state.punchTimer <= 0) {
+          baby.body.rotation.y = lerp(baby.body.rotation.y, -sw * 0.16 * spdNorm, k);
+        }
+        baby.head.rotation.x = lerp(baby.head.rotation.x, -0.06 * spdNorm, k);
+        baby.head.rotation.z = lerp(baby.head.rotation.z, -bankRoll * 0.55 - sw * 0.05 * spdNorm, k);
+        baby.body.position.y = 0.64 + Math.abs(cw) * 0.16 * spdNorm - landDip * 0.35;
+      } else if (!state.grounded) {
+        const rise = clamp(state.velY / 12, -1, 1);
+        baby.legL.rotation.x = lerp(baby.legL.rotation.x, rise > 0 ? 0.62 : 0.35 + Math.sin(time * 18) * 0.2, k);
+        baby.legR.rotation.x = lerp(baby.legR.rotation.x, rise > 0 ? -0.32 : -0.35 - Math.sin(time * 18) * 0.2, k);
+        baby.armL.rotation.x = lerp(baby.armL.rotation.x, rise > 0 ? -1.35 : -1.95 + Math.sin(time * 16) * 0.18, k);
+        baby.armR.rotation.x = lerp(baby.armR.rotation.x, rise > 0 ? -1.35 : -1.95 - Math.sin(time * 16) * 0.18, k);
+        baby.body.rotation.z = lerp(baby.body.rotation.z, bankRoll * 0.7, k * 0.7);
+        baby.body.rotation.x = lerp(baby.body.rotation.x, 0.18 * rise, k);
+        baby.head.rotation.x = lerp(baby.head.rotation.x, -0.15 * rise, k);
+      } else {
+        // Cheerful breathing idle!
+        const br = Math.sin(time * 3.0);
+        baby.legL.rotation.x = lerp(baby.legL.rotation.x, landDip * 0.55, k);
+        baby.legR.rotation.x = lerp(baby.legR.rotation.x, landDip * 0.55, k);
+        baby.armL.rotation.x = lerp(baby.armL.rotation.x, br * 0.10 - landDip * 1.1, k * 0.65);
+        baby.armR.rotation.x = lerp(baby.armR.rotation.x, -br * 0.10 - landDip * 1.1, k * 0.65);
+        baby.body.rotation.z = lerp(baby.body.rotation.z, Math.sin(time * 1.5) * 0.045, k * 0.7);
+        baby.body.rotation.x = lerp(baby.body.rotation.x, landDip * 0.7, k);
+        baby.head.rotation.x = lerp(baby.head.rotation.x, br * 0.035, k * 0.6);
+        baby.head.rotation.z = lerp(baby.head.rotation.z, Math.sin(time * 1.3) * 0.06, k * 0.6);
+        baby.body.position.y = 0.64 + br * 0.038 - landDip * 0.42;
+      }
     }
 
     // Baby root transform
@@ -11700,19 +12805,63 @@ function updateAdults(dt, time) {
 
   for (const { a, d } of ranked) {
     if (a.stunTimer > 0) {
+      if (!a.ragActive) triggerAdultRagdoll(a, a.vx || 0, a.vz || 0, 8.5, a.stunTimer);
       a.stunTimer -= dt;
       a.pos.x += a.vx * dt;
       a.pos.z += a.vz * dt;
-      a.vx *= Math.pow(0.06, dt);
-      a.vz *= Math.pow(0.06, dt);
+      const friction = a.ragY > 0.15 ? 0.65 : 0.08;
+      a.vx *= Math.pow(friction, dt);
+      a.vz *= Math.pow(friction, dt);
       resolveWorldCollision(a.pos, 0.9);
-      a.pos.y = getGroundY(a.pos.x, a.pos.z);
+      const baseGY = getGroundY(a.pos.x, a.pos.z);
+      // Gravity + cartoon road bounce!
+      a.ragVy -= 36 * dt;
+      a.ragY += a.ragVy * dt;
+      if (a.ragY <= 0) {
+        a.ragY = 0;
+        if (a.ragBounces < 2 && Math.abs(a.ragVy) > 4.5) {
+          a.ragVy = Math.abs(a.ragVy) * 0.45;
+          a.ragSpinX *= 0.62;
+          a.ragSpinZ *= 0.62;
+          a.ragBounces++;
+          spawnDust(a.pos.x, baseGY, a.pos.z, 5);
+        } else {
+          a.ragVy = 0;
+          a.ragSpinX *= Math.pow(0.04, dt);
+          a.ragSpinZ *= Math.pow(0.04, dt);
+          a.ragSpinY *= Math.pow(0.04, dt);
+        }
+      }
+      a.ragRotX += a.ragSpinX * dt;
+      a.ragRotZ += a.ragSpinZ * dt;
+      a.rot += a.ragSpinY * dt;
+      const lift = Math.abs(Math.sin(a.ragRotX)) * 1.45;
+      a.pos.y = baseGY + a.ragY + lift;
+      a.root.rotation.set(a.ragRotX, a.rot, a.ragRotZ);
       a.dizzyGroup.visible = true;
-      a.dizzyGroup.rotation.y += dt * 7;
+      a.dizzyGroup.rotation.y += dt * 8.5;
       a.alertSprite.visible = false;
-      a.head.rotation.z = Math.sin(time * 16) * 0.28;
-      a.armL.rotation.x = -1.2; a.armR.rotation.x = -1.2;
+      // Flailing toy limbs!
+      const fl = Math.sin(time * 24 + a.walkPhase);
+      a.head.rotation.z = fl * 0.42;
+      a.armL.rotation.x = -1.6 + fl * 0.95;
+      a.armR.rotation.x = -1.6 - fl * 0.95;
+      a.legL.rotation.x = fl * 0.9;
+      a.legR.rotation.x = -fl * 0.9;
+      if (a.stunTimer <= 0) {
+        a.ragActive = false;
+        a.ragRecover = 1.0;
+        if (a.blobShadow) a.blobShadow.visible = true;
+      }
       continue;
+    }
+    if (a.ragRecover > 0) {
+      a.ragRecover = Math.max(0, a.ragRecover - dt * 2.4);
+      a.root.rotation.x = lerp(a.root.rotation.x, Math.sin(time * 22) * a.ragRecover * 0.18, Math.min(1, dt * 14));
+      a.root.rotation.z = lerp(a.root.rotation.z, Math.cos(time * 18) * a.ragRecover * 0.18, Math.min(1, dt * 14));
+    } else {
+      a.root.rotation.x = lerp(a.root.rotation.x, 0, Math.min(1, dt * 12));
+      a.root.rotation.z = lerp(a.root.rotation.z, 0, Math.min(1, dt * 12));
     }
     a.dizzyGroup.visible = false;
     a.head.rotation.z = 0;
@@ -11726,8 +12875,10 @@ function updateAdults(dt, time) {
       const dx = actorPos.x - a.pos.x;
       const dz = actorPos.z - a.pos.z;
       const len = Math.hypot(dx, dz) || 1;
-      a.pos.x += (dx / len) * chaseSpeed * dt;
-      a.pos.z += (dz / len) * chaseSpeed * dt;
+      const aSlow = (a.gooTimer > 0 ? 0.65 : 1.0);
+      if (a.gooTimer > 0) a.gooTimer = Math.max(0, a.gooTimer - dt);
+      a.pos.x += (dx / len) * chaseSpeed * aSlow * dt;
+      a.pos.z += (dz / len) * chaseSpeed * aSlow * dt;
       a.rot += angleDiff(a.rot, Math.atan2(dx, dz)) * Math.min(1, dt * 8);
       a.walkPhase += dt * (8 + state.stars * 1.4);
 
@@ -11764,8 +12915,10 @@ function updateAdults(dt, time) {
         const dx = a.targetX - a.pos.x;
         const dz = a.targetZ - a.pos.z;
         const len = Math.hypot(dx, dz) || 1;
-        a.pos.x += (dx / len) * 4.2 * dt;
-        a.pos.z += (dz / len) * 4.2 * dt;
+        const pSlow = (a.gooTimer > 0 ? 0.65 : 1.0);
+        if (a.gooTimer > 0) a.gooTimer = Math.max(0, a.gooTimer - dt);
+        a.pos.x += (dx / len) * 4.2 * pSlow * dt;
+        a.pos.z += (dz / len) * 4.2 * pSlow * dt;
         a.rot += angleDiff(a.rot, Math.atan2(dx, dz)) * Math.min(1, dt * 6);
         a.walkPhase += dt * 5.2;
       }
@@ -11856,20 +13009,26 @@ function updateCamera(dt, time) {
     return;
   }
 
-  const targetDist = clamp((state.vehicle ? 13.8 : 9.8) + state.camZoomOffset, 5.5, 22.0);
-  state.camDist = lerp(state.camDist, targetDist, Math.min(1, dt * 6));
+  const brMode = state.adultTimer > 0 && !state.vehicle;
+  const baseDist = brMode ? (state.adsActive ? 4.8 : 7.0) : (state.vehicle ? 13.8 : 9.8);
+  const targetDist = clamp(baseDist + (brMode ? 0 : state.camZoomOffset), 4.2, 22.0);
+  state.camDist = lerp(state.camDist, targetDist, Math.min(1, dt * 8));
   if (state.shinraFovKick > 0) state.shinraFovKick = Math.max(0, state.shinraFovKick - dt * 18);
   const shinraWave = (state.ultiTimer > 0 && state.activeUltiId === 'mitron') ? state.shinraFovKick + Math.sin(time * 9) * 2.2 : 0;
-  const targetFov = (state.dashTimer > 0 ? 68 : (state.vehicle ? 58 + Math.abs(state.vehicle.speed) * 0.25 : 56)) + shinraWave;
-  camera.fov = lerp(camera.fov, clamp(targetFov, 55, 84), Math.min(1, dt * 10));
+  const targetFov = (brMode ? (state.adsActive ? 41 : 52) : (state.dashTimer > 0 ? 68 : (state.vehicle ? 58 + Math.abs(state.vehicle.speed) * 0.25 : 56))) + shinraWave;
+  camera.fov = lerp(camera.fov, clamp(targetFov, 38, 84), Math.min(1, dt * 10));
   if (Math.abs(camera.fov - _lastCamFov) > 0.05) {
     _lastCamFov = camera.fov;
     camera.updateProjectionMatrix();
   }
 
-  let desiredX = state.pos.x + Math.sin(state.camYaw) * Math.cos(state.camPitch) * state.camDist;
-  let desiredY = Math.max(2.2, state.pos.y + 2.4 + Math.sin(state.camPitch) * state.camDist);
-  let desiredZ = state.pos.z + Math.cos(state.camYaw) * Math.cos(state.camPitch) * state.camDist;
+  // Right-shoulder offset when aiming in Adult Form (Battle Royale OTS!)
+  const rightOff = brMode ? (state.adsActive ? 1.85 : 1.55) : 0;
+  const rxCam = Math.cos(state.camYaw), rzCam = -Math.sin(state.camYaw);
+  const lookH = brMode ? 3.25 : (state.vehicle ? 2.1 : 1.7);
+  let desiredX = state.pos.x + rxCam * rightOff + Math.sin(state.camYaw) * Math.cos(state.camPitch) * state.camDist;
+  let desiredY = Math.max(2.2, state.pos.y + (brMode ? 3.1 : 2.4) + Math.sin(state.camPitch) * state.camDist);
+  let desiredZ = state.pos.z + rzCam * rightOff + Math.cos(state.camYaw) * Math.cos(state.camPitch) * state.camDist;
 
   // Prevent camera from clipping inside buildings (avoids staring at a solid wall!)
   for (let i = 0; i < colliders.length; i++) {
@@ -11894,7 +13053,19 @@ function updateCamera(dt, time) {
     camera.position.y += (Math.random() - 0.5) * shAmp;
   }
 
-  camera.lookAt(state.pos.x, state.pos.y + (state.vehicle ? 2.1 : 1.7), state.pos.z);
+  if (brMode) {
+    // Look downrange along camera forward so crosshair matches shots!
+    const fxCam = -Math.sin(state.camYaw) * Math.cos(state.camPitch);
+    const fyCam = -Math.sin(state.camPitch - 0.14);
+    const fzCam = -Math.cos(state.camYaw) * Math.cos(state.camPitch);
+    camera.lookAt(
+      state.pos.x + rxCam * rightOff + fxCam * 20,
+      state.pos.y + lookH + fyCam * 10,
+      state.pos.z + rzCam * rightOff + fzCam * 20
+    );
+  } else {
+    camera.lookAt(state.pos.x, state.pos.y + lookH, state.pos.z);
+  }
 }
 
 const _starPaths = starEls.map(el => el.querySelector('path'));
@@ -12052,6 +13223,475 @@ function updateHUD(dt) {
   }
 }
 
+
+/* ============================================================
+   5x5 CITY MINI BATTLE ROYALE (SHRINKING STORM + CRATE DROPS)
+   + SYNCED FORTNITE-STYLE EMOTE WHEEL
+   ============================================================ */
+const ROYALE_PHASES = [
+  { targetR: 122, dur: 42, dmg: 3 },
+  { targetR: 72,  dur: 34, dmg: 5 },
+  { targetR: 38,  dur: 28, dmg: 7 },
+  { targetR: 16,  dur: 24, dmg: 9 },
+  { targetR: 5.5, dur: 18, dmg: 12 }
+];
+const stormEdgeEl = document.getElementById('stormEdge');
+const royaleHudEl = document.getElementById('royaleHud');
+const ryPhaseEl = document.getElementById('ryPhase');
+const ryTimerEl = document.getElementById('ryTimer');
+const rySafeEl = document.getElementById('rySafe');
+const ryCratesEl = document.getElementById('ryCrates');
+const ryExitBtn = document.getElementById('ryExitBtn');
+const royalePillBtn = document.getElementById('royalePillBtn');
+const mpRoyaleBtn = document.getElementById('mpRoyaleBtn');
+const brVictoryBanner = document.getElementById('brVictoryBanner');
+const brVicSubEl = document.getElementById('brVicSub');
+const brVicReplayBtn = document.getElementById('brVicReplay');
+const brVicFreeBtn = document.getElementById('brVicFree');
+const emoteBtnEl = document.getElementById('emoteBtn');
+const emoteWheelEl = document.getElementById('emoteWheel');
+const emoteCloseBtn = document.getElementById('emoteCloseBtn');
+
+// Tall glowing translucent electric-purple storm curtain + ground rim + next-zone guide ring!
+const stormWallGeo = new THREE.CylinderGeometry(1, 1, 58, 48, 1, true);
+const stormWallMat = new THREE.MeshBasicMaterial({
+  color: 0xb626ff, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false
+});
+const stormWallMesh = new THREE.Mesh(stormWallGeo, stormWallMat);
+stormWallMesh.position.y = 28;
+stormWallMesh.visible = false;
+scene.add(stormWallMesh);
+
+const stormRimGeo = new THREE.RingGeometry(0.985, 1.015, 64);
+const stormRimMat = new THREE.MeshBasicMaterial({ color: 0xff4fc8, side: THREE.DoubleSide, transparent: true, opacity: 0.92, depthWrite: false });
+const stormRimMesh = new THREE.Mesh(stormRimGeo, stormRimMat);
+stormRimMesh.rotation.x = -Math.PI / 2;
+stormRimMesh.position.y = 0.28;
+stormRimMesh.visible = false;
+scene.add(stormRimMesh);
+
+const nextZoneGeo = new THREE.RingGeometry(0.988, 1.006, 64);
+const nextZoneMat = new THREE.MeshBasicMaterial({ color: 0xffe042, side: THREE.DoubleSide, transparent: true, opacity: 0.78, depthWrite: false });
+const nextZoneMesh = new THREE.Mesh(nextZoneGeo, nextZoneMat);
+nextZoneMesh.rotation.x = -Math.PI / 2;
+nextZoneMesh.position.y = 0.24;
+nextZoneMesh.visible = false;
+scene.add(nextZoneMesh);
+
+const supplyCrates = [];
+let _crateSeq = 1;
+const _crateBoxGeo = makeBeveledBox(2.2, 2.0, 2.2, 0.14, 2);
+const _crateBandGeo = new THREE.BoxGeometry(2.34, 0.34, 2.34);
+const _crateChuteGeo = new THREE.SphereGeometry(2.5, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.52);
+const _crateBeamGeo = new THREE.CylinderGeometry(0.32, 0.58, 64, 12, 1, true);
+const _crateBeamMat = new THREE.MeshBasicMaterial({ color: 0xffe042, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false });
+
+function clearSupplyCrates() {
+  while (supplyCrates.length) {
+    const c = supplyCrates.pop();
+    scene.remove(c.group);
+  }
+}
+
+function pickNextSafeCenter(prevX, prevZ, prevR, nextR) {
+  const maxShift = Math.max(0, (prevR - nextR) * 0.65);
+  const ang = Math.random() * Math.PI * 2;
+  const dist = Math.random() * maxShift;
+  const lim = Math.max(8, WORLD_HALF - nextR - 14);
+  return {
+    x: clamp(prevX + Math.cos(ang) * dist, -lim, lim),
+    z: clamp(prevZ + Math.sin(ang) * dist, -lim, lim)
+  };
+}
+
+function spawnSupplyCrate(x, z, id = null, lootKind = null, fromNet = false) {
+  const cid = id || `${MY_ID}_c${_crateSeq++}`;
+  if (supplyCrates.some(c => c.id === cid)) return;
+  const kind = lootKind || pick(['grow', 'heal', 'sugar', 'ulti']);
+  const group = new THREE.Group();
+  const baseCol = kind === 'grow' ? 0x00d2ff : kind === 'heal' ? 0x22d37a : kind === 'sugar' ? 0xff4fc8 : 0xff9f1c;
+
+  const box = new THREE.Mesh(_crateBoxGeo, makeToonMat(baseCol));
+  box.castShadow = true;
+  group.add(box);
+  const band = new THREE.Mesh(_crateBandGeo, makeToonMat(0xffe042));
+  group.add(band);
+  const bandV = new THREE.Mesh(new THREE.BoxGeometry(0.34, 2.15, 2.34), makeToonMat(0xffe042));
+  group.add(bandV);
+  outlineObjectGroup(group, 1.06, 0.14);
+
+  // Cute comic parachute!
+  const chute = new THREE.Group();
+  chute.position.y = 3.6;
+  const canopy = new THREE.Mesh(_crateChuteGeo, makeToonMat(0xfffdf6, { side: THREE.DoubleSide }));
+  canopy.position.y = 0.6;
+  chute.add(canopy);
+  const stripe = new THREE.Mesh(new THREE.TorusGeometry(2.45, 0.16, 6, 20), makeToonMat(0xff4757));
+  stripe.rotation.x = Math.PI / 2; stripe.position.y = 0.65;
+  chute.add(stripe);
+  group.add(chute);
+
+  // Sky beacon beam so players can spot crate drops across the whole 5x5 city!
+  const beam = new THREE.Mesh(_crateBeamGeo, _crateBeamMat);
+  beam.position.y = 31;
+  beam.userData.noOutline = true;
+  group.add(beam);
+
+  const gY = getGroundY(x, z);
+  const startY = gY + 38;
+  group.position.set(x, startY, z);
+  scene.add(group);
+  supplyCrates.push({ id: cid, kind, x, z, y: startY, gY, landed: false, group, chute, beam, life: 75 });
+  sfx.crateDrop();
+  if (!fromNet) mpSend({ type: 'event', ev: 'br_crate', id: cid, x: +x.toFixed(1), z: +z.toFixed(1), kind });
+}
+
+function openSupplyCrate(c, fromNet = false) {
+  const idx = supplyCrates.indexOf(c);
+  if (idx >= 0) supplyCrates.splice(idx, 1);
+  scene.remove(c.group);
+  if (fromNet) return;
+
+  state.cratesOpened++;
+  sfx.crateOpen();
+  spawnConfetti(c.x, c.gY + 1.5, c.z, 22);
+  spawnRing(c.x, c.gY + 0.4, c.z, 0xffe042, 8.5, 0.42);
+  if (c.kind === 'grow') {
+    state.adultTimer = 18.0;
+    state.hp = Math.min(state.maxHp, state.hp + 25);
+    if (baby.setAdultMode) baby.setAdultMode(true);
+    sfx.growUp();
+    addScore(350, 12, '📦 BIG KID + 🍌 GUN!', '#00f0ff', _tmpV1.set(c.x, c.gY + 2, c.z));
+  } else if (c.kind === 'heal') {
+    state.hp = Math.min(state.maxHp, state.hp + 55);
+    state.stamina = state.maxStamina;
+    addScore(220, 6, '📦 +55 HP & STAMINA!', '#62f5a9', _tmpV1.set(c.x, c.gY + 2, c.z));
+  } else if (c.kind === 'sugar') {
+    state.sugarTimer = Math.max(state.sugarTimer, 10.0);
+    state.stamina = state.maxStamina;
+    addScore(250, 10, '📦 SUGAR RUSH 10s!', '#ff7ad9', _tmpV1.set(c.x, c.gY + 2, c.z));
+  } else {
+    state.ultiCharge = Math.min(100, state.ultiCharge + 45);
+    addScore(250, 10, '📦 +45% ULTI CHARGE!', '#ffe042', _tmpV1.set(c.x, c.gY + 2, c.z));
+  }
+  mpSend({ type: 'event', ev: 'br_crate_open', id: c.id });
+}
+
+function startCityRoyale(fromNet = false, initCenter = null) {
+  if (state.world === 'brawl') warpToWorld('city');
+  state.royaleActive = true;
+  state.royaleWon = false;
+  state.royalePhase = 0;
+  state.stormFromCx = 0; state.stormFromCz = 0; state.stormFromR = 185;
+  state.stormCx = 0; state.stormCz = 0; state.stormR = 185;
+  const p0 = ROYALE_PHASES[0];
+  const nc = initCenter || pickNextSafeCenter(0, 0, 185, p0.targetR);
+  state.stormTargetCx = nc.x;
+  state.stormTargetCz = nc.z;
+  state.stormTargetR = p0.targetR;
+  state.royalePhaseTimer = p0.dur;
+  state.stormDmgTick = 0.6;
+  state.crateDropTick = 5.5;
+  state.cratesOpened = 0;
+  state.hp = state.maxHp;
+  clearSupplyCrates();
+  stormWallMesh.visible = true;
+  stormRimMesh.visible = true;
+  nextZoneMesh.visible = true;
+  if (brVictoryBanner) brVictoryBanner.classList.remove('show');
+  if (royaleHudEl) royaleHudEl.classList.add('show');
+  if (royalePillBtn) { royalePillBtn.classList.add('active'); royalePillBtn.textContent = '👑 ON'; }
+  if (mpRoyaleBtn) mpRoyaleBtn.textContent = '✕ EXIT CITY ROYALE';
+  if (state.mode === 'title') { state.mode = 'playing'; titleOverlay.classList.add('hidden'); hudEl.classList.remove('hidden'); }
+  spawnPopup(state.pos, '👑 CITY ROYALE!', '#ffe042');
+  showDistrict('👑 5×5 CITY ROYALE · STAY IN THE RING!');
+  // Immediate opening loot drop near next safe center!
+  if (!fromNet) {
+    mpSend({ type: 'event', ev: 'br_start', cx: +nc.x.toFixed(1), cz: +nc.z.toFixed(1) });
+    spawnSupplyCrate(nc.x + rand(-18, 18), nc.z + rand(-18, 18));
+  }
+}
+
+function stopCityRoyale(fromNet = false) {
+  state.royaleActive = false;
+  state.royaleWon = false;
+  stormWallMesh.visible = false;
+  stormRimMesh.visible = false;
+  nextZoneMesh.visible = false;
+  clearSupplyCrates();
+  if (stormEdgeEl) stormEdgeEl.classList.remove('active');
+  if (royaleHudEl) royaleHudEl.classList.remove('show');
+  if (royalePillBtn) { royalePillBtn.classList.remove('active'); royalePillBtn.textContent = '👑 BR'; }
+  if (mpRoyaleBtn) mpRoyaleBtn.textContent = '👑 START CITY ROYALE';
+  if (brVictoryBanner) brVictoryBanner.classList.remove('show');
+  if (!fromNet) mpSend({ type: 'event', ev: 'br_stop' });
+}
+
+function triggerRoyaleVictory(reason = 'You outlasted the 5×5 City Storm!') {
+  if (!state.royaleActive || state.royaleWon) return;
+  state.royaleWon = true;
+  state.royaleActive = false;
+  stormWallMesh.visible = false;
+  stormRimMesh.visible = false;
+  nextZoneMesh.visible = false;
+  clearSupplyCrates();
+  if (stormEdgeEl) stormEdgeEl.classList.remove('active');
+  if (royaleHudEl) royaleHudEl.classList.remove('show');
+  if (royalePillBtn) { royalePillBtn.classList.remove('active'); royalePillBtn.textContent = '👑 BR'; }
+  if (mpRoyaleBtn) mpRoyaleBtn.textContent = '👑 START CITY ROYALE';
+  sfx.victoryFanfare();
+  spawnConfetti(state.pos.x, state.pos.y + 2.5, state.pos.z, 45);
+  spawnRing(state.pos.x, state.pos.y + 0.5, state.pos.z, 0xffe042, 16, 0.7);
+  addScore(1500, 0, '👑 #1 VICTORY!', '#ffe042', state.pos);
+  if (brVicSubEl) brVicSubEl.textContent = `${reason} · Crates Opened: ${state.cratesOpened}`;
+  if (brVictoryBanner) brVictoryBanner.classList.add('show');
+  mpSend({ type: 'event', ev: 'br_win', name: MY_NAME });
+}
+
+function updateCityRoyale(dt, time) {
+  // Always animate crates even if just falling
+  for (let i = supplyCrates.length - 1; i >= 0; i--) {
+    const c = supplyCrates[i];
+    c.life -= dt;
+    if (!c.landed) {
+      c.y -= 7.8 * dt;
+      c.group.rotation.y += dt * 0.9;
+      c.chute.rotation.z = Math.sin(time * 3.5 + i) * 0.14;
+      if (c.y <= c.gY + 1.0) {
+        c.y = c.gY + 1.0;
+        c.landed = true;
+        c.chute.visible = false;
+        spawnDust(c.x, c.gY, c.z, 10);
+        spawnRing(c.x, c.gY + 0.35, c.z, 0xffe042, 6.2, 0.38);
+      }
+      c.group.position.y = c.y;
+    } else {
+      c.group.position.y = c.gY + 1.05 + Math.sin(time * 3.4 + i) * 0.22;
+      c.group.rotation.y += dt * 1.4;
+    }
+    const actor = state.vehicle ? state.vehicle.pos : state.pos;
+    if (state.mode === 'playing' && c.landed && Math.hypot(actor.x - c.x, actor.z - c.z) < 3.4) {
+      openSupplyCrate(c, false);
+      continue;
+    }
+    if (c.life <= 0) {
+      scene.remove(c.group);
+      supplyCrates.splice(i, 1);
+    }
+  }
+
+  if (!state.royaleActive || state.world !== 'city' || state.mode !== 'playing') {
+    if (stormEdgeEl) stormEdgeEl.classList.remove('active');
+    return;
+  }
+
+  const ph = ROYALE_PHASES[Math.min(state.royalePhase, ROYALE_PHASES.length - 1)];
+  state.royalePhaseTimer -= dt;
+  const u = clamp(1 - state.royalePhaseTimer / ph.dur, 0, 1);
+  state.stormCx = lerp(state.stormFromCx, state.stormTargetCx, u);
+  state.stormCz = lerp(state.stormFromCz, state.stormTargetCz, u);
+  state.stormR = lerp(state.stormFromR, state.stormTargetR, u);
+
+  // Sync 3D electric storm curtain + glowing rim + gold next-zone ring
+  stormWallMesh.position.set(state.stormCx, 28, state.stormCz);
+  stormWallMesh.scale.set(state.stormR, 1, state.stormR);
+  stormWallMesh.rotation.y += dt * 0.18;
+  stormWallMat.opacity = 0.26 + Math.sin(time * 3.8) * 0.08;
+  stormRimMesh.position.set(state.stormCx, 0.28, state.stormCz);
+  stormRimMesh.scale.set(state.stormR, state.stormR, 1);
+  nextZoneMesh.position.set(state.stormTargetCx, 0.24, state.stormTargetCz);
+  nextZoneMesh.scale.set(state.stormTargetR, state.stormTargetR, 1);
+  nextZoneMat.opacity = 0.52 + Math.sin(time * 5.0) * 0.22;
+
+  // Phase advance or #1 Victory!
+  if (state.royalePhaseTimer <= 0) {
+    if (state.royalePhase + 1 < ROYALE_PHASES.length) {
+      state.royalePhase++;
+      const np = ROYALE_PHASES[state.royalePhase];
+      state.stormFromCx = state.stormCx; state.stormFromCz = state.stormCz; state.stormFromR = state.stormR;
+      const nc = pickNextSafeCenter(state.stormCx, state.stormCz, state.stormR, np.targetR);
+      state.stormTargetCx = nc.x; state.stormTargetCz = nc.z; state.stormTargetR = np.targetR;
+      state.royalePhaseTimer = np.dur;
+      showDistrict(`⚡ STORM PHASE ${state.royalePhase + 1}/5 SHRINKING!`);
+      sfx.stormTick();
+    } else {
+      triggerRoyaleVictory('You survived all 5 storm phases!');
+      return;
+    }
+  }
+
+  // Periodic parachute supply crates inside safe zone!
+  state.crateDropTick -= dt;
+  if (state.crateDropTick <= 0 && supplyCrates.length < 3) {
+    state.crateDropTick = 18.0;
+    const ang = Math.random() * Math.PI * 2;
+    const rr = Math.random() * Math.max(4, state.stormTargetR * 0.72);
+    spawnSupplyCrate(state.stormTargetCx + Math.cos(ang) * rr, state.stormTargetCz + Math.sin(ang) * rr);
+    spawnPopup(state.pos, '📦 CRATE INBOUND!', '#ffe042');
+  }
+
+  // Storm damage check!
+  const p = state.vehicle ? state.vehicle.pos : state.pos;
+  const distC = Math.hypot(p.x - state.stormCx, p.z - state.stormCz);
+  const inStorm = distC > state.stormR;
+  if (stormEdgeEl) stormEdgeEl.classList.toggle('active', inStorm);
+  if (inStorm) {
+    state.stormDmgTick -= dt;
+    if (state.stormDmgTick <= 0) {
+      state.stormDmgTick = 1.0;
+      sfx.stormTick();
+      state.hp = Math.max(0, state.hp - ph.dmg);
+      state.hurtFlashTimer = 0.25;
+      spawnPopup(p, `⚡ STORM -${ph.dmg}`, '#ff8aff');
+      if (state.hp <= 0) {
+        stopCityRoyale(false);
+        triggerBusted('Zapped by the neon Toy Storm!');
+        return;
+      }
+    }
+  }
+
+  // Update compact BR HUD pill
+  if (ryPhaseEl) ryPhaseEl.textContent = `BR ${state.royalePhase + 1}/${ROYALE_PHASES.length}`;
+  if (ryTimerEl) {
+    const sec = Math.max(0, Math.ceil(state.royalePhaseTimer));
+    ryTimerEl.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  }
+  if (rySafeEl) {
+    if (inStorm) {
+      const m = Math.ceil(distC - state.stormR);
+      const ang = Math.atan2(state.stormCx - p.x, state.stormCz - p.z);
+      const arrows = ['↓', '↙', '←', '↖', '↑', '↗', '→', '↘'];
+      const dir = arrows[((Math.round(ang / (Math.PI / 4)) % 8) + 8) % 8];
+      rySafeEl.textContent = `${dir} ${m}m`;
+      rySafeEl.classList.add('warn');
+    } else {
+      rySafeEl.textContent = 'SAFE ✓';
+      rySafeEl.classList.remove('warn');
+    }
+  }
+  if (ryCratesEl) ryCratesEl.textContent = `📦 ${supplyCrates.length}`;
+}
+
+// === SYNCED FORTNITE-STYLE EMOTE WHEEL ===
+function toggleEmoteWheel(force) {
+  state.emoteMenuOpen = force !== undefined ? !!force : !state.emoteMenuOpen;
+  if (emoteWheelEl) emoteWheelEl.classList.toggle('show', state.emoteMenuOpen);
+}
+
+function stopEmote(silent = true) {
+  if (!state.emoteId) return;
+  state.emoteId = '';
+  state.emoteTimer = 0;
+  if (!silent) mpSend({ type: 'event', ev: 'emote', emote: '' });
+}
+
+function triggerEmote(id, fromNet = false) {
+  if (!id || state.vehicle || state.mode !== 'playing') return;
+  state.emoteId = id;
+  state.emoteTimer = 6.5;
+  state.emoteVfxTick = 0.08;
+  toggleEmoteWheel(false);
+  sfx.emoteJingle(id);
+  const labels = { wiggle: '🕺 WIGGLE!', dab: '🙌 DAB!', floss: '💥 FLOSS!', spin: '🔄 SPIN!' };
+  spawnPopup(state.pos, labels[id] || '💃 DANCE!', '#ffe042');
+  spawnConfetti(state.pos.x, state.pos.y + 1.8, state.pos.z, 10);
+  if (!fromNet) mpSend({ type: 'event', ev: 'emote', emote: id });
+}
+
+function applyEmotePose(m, isAdult, id, time) {
+  if (!m || !id) return;
+  if (isAdult && m.aTorso) {
+    if (id === 'dab') {
+      m.aArmR.rotation.set(-2.35, 0, -0.85);
+      m.aArmL.rotation.set(-0.5, 0, 1.35);
+      m.aHead.rotation.set(0.35, -0.65, 0.25);
+      m.aTorso.rotation.set(0.18, 0.28, -0.18);
+    } else if (id === 'floss') {
+      const f = Math.sin(time * 16);
+      m.aTorso.rotation.set(0, f * 0.35, -f * 0.22);
+      m.aArmL.rotation.set(-0.35 + Math.abs(f) * 0.5, 0, f * 1.15);
+      m.aArmR.rotation.set(-0.35 + Math.abs(f) * 0.5, 0, f * 1.15);
+      m.aLegL.rotation.x = f * 0.22; m.aLegR.rotation.x = -f * 0.22;
+    } else if (id === 'spin') {
+      m.adultHero.rotation.y += 0.22;
+      m.aArmL.rotation.set(-1.5, 0, 0.9);
+      m.aArmR.rotation.set(-1.5, 0, -0.9);
+      m.aTorso.rotation.set(0.25, 0, 0);
+    } else {
+      const w = Math.sin(time * 11);
+      m.aTorso.rotation.set(0, w * 0.28, w * 0.22);
+      m.aArmL.rotation.set(-2.2 + Math.cos(time * 11) * 0.4, 0, 0.35);
+      m.aArmR.rotation.set(-2.2 - Math.cos(time * 11) * 0.4, 0, -0.35);
+      m.aLegL.rotation.x = w * 0.25; m.aLegR.rotation.x = -w * 0.25;
+    }
+    return;
+  }
+  // Baby Emote Poses!
+  if (id === 'dab') {
+    m.armR.rotation.set(-2.35, 0, -0.75);
+    m.armL.rotation.set(-0.6, 0, 1.35);
+    m.head.rotation.set(0.32, -0.58, 0.26);
+    m.body.rotation.set(0.16, 0.25, -0.16);
+    m.body.position.y = 0.68;
+  } else if (id === 'floss') {
+    const f = Math.sin(time * 16);
+    m.body.rotation.set(0, f * 0.38, -f * 0.24);
+    m.armL.rotation.set(-0.3, 0, f * 1.2);
+    m.armR.rotation.set(-0.3, 0, f * 1.2);
+    m.legL.rotation.x = f * 0.24; m.legR.rotation.x = -f * 0.24;
+    m.body.position.y = 0.64 + Math.abs(f) * 0.1;
+  } else if (id === 'spin') {
+    m.squash.rotation.y += 0.24;
+    m.armL.rotation.set(-1.55, 0, 0.9);
+    m.armR.rotation.set(-1.55, 0, -0.9);
+    m.legL.rotation.x = 0.32; m.legR.rotation.x = -0.32;
+    m.body.position.y = 0.72;
+  } else {
+    const w = Math.sin(time * 11);
+    m.body.rotation.set(0, w * 0.32, w * 0.24);
+    m.armL.rotation.set(-2.25 + Math.cos(time * 11) * 0.38, 0, 0.3);
+    m.armR.rotation.set(-2.25 - Math.cos(time * 11) * 0.38, 0, -0.3);
+    m.legL.rotation.x = w * 0.3; m.legR.rotation.x = -w * 0.3;
+    m.body.position.y = 0.66 + Math.abs(Math.cos(time * 11)) * 0.12;
+  }
+}
+
+function updateLocalEmote(dt, time) {
+  if (!state.emoteId) return;
+  state.emoteTimer -= dt;
+  if (state.emoteTimer <= 0 || state.vehicle || state.mode !== 'playing') {
+    baby.squash.rotation.y = 0;
+    if (baby.adultHero) baby.adultHero.rotation.y = 0;
+    stopEmote(false);
+    return;
+  }
+  const isAd = state.adultTimer > 0 && !state.vehicle;
+  applyEmotePose(baby, isAd, state.emoteId, time);
+  state.emoteVfxTick -= dt;
+  if (state.emoteVfxTick <= 0) {
+    state.emoteVfxTick = 0.36;
+    spawnPuff(state.pos.x + rand(-0.7, 0.7), state.pos.y + 2.2, state.pos.z + rand(-0.7, 0.7), pick([0xffe042, 0xff4fc8, 0x00e5ff]), 0.45, rand(-0.6, 0.6), 1.6, rand(-0.6, 0.6), 0.38);
+  }
+}
+
+// Wire BR & Emote UI controls + V hotkey!
+if (royalePillBtn) royalePillBtn.addEventListener('click', () => { sfx.unlock(); state.royaleActive ? stopCityRoyale(false) : startCityRoyale(false); });
+if (mpRoyaleBtn) mpRoyaleBtn.addEventListener('click', () => { sfx.unlock(); if (mpToast) mpToast.classList.remove('open'); state.royaleActive ? stopCityRoyale(false) : startCityRoyale(false); });
+if (ryExitBtn) ryExitBtn.addEventListener('click', () => { sfx.unlock(); stopCityRoyale(false); });
+if (brVicReplayBtn) brVicReplayBtn.addEventListener('click', () => { sfx.unlock(); startCityRoyale(false); });
+if (brVicFreeBtn) brVicFreeBtn.addEventListener('click', () => { sfx.unlock(); if (brVictoryBanner) brVictoryBanner.classList.remove('show'); });
+if (emoteBtnEl) emoteBtnEl.addEventListener('click', () => { sfx.unlock(); toggleEmoteWheel(); });
+if (emoteCloseBtn) emoteCloseBtn.addEventListener('click', () => toggleEmoteWheel(false));
+document.querySelectorAll('.em-btn[data-emote]').forEach(btn => {
+  btn.addEventListener('click', () => { sfx.unlock(); triggerEmote(btn.dataset.emote); });
+});
+window.addEventListener('keydown', e => {
+  if (isTypingTarget(e) || isModifiedKey(e)) return;
+  if (e.code === 'KeyV' && !e.repeat && state.mode === 'playing') { sfx.unlock(); toggleEmoteWheel(); }
+  else if (e.code === 'Escape' && state.emoteMenuOpen) { toggleEmoteWheel(false); }
+});
+
 function drawMinimap() {
   const w = minimapCanvas.width;
   const h = minimapCanvas.height;
@@ -12153,6 +13793,28 @@ function drawMinimap() {
     mmCtx.beginPath();
     mmCtx.arc(tx(a.pos.x), ty(a.pos.z), a.state === 'chase' ? 3.8 : 2.8, 0, Math.PI * 2);
     mmCtx.fill();
+  }
+
+  // Battle Royale shrinking storm overlay, next safe ring & supply crate drops!
+  if (state.royaleActive) {
+    mmCtx.save();
+    mmCtx.fillStyle = 'rgba(176, 38, 255, 0.34)';
+    mmCtx.beginPath();
+    mmCtx.rect(0, 0, w, h);
+    mmCtx.arc(tx(state.stormCx), ty(state.stormCz), Math.max(2, state.stormR * scale), 0, Math.PI * 2, true);
+    mmCtx.fill('evenodd');
+    mmCtx.strokeStyle = '#ff4fc8'; mmCtx.lineWidth = 2.4;
+    mmCtx.beginPath(); mmCtx.arc(tx(state.stormCx), ty(state.stormCz), Math.max(2, state.stormR * scale), 0, Math.PI * 2); mmCtx.stroke();
+    mmCtx.setLineDash([4, 3]);
+    mmCtx.strokeStyle = '#ffe042'; mmCtx.lineWidth = 1.6;
+    mmCtx.beginPath(); mmCtx.arc(tx(state.stormTargetCx), ty(state.stormTargetCz), Math.max(2, state.stormTargetR * scale), 0, Math.PI * 2); mmCtx.stroke();
+    mmCtx.restore();
+  }
+  for (const c of supplyCrates) {
+    const cxm = tx(c.x), cym = ty(c.z);
+    mmCtx.fillStyle = '#ffe042'; mmCtx.strokeStyle = '#221c35'; mmCtx.lineWidth = 1.5;
+    mmCtx.fillRect(cxm - 3.5, cym - 3.5, 7, 7);
+    mmCtx.strokeRect(cxm - 3.5, cym - 3.5, 7, 7);
   }
 
   // Player directional triangle marker!
@@ -12479,10 +14141,40 @@ function loop(now) {
     baby.armL.rotation.x = Math.sin(time * 3) * 0.25;
     baby.armR.rotation.x = -Math.sin(time * 3) * 0.25;
     updateAdults(dt, time);
+  } else if (state.mode === 'busted' && state.ragTimer > 0) {
+    state.ragTimer = Math.max(0, state.ragTimer - dt);
+    state.pos.x += state.ragVx * dt;
+    state.pos.z += state.ragVz * dt;
+    state.ragVx *= Math.pow(0.25, dt);
+    state.ragVz *= Math.pow(0.25, dt);
+    resolveWorldCollision(state.pos, 0.72);
+    state.ragVy -= 34 * dt;
+    state.ragY += state.ragVy * dt;
+    state.ragRotX += state.ragSpinX * dt;
+    state.ragRotZ += state.ragSpinZ * dt;
+    if (state.ragY <= 0) {
+      state.ragY = 0;
+      if (state.ragBounces < 2 && Math.abs(state.ragVy) > 4.2) {
+        state.ragVy = Math.abs(state.ragVy) * 0.44;
+        state.ragSpinX *= 0.6; state.ragSpinZ *= 0.6; state.ragBounces++;
+        spawnDust(state.pos.x, state.pos.y, state.pos.z, 5);
+      } else {
+        state.ragVy = 0; state.ragSpinX *= Math.pow(0.05, dt); state.ragSpinZ *= Math.pow(0.05, dt);
+      }
+    }
+    baby.root.position.copy(state.pos);
+    baby.squash.position.y = state.ragY + Math.abs(Math.sin(state.ragRotX)) * 0.95;
+    baby.squash.rotation.set(state.ragRotX, 0, state.ragRotZ);
+    baby.legL.rotation.x = Math.sin(time * 24) * 0.9;
+    baby.legR.rotation.x = -Math.sin(time * 24) * 0.9;
+    baby.armL.rotation.x = -1.6 + Math.cos(time * 26) * 0.85;
+    baby.armR.rotation.x = -1.6 - Math.cos(time * 26) * 0.85;
   }
 
   updateLighting(dt);
   updateMultiplayerAndBrawl(dt, time);
+  updateCityRoyale(dt, time);
+  updateLocalEmote(dt, time);
   updateUltimate(dt, time);
   updateParticlesAndPopups(dt, time);
   updateCamera(dt, time);
